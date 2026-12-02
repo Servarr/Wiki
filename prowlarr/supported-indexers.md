@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-01T14:25:29.969208
+date: 2026-12-02T20:12:36.357307
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-01T14:25:29.969208
+dateCreated: 2026-12-02T20:12:36.357307
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.1.0.5815` / [Commit: f09eaa820b68a95e950258909d684f74f20aa19a](https://github.com/Prowlarr/Prowlarr/commit/f09eaa820b68a95e950258909d684f74f20aa19a)
-  - [Prowlarr Indexers Commit: e33e63ba56ac27e500ef88d77321b9977a1b4c86](https://github.com/Prowlarr/Indexers/commit/e33e63ba56ac27e500ef88d77321b9977a1b4c86)
+  - Prowlarr Build `3.1.0.5829` / [Commit: 7f0f5c68177f075ed83d9347965f0187ea9f5a26](https://github.com/Prowlarr/Prowlarr/commit/7f0f5c68177f075ed83d9347965f0187ea9f5a26)
+  - [Prowlarr Indexers Commit: 6cc94f6e45c634dfd211719241c6d3fc7ae8ace9](https://github.com/Prowlarr/Indexers/commit/6cc94f6e45c634dfd211719241c6d3fc7ae8ace9)
 
 ---
 
@@ -99,8 +99,8 @@ dateCreated: 2026-12-01T14:25:29.969208
 |[TorrentKitty](https://www.torrentkitty.cam/){#torrentkitty}|TorrentKitty is a Public torrent indexer|English (United States)|
 |[TorrentProject2](https://torrentproject.cc/){#torrentproject2}|TorrentProject2 is a Public torrent meta-search engine|English (United States)|
 |[TorrentsCSV](https://torrents-csv.com/){#torrentscsv}|Torrents\.csv is a self-hostable open source torrent search engine and database|English (United States)|
-|[Torrentsome](https://torrentsome274.com/){#torrentsome}|Torrentsome is a KOREAN Public tracker for Korean media|Korean (Korea)|
-|[Torrenttip](https://torrenttip254.top/){#torrenttip}|Torrenttip (토렌트팁) is a Public KOREAN tracker for Korean media|Korean (Korea)|
+|[Torrentsome](https://torrentsome275.com/){#torrentsome}|Torrentsome is a KOREAN Public tracker for Korean media|Korean (Korea)|
+|[Torrenttip](https://torrenttip255.top/){#torrenttip}|Torrenttip (토렌트팁) is a Public KOREAN tracker for Korean media|Korean (Korea)|
 |[U3C3](https://u3c3.com/){#u3c3}|U3C3 is a CHINESE Public tracker focused on 3X Eastern Asian media|Chinese (China)|
 |[Uindex](https://uindex.org/){#uindex}|Uindex is a Public Torrent Tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[VST Torrentz](https://vsttorrentz.net/){#vsttorrents}|VST Torrentz is a Public site for AUDIO apps, plugins and samples|English (United States)|
@@ -497,7 +497,6 @@ dateCreated: 2026-12-01T14:25:29.969208
 |[Peeratiko](https://peeratiko.org/){#peeratiko}|Peeratiko is a GREEK Private Torrent Tracker for MOVIES / TV / GENERAL|Greek (Greece)|
 |[PeerGarden](https://peergarden.org/){#peergarden}|PeerGarden (PG) is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[Peers\.FM](https://peers.fm/){#peersfm}|Peers\.FM is a RUSSIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Russian (Russia)|
-|[Periodical](https://periodical.me/){#periodical}|Periodical (PER) is a Private Torrent Tracker for MAGAZINES|English (United States)|
 |[Phoenix Project](https://phoenixproject.app/){#phoenixproject}|Phoenix Project is a Private MacOS software tracker|English (United States)|
 |[PhoenixPT (凤凰PT)](https://pt.521.best/){#phoenixpt}|PhoenixPT (凤凰PT) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[PhoenixPT (凤凰PT) (API)](https://pt.521.best/){#phoenixpt-api}|PhoenixPT (凤凰PT) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
