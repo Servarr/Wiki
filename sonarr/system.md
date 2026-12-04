@@ -24,6 +24,10 @@ dateCreated: 2021-09-08T17:58:43.288Z
       - [Proxy Failed Test](#proxy-failed-test)
       - [System Time is off by more than 1 day](#system-time-is-off-by-more-than-1-day)
       - [Allowed Hosts Not Configured](#allowed-hosts-not-configured)
+      - [OIDC Not Configured](#oidc-not-configured)
+      - [OIDC Authority Not Secure](#oidc-authority-not-secure)
+      - [OIDC Configuration Unavailable](#oidc-configuration-unavailable)
+      - [Password Reset Token](#password-reset-token)
     - [Download Clients](#download-clients)
       - [No download client is available](#no-download-client-is-available)
       - [Unable to communicate with download client](#unable-to-communicate-with-download-client)
@@ -56,6 +60,7 @@ dateCreated: 2021-09-08T17:58:43.288Z
       - [Lists are unavailable due to failures](#lists-are-unavailable-due-to-failures)
       - [Import List Missing Root Folder](#import-list-missing-root-folder)
       - [Missing Root Folder](#missing-root-folder)
+      - [Empty Root Folder](#empty-root-folder)
       - [Series Path Mount is Read Only](#series-path-mount-is-read-only)
     - [Metadata](#metadata)
       - [Metadata Consumer using deprecated Kometa integration](#metadata-consumer-using-deprecated-kometa-integration)
@@ -143,6 +148,34 @@ Review your system time and ensure it is synced to an authoritative time server 
 
 - Allowed Hosts is not configured, so Sonarr will accept requests for any hostname. Set [Allowed Hosts](/sonarr/settings#host) to a comma-separated list of the hostnames and IP addresses Sonarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Sonarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
+
+#### OIDC Not Configured
+
+{#oidc-not-configured}
+
+- Added in Sonarr v5.0.0.2569 (pre-release). Authentication is set to OpenID Connect (OIDC), but the Authority, Client ID, Client Secret, User, and Scopes are not all set.
+- Fill in every field under [Settings => General => Security](/sonarr/settings#security), or set the `SONARR__AUTH__OIDC*` [environment variables](/sonarr/environment-variables). Until then, signing in with your identity provider will not work.
+
+#### OIDC Authority Not Secure
+
+{#oidc-authority-not-secure}
+
+- Added in Sonarr v5.0.0.2569 (pre-release). The OIDC Authority must start with `https://`.
+- Change the Authority to the HTTPS address of your identity provider.
+
+#### OIDC Configuration Unavailable
+
+{#oidc-configuration-unavailable}
+
+- Added in Sonarr v5.0.0.2569 (pre-release). Sonarr could not retrieve the OIDC configuration from the Authority, so signing in with your identity provider fails until it is reachable.
+- Check that the Authority address is correct, that Sonarr can reach it (DNS, firewall, proxy), and that its certificate is valid.
+
+#### Password Reset Token
+
+{#password-reset-token}
+
+- Added in Sonarr v5.0.0.2569 (pre-release). A password reset token is set through the `SONARR__AUTH__RESETTOKEN` environment variable. Remove the variable once you no longer need it.
+- A token shorter than 20 characters is ignored, and Sonarr shows a warning instead of a notice.
 
 ### Download Clients
 
@@ -374,6 +407,13 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
   - Select mass edit on the top bar and from the Root Paths drop down select the new root path that you want these series to be moved to.
   - Next you will receive a pop-up that states Would you like to move the Series folders to 'root path' ? This will also state This will also rename the Series folder per the Series folder format in settings. Simply select No if the you do not want Lidarr to move your files
   - Run the Check Health Task in System => Tasks
+
+#### Empty Root Folder
+
+{#empty-root-folder}
+
+- Added in Sonarr v5.0.0.2569 (pre-release). A root folder that holds series is empty. This usually means the drive or network share is not mounted, so Sonarr sees an empty folder instead of your library.
+- Check that the mount is present and readable by the user Sonarr runs as. If the folder is meant to be empty, add series to it or point your series at a different root folder.
 
 #### Series Path Mount is Read Only
 
