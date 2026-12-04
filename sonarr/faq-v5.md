@@ -1,0 +1,57 @@
+---
+title: Sonarr v5 FAQ
+description: Sonarr v5 (beta) FAQ covering authentication, password reset, removed features, and new health checks
+published: true
+date: 2026-12-03T00:00:00.000Z
+tags: sonarr, v5, faq, authentication
+editor: markdown
+dateCreated: 2026-12-03T00:00:00.000Z
+---
+
+# Sonarr v5 FAQ
+
+> Sonarr v5 is in beta. Releases are published as GitHub pre-releases (`5.0.0.x`) from the `develop` branch. Take a backup before you upgrade from v4. For v4 entries, see the [Sonarr v4 FAQ](/sonarr/faq-v4).
+{.is-warning}
+
+- [Sonarr v5 FAQ](#sonarr-v5-faq)
+  - [How do I get Sonarr v5?](#how-do-i-get-sonarr-v5)
+  - [How does authentication work in v5?](#how-does-authentication-work-in-v5)
+  - [I forgot my password. How do I reset it?](#i-forgot-my-password-how-do-i-reset-it)
+  - [What was removed in v5?](#what-was-removed-in-v5)
+  - [What is new in v5?](#what-is-new-in-v5)
+
+## How do I get Sonarr v5
+
+- Native installs: set the update branch to `develop` under Settings => General => Updates (show advanced settings first). See [How do I update Sonarr](/sonarr/faq#how-do-i-update-sonarr).
+- Docker installs: use the tag your image maintainer builds from the `develop` branch. See the tag table in [How do I update Sonarr](/sonarr/faq#how-do-i-update-sonarr).
+- Check which build `develop` currently serves in the `v5-nightly` entry of the [Sonarr release feed](https://services.sonarr.tv/v1/releases).
+
+## How does authentication work in v5
+
+- Forms (login page) is the default. v5 treats `Basic` and `None` as Forms.
+- On a fresh install with Forms authentication, Sonarr creates the first user. If you leave the password blank, Sonarr generates a 20-character password and writes it to the log. Set `SONARR__AUTH__INITIALUSERNAME` and `SONARR__AUTH__INITIALPASSWORD` to choose the credentials yourself.
+- OpenID Connect (OIDC) is available as an authentication method. It needs an Authority (`https://` only), Client ID, Client Secret, User identifier, and Scopes. See [Settings => General => Security](/sonarr/settings#security) and the [environment variables](/sonarr/environment-variables).
+- Related health checks: [OIDC Not Configured](/sonarr/system#oidc-not-configured), [OIDC Authority Not Secure](/sonarr/system#oidc-authority-not-secure), and [OIDC Configuration Unavailable](/sonarr/system#oidc-configuration-unavailable).
+
+## I forgot my password. How do I reset it
+
+This works only when the authentication method is Forms.
+
+1. On the login page, select "Forgot your password?" and request a token. Sonarr writes it to its log.
+1. Find the `Auth-ResetRequested` line in the Sonarr log. It contains the token.
+1. Enter the token with your username and a new password on the reset page. The token is valid for 15 minutes and works once.
+
+Alternatively, set `SONARR__AUTH__RESETTOKEN` to a value of at least 20 characters and enter that value as the token. Remove the variable when you are done; Sonarr shows a [Password Reset Token](/sonarr/system#password-reset-token) health message while it is set.
+
+## What was removed in v5
+
+- The Kometa metadata consumer. See [Metadata Consumer using deprecated Kometa integration](/sonarr/system#metadata-consumer-using-deprecated-kometa-integration).
+- The IMDb import list. See the [Supported](/sonarr/supported) page.
+
+## What is new in v5
+
+- OIDC sign-in and the first-user and reset-token environment variables above.
+- Reject Unaired Releases and Air Date Grace Period on [Release Profiles](/sonarr/settings#release-profiles).
+- The RQBit download client. See [Supported](/sonarr/supported).
+- An [Empty Root Folder](/sonarr/system#empty-root-folder) health warning.
+- Sonarr v5 is built on .NET 10.
