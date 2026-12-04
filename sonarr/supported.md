@@ -176,7 +176,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - IMDb Lists {#imdblistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
-  - The IMDb import list was removed in Sonarr v5 (February 2025) because IMDb changed how `ls`-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.
+  - The IMDb import list was removed in Sonarr v5.0.0.2569 (pre-release) because IMDb changed how `ls`-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.
 - MyAnimeList {#myanimelistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Plex Watchlist {#pleximport}
@@ -206,7 +206,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 
 - Kometa {#kometametadata}
   - Enable - Enable metadata file creation for this metadata type
-  > Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5. {.is-warning}
+  > Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5.0.0.2569 (pre-release). {.is-warning}
 - Kodi (XBMC) / Emby {#xbmcmetadata}
   - Enable - Enable metadata file creation for this metadata type
   - Series Metadata - Create a `tvshow.nfo` with full series metadata
