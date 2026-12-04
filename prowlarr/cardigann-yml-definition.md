@@ -62,10 +62,10 @@ dateCreated: 2021-08-14T18:19:59.428Z
   - [timeago](#timeago)
   - [reltime](#reltime)
   - [fuzzytime](#fuzzytime)
-  - [base64decode](#base64decode)
-  - [base64encode](#base64encode)
   - [htmldecode](#htmldecode)
   - [htmlencode](#htmlencode)
+  - [base64decode](#base64decode)
+  - [base64encode](#base64encode)
   - [urldecode](#urldecode)
   - [urlencode](#urlencode)
   - [validfilename](#validfilename)
@@ -94,7 +94,7 @@ For more specific details between versions the schema files can be compared.
 
 ### Schema Validation
 
-To help you conform to YML coding standards, (and maintain compatibility parity with the v11 Prowlarr yaml indexers), you can validate your Prowlarr yaml Indexer using multiple validation methods.
+To help you conform to YML coding standards, (and maintain compatibility parity with the v12 Prowlarr yaml indexers), you can validate your Prowlarr yaml Indexer using multiple validation methods.
 
 #### Python Validation (Recommended)
 
@@ -132,14 +132,16 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
 
 ## Active Versions
 
-- [V12 Indexers](https://github.com/Prowlarr/Prowlarr/commit/adaf77308f2a89225c318f6130a990fe1b7048b4)
-  - Prowlarr Cardigann v12 adds support for:
-    - `base64decode` and `base64encode` added to FilterBlock
-
-- [V11 Indexers](https://github.com/Prowlarr/Prowlarr/commit/886054fdf8e17e27714a8c41911980fff3550e39) - [Dev 1.20.0.4590](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.20.0.4590)
+- [V12 Indexers](https://github.com/Prowlarr/Prowlarr/commit/adaf77308f2a89225c318f6130a990fe1b7048b4) - [Dev 2.6.6.5717](https://github.com/Prowlarr/Prowlarr/releases/tag/v2.6.6.5717) (pre-release; stable since v2.7.0.5723)
+  - Prowlarr Cardigann v12 includes several changes such as
+    - `base64decode` and `base64encode` filters
+- [V11 Indexers](https://github.com/Prowlarr/Prowlarr/commit/886054fdf8e17e27714a8c41911980fff3550e39) - [Dev 1.20.0.4590](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.20.0.4590) (pre-release; stable since v1.20.1.4603)
   - Prowlarr Cardigann v11 includes several changes such as
     - Predefined setting type: `info_category_8000`
     - Optional `selectorinputs` and `getselectorinputs` for login section
+- [V10 Indexers](https://github.com/Prowlarr/Prowlarr/commit/f95f67a7ca3e274cd0b5abbac487eb914fccd0bb) - [Dev 1.18.0.4543](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.18.0.4543)
+  - Prowlarr Cardigann v10 includes several changes such as
+    - Predefined settings type: `info_cookie`, `info_flaresolverr` and `info_useragent`
 
 ## Depreciated Versions
 
@@ -204,11 +206,6 @@ where `{INDEXER FILE NAME}` supports masking with an asterisk, for example `hd*`
   - AllowEmptyInputs
   - default values
   - MissingAttributeEqualsNoResults
-
-### [V10 Indexers](https://github.com/Prowlarr/Prowlarr/commit/f95f67a7ca3e274cd0b5abbac487eb914fccd0bb) - [Dev 1.18.0.4543](https://github.com/Prowlarr/Prowlarr/releases/tag/v1.18.0.4543)
-
-- Prowlarr Cardigann v10 includes several changes such as
-  - Predefined settings type: `info_cookie`, `info_flaresolverr` and `info_useragent`
 
 # General
 
@@ -1934,34 +1931,6 @@ filters:
   # result: Sun, 17 Sep 2017 19:17:24 GMT
 ```
 
-## base64decode
-
-Converts a *string* that has been base64-encoded for HTTP transmission into a decoded *string*.
-
-```yml
-# decode base64
-selector: button#magnet-button
-attribute: data-link
-filters:
-  # input: bWFnbmV0Oj94dD10b3RhbGx5cmVhbG1hZ25ldHVybA==
-  - name: base64decode
-  # result: magnet:?xt=totallyrealmagneturl
-```
-
-## base64encode
-
-Converts a *string* into an base64-encoded *string* for HTTP transmission.
-
-```yml
-# encode to base64 for transmission
-selector: button#magnet-button
-attribute: data-link
-filters:
-  # input: magnet:?xt=totallyrealmagneturl
-  - name: base64encode
-  # result: bWFnbmV0Oj94dD10b3RhbGx5cmVhbG1hZ25ldHVybA==
-```
-
 ## htmldecode
 
 Converts a *string* that has been HTML-encoded for HTTP transmission into a decoded *string*.
@@ -1994,6 +1963,38 @@ filters:
   # input: Anne Rice's Mayfair Witches
   - name: htmlencode
   # result: Anne Rice&#39;s Mayfair Witches
+```
+
+## base64decode
+
+Decodes a URL-safe Base64 *string* (RFC 4648 section 5, without padding) into a UTF-8 *string*. Added in Cardigann v12, Prowlarr v2.6.6.5717 (pre-release; stable since v2.7.0.5723).
+
+Example:
+
+```yaml
+# decode the string
+selector: td:nth-child(2) a
+attribute: data-token
+filters:
+  # input: SGVsbG8
+  - name: base64decode
+  # result: Hello
+```
+
+## base64encode
+
+Encodes a *string* as URL-safe Base64 (RFC 4648 section 5, without padding). Added in Cardigann v12, Prowlarr v2.6.6.5717 (pre-release; stable since v2.7.0.5723).
+
+Example:
+
+```yaml
+# encode the string
+selector: td:nth-child(2) a
+attribute: title
+filters:
+  # input: Hello
+  - name: base64encode
+  # result: SGVsbG8
 ```
 
 ## urldecode
