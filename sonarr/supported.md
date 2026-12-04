@@ -36,6 +36,8 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - qBittorrent {#qbittorrent}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
+- RQBit {#rqbit}
+  - Added in Sonarr v5.0.0.2569 (pre-release). [Refer to the Settings Page](/sonarr/settings#download-clients)
 - rTorrent {#rtorrent}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - SABnzbd {#sabnzbd}
