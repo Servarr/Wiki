@@ -974,6 +974,7 @@ Kodi will be one of the most commonly used options here if that is the software 
   - ~~None - You have no authentication to access your Radarr. Typically if you're the only user of your network, do not have anybody on your network that would care to access your Radarr or your Radarr is not exposed to the web~~
   - Basic (Browser pop-up) - Removed in Radarr v6.0.0; an existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
   - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Radarr
+  - OpenID Connect (OIDC) - Radarr v7 and newer. Sign in through an external OpenID Connect identity provider
   - External - Hands authentication off entirely to a reverse proxy (e.g. Authelia, Organizr) placed in front of Radarr. Not selectable in the UI; set it via `config.xml` or the `RADARR__AUTH__METHOD` environment variable. Radarr performs no authentication of its own in this mode, so Authentication Required and Trust CGNAT IP Addresses have no effect
 - Authentication Required - Controls which requests must authenticate. Do not change this unless you understand the risks.
   - Enabled - Always require authentication (recommended)
