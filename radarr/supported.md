@@ -40,6 +40,8 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
   - [Refer to the Settings Page](/radarr/settings#download-clients)
 - qBittorrent {#qbittorrent}
   - [Refer to the Settings Page](/radarr/settings#download-clients)
+- RQBit {#rqbit}
+  - Added in Radarr v6.4.1.10545 (pre-release; stable since v6.4.4.10685). [Refer to the Settings Page](/radarr/settings#download-clients)
 - rTorrent {#rtorrent}
   - [Refer to the Settings Page](/radarr/settings#download-clients)
 - SABnzbd {#sabnzbd}
