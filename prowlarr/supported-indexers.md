@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-02T20:12:36.357307
+date: 2026-12-05T06:09:28.925229
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-02T20:12:36.357307
+dateCreated: 2026-12-05T06:09:28.925229
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.1.0.5829` / [Commit: 7f0f5c68177f075ed83d9347965f0187ea9f5a26](https://github.com/Prowlarr/Prowlarr/commit/7f0f5c68177f075ed83d9347965f0187ea9f5a26)
-  - [Prowlarr Indexers Commit: 6cc94f6e45c634dfd211719241c6d3fc7ae8ace9](https://github.com/Prowlarr/Indexers/commit/6cc94f6e45c634dfd211719241c6d3fc7ae8ace9)
+  - Prowlarr Build `3.1.0.5829` / [Commit: a5cc0a70c5560b4ff1b5c4857dcab765fb8b27c2](https://github.com/Prowlarr/Prowlarr/commit/a5cc0a70c5560b4ff1b5c4857dcab765fb8b27c2)
+  - [Prowlarr Indexers Commit: ae230cfe6b36c253078b0dd0bf9aeec7b7c5293f](https://github.com/Prowlarr/Indexers/commit/ae230cfe6b36c253078b0dd0bf9aeec7b7c5293f)
 
 ---
 
@@ -28,7 +28,7 @@ dateCreated: 2026-12-02T20:12:36.357307
 |:--|:--|:--|
 |[0Magnet](https://16mag.net/){#0magnet}|ØMagnet is a CHINESE Public tracker for Asian 3X (JAV)|Chinese (China)|
 |[1337x](https://1337x.to/){#1337x}|1337x is a Public torrent site that offers verified torrent downloads|English (United States)|
-|[52BT](https://m31770xb.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
+|[52BT](https://4hedkwid.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[ACG\.RIP](https://acg.rip/){#acgrip}|ACG\.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents|Chinese (China)|
 |[Anibt](https://anibt.net/){#anibt}|Anibt is a CHINESE Public aggregate indexer for ANIME"|Chinese (China)|
 |[Anidex](https://anidex.info/){#anidex}|Anidex is a Public torrent tracker and indexer, primarily for English fansub groups of anime|English (United States)|
@@ -106,7 +106,7 @@ dateCreated: 2026-12-02T20:12:36.357307
 |[VST Torrentz](https://vsttorrentz.net/){#vsttorrents}|VST Torrentz is a Public site for AUDIO apps, plugins and samples|English (United States)|
 |[VSTHouse](https://vsthouse.ru/){#vsthouse}|VSTHouse is a RUSSIAN Public site for AUDIO apps, plugins and samples|Russian (Russia)|
 |[VSTorrent](https://vstorrent.org/){#vstorrent}|VSTorrent is a Public site for AUDIO apps, plugins and samples|English (United States)|
-|[World-torrent](https://www.darkfox.ws/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
+|[World-torrent](https://www.darkfox8.cc/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
 |[XXXClub](https://xxxclub.to/){#xxxclub}|XXXClub is a Public torrent site for 3X|English (United States)|
 |[xxxtor](https://xxxtor.com/){#xxxtor}|xxxtor is a RUSSIAN Public Torrent Tracker for 3X|Russian (Russia)|
 |[YTS](https://yts.pw/){#yts}|YTS is a Public torrent site specialising in HD movies of small size|English (United States)|
@@ -523,6 +523,7 @@ dateCreated: 2026-12-02T20:12:36.357307
 |[PTFiles](https://ptfiles.net/){#ptfiles}|PTFiles (PTF) is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[PThome](https://www.pthome.net/){#pthome}|PTHome is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[PTLGS](https://ptlgs.org/){#ptlgs}|PTLGS is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
+|[PTSBAO (API)](https://ptsbao.club/){#ptsbao-api}|PTSBAO (烧包) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[PTSBAO (烧包)](https://ptsbao.club/){#ptsbao}|PTSBAO (烧包) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[PTSKIT](https://www.ptskit.org/){#ptskit}|PTSKIT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[PTSKIT (API)](https://www.ptskit.org/){#ptskit-api}|PTSKIT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
