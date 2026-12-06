@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-05T06:09:28.925229
+date: 2026-12-06T05:56:07.599475
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-05T06:09:28.925229
+dateCreated: 2026-12-06T05:56:07.599475
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.1.0.5829` / [Commit: a5cc0a70c5560b4ff1b5c4857dcab765fb8b27c2](https://github.com/Prowlarr/Prowlarr/commit/a5cc0a70c5560b4ff1b5c4857dcab765fb8b27c2)
-  - [Prowlarr Indexers Commit: ae230cfe6b36c253078b0dd0bf9aeec7b7c5293f](https://github.com/Prowlarr/Indexers/commit/ae230cfe6b36c253078b0dd0bf9aeec7b7c5293f)
+  - Prowlarr Build `3.1.0.5829` / [Commit: 49a3283e33fadb37642c33bc52967656a722ef76](https://github.com/Prowlarr/Prowlarr/commit/49a3283e33fadb37642c33bc52967656a722ef76)
+  - [Prowlarr Indexers Commit: 819e0f0d984b66516422f057a4dd53cf1f1f68dd](https://github.com/Prowlarr/Indexers/commit/819e0f0d984b66516422f057a4dd53cf1f1f68dd)
 
 ---
 
@@ -106,7 +106,7 @@ dateCreated: 2026-12-05T06:09:28.925229
 |[VST Torrentz](https://vsttorrentz.net/){#vsttorrents}|VST Torrentz is a Public site for AUDIO apps, plugins and samples|English (United States)|
 |[VSTHouse](https://vsthouse.ru/){#vsthouse}|VSTHouse is a RUSSIAN Public site for AUDIO apps, plugins and samples|Russian (Russia)|
 |[VSTorrent](https://vstorrent.org/){#vstorrent}|VSTorrent is a Public site for AUDIO apps, plugins and samples|English (United States)|
-|[World-torrent](https://www.darkfox8.cc/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
+|[World-torrent](https://www.darkfox.ws/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
 |[XXXClub](https://xxxclub.to/){#xxxclub}|XXXClub is a Public torrent site for 3X|English (United States)|
 |[xxxtor](https://xxxtor.com/){#xxxtor}|xxxtor is a RUSSIAN Public Torrent Tracker for 3X|Russian (Russia)|
 |[YTS](https://yts.pw/){#yts}|YTS is a Public torrent site specialising in HD movies of small size|English (United States)|
