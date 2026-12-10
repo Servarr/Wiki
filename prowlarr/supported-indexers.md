@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-09T09:48:17.051571
+date: 2026-12-10T13:06:47.526907
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-09T09:48:17.051571
+dateCreated: 2026-12-10T13:06:47.526907
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.2.0.5844` / [Commit: 3253468044cedb4ad8dd411656bbb4d3b3411c9a](https://github.com/Prowlarr/Prowlarr/commit/3253468044cedb4ad8dd411656bbb4d3b3411c9a)
-  - [Prowlarr Indexers Commit: 4d99d03f549a5fa40936cf8947da29e7c030af09](https://github.com/Prowlarr/Indexers/commit/4d99d03f549a5fa40936cf8947da29e7c030af09)
+  - Prowlarr Build `3.2.1.5852` / [Commit: 5d73e40df1cb94bb92837ecc222bd66d640060e0](https://github.com/Prowlarr/Prowlarr/commit/5d73e40df1cb94bb92837ecc222bd66d640060e0)
+  - [Prowlarr Indexers Commit: 99add58c7e039705b5955f54f3960390155e235c](https://github.com/Prowlarr/Indexers/commit/99add58c7e039705b5955f54f3960390155e235c)
 
 ---
 
@@ -231,7 +231,7 @@ dateCreated: 2026-12-09T09:48:17.051571
 |[BakaBT](https://bakabt.me/){#bakabt}|Anime Community|English (United States)|
 |[baoziPT](https://p.t-baozi.cc/){#baozipt}|baoziPT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[baoziPT (API)](https://p.t-baozi.cc/){#baozipt-api}|baoziPT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
-|[Beload](https://beload.org/){#beload}|Beload is a HUNGARIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
+|[Beload](https://beload.pro/){#beload}|Beload is a HUNGARIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |[Best-Core](https://best-core.info/){#bestcore}|Best-Core is a HUNGARIAN Private Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |[BeyondHD](https://beyond-hd.me/){#beyondhd}|BeyondHD (BHD) is a Private Torrent Tracker for HD MOVIES / TV|English (United States)|
 |[Bibliotik](https://bibliotik.me/){#bibliotik}|Bibliotik is a Private Torrent Tracker for EBOOKS and AUDIOBOOKS|English (United States)|
