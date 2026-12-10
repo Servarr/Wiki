@@ -62,8 +62,6 @@ dateCreated: 2021-08-14T18:19:59.428Z
   - [append](#append)
   - [tolower](#tolower)
   - [toupper](#toupper)
-  - [base64decode](#base64decode)
-  - [base64encode](#base64encode)
   - [replace](#replace)
   - [split](#split)
   - [trim](#trim)
@@ -1954,34 +1952,6 @@ filters:
   # input: my movie title 1080p
   - name: toupper
   # result: MY MOVIE TITLE 1080P
-```
-
-## base64decode
-
-Decodes a URL-safe Base64 *string* (`-` and `_` in place of `+` and `/`, no `=` padding) to UTF-8 text.
-
-Example:
-
-```yaml
-selector: a.download
-attribute: data-token
-filters:
-  # input: aHR0cHM6Ly9leGFtcGxlLmNvbS8
-  - name: base64decode
-  # result: https://example.com/
-```
-
-## base64encode
-
-Encodes a *string* as URL-safe Base64 (`-` and `_` in place of `+` and `/`, no `=` padding).
-
-Example:
-
-```yaml
-filters:
-  # input: https://example.com/
-  - name: base64encode
-  # result: aHR0cHM6Ly9leGFtcGxlLmNvbS8
 ```
 
 ## replace
