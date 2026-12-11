@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-10T13:06:47.526907
+date: 2026-12-11T13:47:37.084740
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-10T13:06:47.526907
+dateCreated: 2026-12-11T13:47:37.084740
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.2.1.5852` / [Commit: 5d73e40df1cb94bb92837ecc222bd66d640060e0](https://github.com/Prowlarr/Prowlarr/commit/5d73e40df1cb94bb92837ecc222bd66d640060e0)
-  - [Prowlarr Indexers Commit: 99add58c7e039705b5955f54f3960390155e235c](https://github.com/Prowlarr/Indexers/commit/99add58c7e039705b5955f54f3960390155e235c)
+  - [Prowlarr Indexers Commit: 9c97272eaa0b6fd5b622352aa4d94d128f728f0e](https://github.com/Prowlarr/Indexers/commit/9c97272eaa0b6fd5b622352aa4d94d128f728f0e)
 
 ---
 
@@ -28,7 +28,7 @@ dateCreated: 2026-12-10T13:06:47.526907
 |:--|:--|:--|
 |[0Magnet](https://16mag.net/){#0magnet}|ØMagnet is a CHINESE Public tracker for Asian 3X (JAV)|Chinese (China)|
 |[1337x](https://1337x.to/){#1337x}|1337x is a Public torrent site that offers verified torrent downloads|English (United States)|
-|[52BT](https://g6dvq6ii.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
+|[52BT](https://is290ll2.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[ACG\.RIP](https://acg.rip/){#acgrip}|ACG\.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents|Chinese (China)|
 |[Anibt](https://anibt.net/){#anibt}|Anibt is a CHINESE Public aggregate indexer for ANIME"|Chinese (China)|
 |[Anidex](https://anidex.info/){#anidex}|Anidex is a Public torrent tracker and indexer, primarily for English fansub groups of anime|English (United States)|
@@ -247,6 +247,7 @@ dateCreated: 2026-12-10T13:06:47.526907
 |[Bittorrentfiles](https://bittorrentfiles.me/){#bittorrentfiles}|Bittorrentfiles is a Private GERMAN Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
 |[BiTTuRK](https://bitturk.net/){#bitturk}|BiTTuRK is a TURKISH Private Torrent Tracker for HD MOVIES / TV / GENERAL\. This Indexer is for English only|English (United States)|
 |[BJ-Share](https://bj-share.info/){#bjshare}|BJ-Share is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
+|[BlueBird](https://bluebird-hd.org/){#bluebird}|BlueBird is a RUSSIAN Private Torrent Tracker for HD MOVIES|Russian (Russia)|
 |[BlueTorrents](https://bluetorrents.com/){#bluetorrents}|BlueTorrents is a Private Torrent Tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[BlurayTracker](https://bluraytracker.cz/){#bluraytracker}|BlurayTracker is a CZECH Private Torrent Tracker for MOVIES / TV / GENERAL|Czech (Czech Republic)|
 |[Blutopia (API)](https://blutopia.cc/){#blutopia-api}|Blutopia (BLU) is a Private Torrent Tracker for HD MOVIES / TV|English (United States)|
