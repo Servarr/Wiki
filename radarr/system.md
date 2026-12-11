@@ -36,6 +36,9 @@ dateCreated: 2021-05-25T02:28:35.194Z
       - [Invalid API Key](#invalid-api-key)
       - [Package Maintainer Message](#package-maintainer-message)
       - [Allowed Hosts Not Configured](#allowed-hosts-not-configured)
+      - [OIDC Not Configured](#oidc-not-configured)
+      - [OIDC Authority Not Secure](#oidc-authority-not-secure)
+      - [OIDC Configuration Unavailable](#oidc-configuration-unavailable)
     - [Download Clients](#download-clients)
       - [No download client is available](#no-download-client-is-available)
       - [Unable to communicate with download client](#unable-to-communicate-with-download-client)
@@ -238,6 +241,27 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 - Allowed Hosts is not configured, so Radarr will accept requests for any hostname. Set [Allowed Hosts](/radarr/settings#host) to a comma-separated list of the hostnames and IP addresses Radarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Radarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
+
+#### OIDC Not Configured
+
+{#oidc-not-configured}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Authentication is set to OpenID Connect (OIDC), but the Authority, Client ID, Client Secret, User, and Scopes are not all set.
+- Fill in every field under [Settings => General => Security](/radarr/settings#security), or set the `RADARR__AUTH__OIDC*` [environment variables](/radarr/environment-variables). Until then, signing in with your identity provider will not work.
+
+#### OIDC Authority Not Secure
+
+{#oidc-authority-not-secure}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). The OIDC Authority must start with `https://`.
+- Change the Authority to the HTTPS address of your identity provider.
+
+#### OIDC Configuration Unavailable
+
+{#oidc-configuration-unavailable}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Radarr could not retrieve the OIDC configuration from the Authority, so signing in with your identity provider fails until it is reachable.
+- Check that the Authority address is correct, that Radarr can reach it (DNS, firewall, proxy), and that its certificate is valid.
 
 ### Download Clients
 

@@ -11,6 +11,9 @@ dateCreated: 2025-10-31T12:02:16.100Z
 > For Sonarr v4 specific FAQ entries - Please see the [Sonarr v4 FAQ](/sonarr/faq-v4)
 {.is-info}
 
+> Sonarr v5 is a pre-release (first build v5.0.0.2569). For v5 specific FAQ entries - Please see the [Sonarr v5 FAQ](/sonarr/faq-v5)
+{.is-info}
+
 # Sonarr Basics
 
 ## How does Sonarr find episodes
@@ -289,6 +292,9 @@ If you have adjusted your Series Name format after Sonarr has already created so
 
 > **Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
 {.is-danger}
+
+> Sonarr v5 pre-release builds are published from the `develop` branch. See the [Sonarr v5 FAQ](/sonarr/faq-v5).
+{.is-info}
 
 > v3 **non-docker** installs **cannot** be upgraded directly to v4 and require installing Sonarr v4
 {.is-info}

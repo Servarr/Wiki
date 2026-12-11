@@ -288,7 +288,7 @@ As of Lidarr v2, **authentication is mandatory.** The config file must include `
 
 #### Authentication Method
 
-- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0; an existing `Basic` config is converted to `Forms` on load.
+- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0.4855 (pre-release; stable since v3.1.0.4875); an existing `Basic` config is converted to `Forms` on load.
 - `Forms` — login page. Recommended for all UI-exposed installs.
 - `External` — disables app authentication entirely. Only use this for installs behind an external authentication layer (Authelia, Authentik, nginx auth). Configurable via the config file only. Don't use this unless the external auth is actually enforced on the request path.
 
