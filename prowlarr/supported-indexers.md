@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-11T13:47:37.084740
+date: 2026-12-13T11:48:07.125538
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-11T13:47:37.084740
+dateCreated: 2026-12-13T11:48:07.125538
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.2.1.5852` / [Commit: 5d73e40df1cb94bb92837ecc222bd66d640060e0](https://github.com/Prowlarr/Prowlarr/commit/5d73e40df1cb94bb92837ecc222bd66d640060e0)
-  - [Prowlarr Indexers Commit: 9c97272eaa0b6fd5b622352aa4d94d128f728f0e](https://github.com/Prowlarr/Indexers/commit/9c97272eaa0b6fd5b622352aa4d94d128f728f0e)
+  - Prowlarr Build `3.2.1.5860` / [Commit: c7e320583bcf035dc2ab5ea4456dd14e7d6deea9](https://github.com/Prowlarr/Prowlarr/commit/c7e320583bcf035dc2ab5ea4456dd14e7d6deea9)
+  - [Prowlarr Indexers Commit: 087e4e662a2bcf71e8d4e45c7bb35434b7f78a19](https://github.com/Prowlarr/Indexers/commit/087e4e662a2bcf71e8d4e45c7bb35434b7f78a19)
 
 ---
 
@@ -59,6 +59,7 @@ dateCreated: 2026-12-11T13:47:37.084740
 |[Mac Torrents Download](https://www.torrentmac.net/){#mactorrentsdownload}|Mac Torrents Download is a Public tracker for Mac software|English (United States)|
 |[Magnet Cat](https://magnetcatcat.com/){#magnetcat}|Magnet Cat is a Public Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[MagnetDownload](https://www.magnetdownload.com/){#magnetdownload}|MagnetDownload is a Public DHT Crawler|English (United States)|
+|[Magnetissimo (Local DHT)](http://127.0.0.1:4000/){#magnetissimo}|Magnetissimo is a self-hosted BitTorrent DHT search engine|English (United States)|
 |[MegaPeer](https://megapeer.vip/){#megapeer}|MegaPeer is a RUSSIAN Public Torrent Tracker for MOVIES / TV|Russian (Russia)|
 |[Mikan](https://mikanani.me/){#mikan}|Mikan is a CHINESE Public torrent tracker for ANIME|Chinese (China)|
 |[MixtapeTorrent](http://www.mixtapetorrent.com/){#mixtapetorrent}|MixtapeTorrent is a Public Music site for MixTapes|English (United States)|
@@ -207,6 +208,7 @@ dateCreated: 2026-12-11T13:47:37.084740
 |[alingPT (API)](https://pt.aling.de/){#alingpt-api}|alingPT is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
 |[AlphaRatio](https://alpharatio.cc/){#alpharatio}|AlphaRatio(AR) is a Private Torrent Tracker for 0DAY / GENERAL|English (United States)|
 |[Amigos Share Club](https://amigos-share.club/){#amigosshare}|Amigos Share Club (ASC) is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
+|[Angel-of-Liberty](https://angel-of-liberty.com/){#angel-of-liberty}|Angel-of-Liberty is a GERMAN Private Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
 |[AnimeBytes](https://animebytes.tv/){#animebytes}|AnimeBytes (AB) is the largest private torrent tracker that specialises in anime and anime-related content|English (United States)|
 |[AnimeTorrents\.ro](https://animetorrents.io/){#animetorrentsro}|AnimeTorrents\.ro (Anime Torrents Romania) is a ROMANIAN Private Torrent Tracker for ANIME / MANGA|Romanian (Romania)|
 |AnimeTosho{#torznab}|Anime NZB/DDL mirror|English (United States)|
