@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-13T11:48:07.125538
+date: 2026-12-14T12:34:37.171045
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-13T11:48:07.125538
+dateCreated: 2026-12-14T12:34:37.171045
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.2.1.5860` / [Commit: c7e320583bcf035dc2ab5ea4456dd14e7d6deea9](https://github.com/Prowlarr/Prowlarr/commit/c7e320583bcf035dc2ab5ea4456dd14e7d6deea9)
-  - [Prowlarr Indexers Commit: 087e4e662a2bcf71e8d4e45c7bb35434b7f78a19](https://github.com/Prowlarr/Indexers/commit/087e4e662a2bcf71e8d4e45c7bb35434b7f78a19)
+  - [Prowlarr Indexers Commit: 75ba54022917dce16f8e58e055744d455f61cb80](https://github.com/Prowlarr/Indexers/commit/75ba54022917dce16f8e58e055744d455f61cb80)
 
 ---
 
@@ -28,7 +28,7 @@ dateCreated: 2026-12-13T11:48:07.125538
 |:--|:--|:--|
 |[0Magnet](https://16mag.net/){#0magnet}|ØMagnet is a CHINESE Public tracker for Asian 3X (JAV)|Chinese (China)|
 |[1337x](https://1337x.to/){#1337x}|1337x is a Public torrent site that offers verified torrent downloads|English (United States)|
-|[52BT](https://is290ll2.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
+|[52BT](https://8vney4ul.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[ACG\.RIP](https://acg.rip/){#acgrip}|ACG\.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents|Chinese (China)|
 |[Anibt](https://anibt.net/){#anibt}|Anibt is a CHINESE Public aggregate indexer for ANIME"|Chinese (China)|
 |[Anidex](https://anidex.info/){#anidex}|Anidex is a Public torrent tracker and indexer, primarily for English fansub groups of anime|English (United States)|
@@ -171,7 +171,7 @@ dateCreated: 2026-12-13T11:48:07.125538
 |[SkTorrent\.org](https://sktorrent.org/){#sktorrent-org}|SkTorrent\.org is a Semi-Private torrent site for MOVIES / TV/ GENERAL|English (United States)|
 |[themixingbowl](https://tmb.dj/){#themixingbowl}|themixingbowl (TMB) is a Semi-Private Torrent Tracker for DJ Music mixes|English (United States)|
 |[Toloka\.to](https://toloka.to/){#toloka.to}|Toloka\.to is a Semi-Private Ukrainian torrent site with a thriving file-sharing community|Ukrainian (Ukraine)|
-|[TorrentMasters](https://torrentmasters.org/){#torrentmasters}|TorrentMasters is a HUNGARIAN semi-private tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
+|[TorrentMasters](https://torrentmasters.pro/){#torrentmasters}|TorrentMasters is a HUNGARIAN semi-private tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |[TR4KER](https://tr4ker.net/){#tr4ker}|TR4KER is a FRENCH Semi-Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
 |[TrahT](https://traht.org/){#traht}|TrahT is a RUSSIAN Semi-Private Torrent Tracker for 3X|Russian (Russia)|
 |[TribalMixes](https://www.tribalmixes.com/){#tribalmixes}|TribalMixes is a Semi-Private Torrent Tracker for DJ MIXES|English (United Kingdom)|
