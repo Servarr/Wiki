@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-14T12:34:37.171045
+date: 2026-12-15T18:26:49.968128
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-14T12:34:37.171045
+dateCreated: 2026-12-15T18:26:49.968128
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.2.1.5860` / [Commit: c7e320583bcf035dc2ab5ea4456dd14e7d6deea9](https://github.com/Prowlarr/Prowlarr/commit/c7e320583bcf035dc2ab5ea4456dd14e7d6deea9)
-  - [Prowlarr Indexers Commit: 75ba54022917dce16f8e58e055744d455f61cb80](https://github.com/Prowlarr/Indexers/commit/75ba54022917dce16f8e58e055744d455f61cb80)
+  - [Prowlarr Indexers Commit: 0afd421098be9e9971b2f6d8ae4c68a951ac7ab5](https://github.com/Prowlarr/Indexers/commit/0afd421098be9e9971b2f6d8ae4c68a951ac7ab5)
 
 ---
 
@@ -163,7 +163,6 @@ dateCreated: 2026-12-14T12:34:37.171045
 |[RGFootball](https://rgfootball.net/){#rgfootball}|RGFootball is a RUSSIAN Sports torrent tracker|Russian (Russia)|
 |[RinTor](https://rintor.org/){#rintor}|RinTor is a Semi-Private Tracker for 3X|Russian (Russia)|
 |[RiperAM](https://riperam.org/){#riperam}|RiperAM is a RUSSIAN Semi-Private Torrent Tracker for MOVIES / TV|Russian (Russia)|
-|[RUDUB](https://r4.rudub.world/){#rudub}|RUDUB (ex-BaibaKoTV) is a RUSSIAN Semi-Private Torrent Tracker for TV|Russian (Russia)|
 |[Rustorka](https://rustorka.com/){#rustorka}|Rustorka is a RUSSIAN Semi-Private Torrent Tracker for MOVIES / TV / GENERAL|Russian (Russia)|
 |[RuTracker\.org](https://rutracker.org/){#rutracker.org}|RuTracker\.org is a RUSSIAN Semi-Private site with a thriving file-sharing community|Russian (Russia)|
 |[seleZen](https://use.selezen.club/){#selezen}|seleZen is a RUSSIAN Semi-Private Torrent Tracker for MOVIES|Russian (Russia)|
@@ -210,6 +209,7 @@ dateCreated: 2026-12-14T12:34:37.171045
 |[Amigos Share Club](https://amigos-share.club/){#amigosshare}|Amigos Share Club (ASC) is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
 |[Angel-of-Liberty](https://angel-of-liberty.com/){#angel-of-liberty}|Angel-of-Liberty is a GERMAN Private Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
 |[AnimeBytes](https://animebytes.tv/){#animebytes}|AnimeBytes (AB) is the largest private torrent tracker that specialises in anime and anime-related content|English (United States)|
+|[AnimeCove (API)](https://animecove.moe/){#animecove-api}|AnimeCove (AC) is a Private Torrent Tracker for ANIME|English (United States)|
 |[AnimeTorrents\.ro](https://animetorrents.io/){#animetorrentsro}|AnimeTorrents\.ro (Anime Torrents Romania) is a ROMANIAN Private Torrent Tracker for ANIME / MANGA|Romanian (Romania)|
 |AnimeTosho{#torznab}|Anime NZB/DDL mirror|English (United States)|
 |[AnimeWorld (API)](https://animeworld.cx/){#animeworld-api}|AnimeWorld (AW) is a GERMAN Private Torrent Tracker for ANIME / MANGA / HENTAI|German (Germany)|
