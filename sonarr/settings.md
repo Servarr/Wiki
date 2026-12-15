@@ -626,7 +626,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Min - The minimum Megabytes per Minute (MB/min) a quality can have.
 - Max - The maximum Megabytes per Minute (MB/min) a quality can have.
 
-> Since Sonarr v5.0.0.2668 (pre-release), the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
+> Since Sonarr v5.0.0.2569 (pre-release), the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
 {.is-info}
 
 ## Qualities Defined
