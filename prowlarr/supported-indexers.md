@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-15T18:26:49.968128
+date: 2026-12-16T11:03:25.723796
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-15T18:26:49.968128
+dateCreated: 2026-12-16T11:03:25.723796
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.2.1.5860` / [Commit: c7e320583bcf035dc2ab5ea4456dd14e7d6deea9](https://github.com/Prowlarr/Prowlarr/commit/c7e320583bcf035dc2ab5ea4456dd14e7d6deea9)
-  - [Prowlarr Indexers Commit: 0afd421098be9e9971b2f6d8ae4c68a951ac7ab5](https://github.com/Prowlarr/Indexers/commit/0afd421098be9e9971b2f6d8ae4c68a951ac7ab5)
+  - [Prowlarr Indexers Commit: 84efb4528e4121d43a692200a43c6be836dd8376](https://github.com/Prowlarr/Indexers/commit/84efb4528e4121d43a692200a43c6be836dd8376)
 
 ---
 
@@ -668,6 +668,7 @@ dateCreated: 2026-12-15T18:26:49.968128
 |[XWT-Classics2FA](https://xwt-classics.net/){#xwtclassics2fa}|XWT-Classics is a Private Torrent Tracker for CLASSIC PROFESSIONAL WRESTLING\. This indexer uses cookie login for 2FA|English (United States)|
 |[XWtorrents](https://xtremewrestlingtorrents.net/){#xwtorrents}|XtremeWrestlingTorrents (XWT) is a Private Torrent Tracker for PROFESSIONAL WRESTLING / MMA|English (United States)|
 |[XWtorrents2FA](https://xtremewrestlingtorrents.net/){#xwtorrents2fa}|XtremeWrestlingTorrents (XWT) is a Private Torrent Tracker for PROFESSIONAL WRESTLING / MMA\. This indexer uses cookie login for 2FA|English (United States)|
+|[YemaPT](https://www.yemapt.org/){#yemapt}|YemaPT is a CHINESE Private Torrent Tracker for GENERAL|Chinese (China)|
 |[YggReborn (API)](https://www.yggreborn.org/){#yggreborn-api}|YggReborn is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
 |[YUSCENE (API)](https://yu-scene.net/){#yuscene-api}|YUSCENE is a Private Tracker for MOVIES / TV|English (United States)|
 |[Zappateers](https://zappateers.com/){#zappateers}|Zappateers is a Private Torrent Tracker for Frank Zappa MUSIC|English (United States)|
