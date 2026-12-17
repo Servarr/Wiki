@@ -338,6 +338,5 @@ This is typically caused by:
 
 - [Lidarr Searching & Indexers](/lidarr/troubleshooting#searches-indexers-and-trackers)
 - [Radarr Searching & Indexers](/radarr/troubleshooting#searches-indexers-and-trackers)
-- [Readarr Searching & Indexers](/readarr/troubleshooting#searches-indexers-and-trackers)
 - [Sonarr Searching & Indexers](/sonarr/troubleshooting#searches-indexers-and-trackers)
 {.links-list}

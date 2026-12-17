@@ -8,7 +8,6 @@
 ### Version v3.0.0 2022-02-03 - Bakerboy448 (Rewrote script to prompt for user/group and made generic for all \*Arrs)
 ### Version v3.0.1 2022-02-05 - aeramor (typo fix line 179: 'chown "$app_uid":"$app_uid" -R "$bindir"' -> 'chown "$app_uid":"$app_guid" -R "$bindir"')
 ### Version v3.0.3 2022-02-06 - Bakerboy448 fixup ownership
-### Version v3.0.3a Readarr to develop
 ### Version v3.0.4 2022-03-01 - Add sleep before checking service status
 ### Version v3.0.6 2022-04-26 - Bakerboy448 - binaries to group
 ### Version v3.0.7 2023-01-05 - Bakerboy448 - Prowlarr to master
