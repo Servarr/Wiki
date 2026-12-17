@@ -1,9 +1,9 @@
 ---
 title: Report a Bug
-description: Guidelines for reporting bugs and issues across all Servarr applications including Sonarr, Radarr, Lidarr, Readarr, and Prowlarr
+description: Guidelines for reporting bugs and issues across all Servarr applications including Sonarr, Radarr, Lidarr, and Prowlarr
 published: true
 date: 2023-06-26T02:47:03.542Z
-tags: radarr, sonarr, lidarr, readarr, prowlarr, troubleshooting, scripts
+tags: radarr, sonarr, lidarr, prowlarr, troubleshooting, scripts
 editor: markdown
 dateCreated: 2023-06-26T02:47:03.542Z
 ---
@@ -24,4 +24,4 @@ When reporting a bug, please be prepared to supply the following information
 
 ## Bug Reporting Links
 
-[![Lidarr.png](/assets/lidarr/logos/48.png)](https://github.com/Lidarr/Lidarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Prowlarr.png](/assets/prowlarr/logos/48.png)](https://github.com/Prowlarr/Prowlarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Radarr.png](/assets/radarr/logos/48.png)](https://github.com/Radarr/Radarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Readarr.png](/assets/readarr/logos/48.png)](https://github.com/Readarr/Readarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Sonarr.png](/assets/sonarr/logos/48.png)](https://github.com/Sonarr/Sonarr/issues/new?template=bug_report.yml)&emsp;{.links-list}
+[![Lidarr.png](/assets/lidarr/logos/48.png)](https://github.com/Lidarr/Lidarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Prowlarr.png](/assets/prowlarr/logos/48.png)](https://github.com/Prowlarr/Prowlarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Radarr.png](/assets/radarr/logos/48.png)](https://github.com/Radarr/Radarr/issues/new?template=bug_report.yml&labels=Type%3A+Bug%2CStatus%3A+Needs+Triage)&emsp;[![Sonarr.png](/assets/sonarr/logos/48.png)](https://github.com/Sonarr/Sonarr/issues/new?template=bug_report.yml)&emsp;{.links-list}

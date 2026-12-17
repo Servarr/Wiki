@@ -3,7 +3,7 @@ title: Docker Guide
 description: Servarr Docker Guide - Overview of Docker Concepts, Hardlink Concepts, and Linux Ownership and Permissions
 published: true
 date: 2026-06-04T13:54:44.311Z
-tags: radarr, sonarr, lidarr, readarr, prowlarr, troubleshooting, docker, synology, installation, scripts
+tags: radarr, sonarr, lidarr, prowlarr, troubleshooting, docker, synology, installation, scripts
 editor: markdown
 dateCreated: 2021-05-16T20:23:46.192Z
 ---
@@ -63,7 +63,7 @@ dateCreated: 2021-05-16T20:23:46.192Z
 > `Multiple users and a shared group` does not apply to Unraid which does things a little differently and runs all containers as `nobody:users`. See TRaSH's Hardlink's Unraid Guide for details and the `Consistent and well planned paths` section that does apply.
 {.is-info}
 
-**TL;DR**: An [eponymous](https://www.dictionary.com/browse/eponymous) user per daemon and a shared group with a umask of `002`. Consistent path definitions between *all* containers that maintains the folder structure. Using one volume (so the download folder and library folder are on the same file system)  makes [hardlinks](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-hardlinks) and [instant moves (atomic moves)](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-instant-moves-atomic-moves) possible for Sonarr, Radarr, Lidarr and Readarr. And most of all, ignore *most* of the Docker image’s path documentation!
+**TL;DR**: An [eponymous](https://www.dictionary.com/browse/eponymous) user per daemon and a shared group with a umask of `002`. Consistent path definitions between *all* containers that maintains the folder structure. Using one volume (so the download folder and library folder are on the same file system)  makes [hardlinks](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-hardlinks) and [instant moves (atomic moves)](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/#what-are-instant-moves-atomic-moves) possible for Sonarr, Radarr, and Lidarr. And most of all, ignore *most* of the Docker image’s path documentation!
 
 > Note: Many folks find [TRaSH's Hardlink Tutorial](https://trash-guides.info/hardlinks/) helpful and easier to understand than this guide. This guide is more conceptual in nature while TRaSH's tutorial walks you through the process.
 {.is-info}
@@ -431,7 +431,7 @@ Getting a `docker-compose.yml` from running instances is possible with [docker-a
 For some users this could be:
 
 ```shell
-    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/red5d/docker-autocompose lidarr prowlarr radarr readarr sonarr qbittorrent
+    docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/red5d/docker-autocompose lidarr prowlarr radarr sonarr qbittorrent
 ```
 
 ## Troubleshoot networking
@@ -491,7 +491,6 @@ Most Docker images don’t have many useful tools in them for troubleshooting, b
   - [sonarr](https://hotio.dev/containers/sonarr)
   - [radarr](https://hotio.dev/containers/radarr)
   - [lidarr](https://hotio.dev/containers/lidarr)
-  - [readarr](https://hotio.dev/containers/readarr)
   - [prowlarr](https://hotio.dev/containers/prowlarr) for usenet and torrent tracker searching
   - [qbittorrent](https://hotio.dev/containers/qbittorrent/)
   - [NZBGet](https://hotio.dev/containers/nzbget/)
