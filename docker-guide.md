@@ -3,7 +3,7 @@ title: Docker Guide
 description: Servarr Docker Guide - Overview of Docker Concepts, Hardlink Concepts, and Linux Ownership and Permissions
 published: true
 date: 2026-06-04T13:54:44.311Z
-tags: radarr, sonarr, lidarr, readarr, prowlarr, troubleshooting, docker, synology, installation, whisparr, scripts
+tags: radarr, sonarr, lidarr, readarr, prowlarr, troubleshooting, docker, synology, installation, scripts
 editor: markdown
 dateCreated: 2021-05-16T20:23:46.192Z
 ---

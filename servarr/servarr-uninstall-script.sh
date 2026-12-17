@@ -56,7 +56,7 @@ service_is_running() {
 }
 
 # Array of services
-services=("lidarr" "prowlarr" "radarr" "readarr" "whisparr")
+services=("lidarr" "prowlarr" "radarr" "readarr")
 
 ### Fake echo to let the user think the computer is searching
 

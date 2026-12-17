@@ -10,7 +10,6 @@
 ### Version v3.0.3 2022-02-06 - Bakerboy448 fixup ownership
 ### Version v3.0.3a Readarr to develop
 ### Version v3.0.4 2022-03-01 - Add sleep before checking service status
-### Version v3.0.5 2022-04-03 - VP-EN (Added Whisparr)
 ### Version v3.0.6 2022-04-26 - Bakerboy448 - binaries to group
 ### Version v3.0.7 2023-01-05 - Bakerboy448 - Prowlarr to master
 ### Version v3.0.8 2023-04-20 - Bakerboy448 - Shellcheck fixes & remove prior tarballs
@@ -68,7 +67,7 @@ echo -e "Running Servarr Install Script - Version ${brown}[$scriptversion]${rese
 echo ""
 echo "Select the application to install: "
 echo ""
-select app in lidarr prowlarr radarr whisparr quit; do
+select app in lidarr prowlarr radarr quit; do
 
     case $app in
     lidarr)
@@ -90,13 +89,6 @@ select app in lidarr prowlarr radarr whisparr quit; do
         app_prereq="curl sqlite3 libsqlite3-0 libicu-dev" # Required packages
         app_umask="0002"                     # UMask the Service will run as
         branch="master"                      # {Update me if needed} branch to install
-        break
-        ;;
-    whisparr)
-        app_port="6969"                      # Default App Port; Modify config.xml after install if needed
-        app_prereq="curl sqlite3 libsqlite3-0 libicu-dev" # Required packages
-        app_umask="0002"                     # UMask the Service will run as
-        branch="nightly"                     # {Update me if needed} branch to install
         break
         ;;
     quit)

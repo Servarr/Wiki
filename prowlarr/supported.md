@@ -30,8 +30,6 @@ Prowlarr can automatically sync indexers with various applications
   - [Refer to the Settings Page](/prowlarr/settings#applications)
 - Sonarr {#sonarr}
   - [Refer to the Settings Page](/prowlarr/settings#applications)
-- Whisparr {#whisparr}
-  - [Refer to the Settings Page](/prowlarr/settings#applications)
 
 # Download Clients
 
