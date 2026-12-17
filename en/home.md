@@ -67,4 +67,3 @@ At times, one may be able to edit on the Wiki directly, just authenticate with G
 - [<i class="fas fa-swatchbook"></i>&emsp;Lidarr Community Guide *Davo's TRaSH Guide for Lidarr*](/lidarr/community-guide)
 - [![16.png](/assets/servarr/servarr-dark-fav-16.png)&emsp;Community \*Arr Install Script *Unofficial Community Script for Servarr Apps*](/install-script)
 {.links-list}
-
