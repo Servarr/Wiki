@@ -26,8 +26,6 @@ Prowlarr can automatically sync indexers with various applications
   - [Refer to the Settings Page](/prowlarr/settings#applications)
 - Radarr {#radarr}
   - [Refer to the Settings Page](/prowlarr/settings#applications)
-- Readarr {#readarr}
-  - [Refer to the Settings Page](/prowlarr/settings#applications)
 - Sonarr {#sonarr}
   - [Refer to the Settings Page](/prowlarr/settings#applications)
 
