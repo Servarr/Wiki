@@ -14,7 +14,6 @@ radarr = "radarr"
 readarr = "readarr"
 servarr = "servarr"
 sonarr = "sonarr"
-whisparr = "whisparr"
 
 # Intentional names/terms that shouldn't be "corrected"
 aling = "aling" # tracker
