@@ -87,4 +87,3 @@ Still having issues? feel free to stop by one of our support sites for extra hel
 - [Donate *Donations*](https://readarr.com/donate)
 - [GitHub *Source Code*](https://github.com/readarr/readarr)
 {.links-list}
-
