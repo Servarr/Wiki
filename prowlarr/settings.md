@@ -111,7 +111,7 @@ Navigate to on `Settings` => `Indexer Proxies`, and then click the <kb>+</kb> to
 > Information on supported applications can be found at the [More Info (Supported)](/prowlarr/supported#applications) page for this section
 {.is-info}
 
-Here is where you will add the applications that use Prowlarr (Radarr, Sonarr, Lidarr, Readarr, etc.) and how they stay in sync with Prowlarr.
+Here is where you will add the applications that use Prowlarr (Radarr, Sonarr, Lidarr, etc.) and how they stay in sync with Prowlarr.
 
 - Click on `Settings` => `Apps`, and then click the <kb>+</kb> to add an app.
 - Sync App Indexers - Trigger a sync of all indexers to all applications
@@ -123,7 +123,7 @@ All programs you can add are listed. You should only add programs you currently 
 
 ![addlidarr.png](/assets/prowlarr/addlidarr.png)
 
-> Note: Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr, Radarr, and Readarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
+> Note: Indexers are synced based on the capabilities/categories they claim to support. If an indexer supports only `tv` categories it will not be synced to Lidarr or Radarr. It will only be synced to Sonarr "Supported" Categories can be selected as an advanced setting on a per app basis. **Also note that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories.**
 {.is-info}
 
 ## Application Settings

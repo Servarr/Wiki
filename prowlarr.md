@@ -3,7 +3,7 @@ title: Prowlarr
 description: Prowlarr Wiki Home
 published: true
 date: 2025-09-19T20:51:49.259Z
-tags: radarr, sonarr, lidarr, readarr, prowlarr, troubleshooting, installation, scripts, postgres
+tags: radarr, sonarr, lidarr, prowlarr, troubleshooting, installation, scripts, postgres, whisparr
 editor: markdown
 dateCreated: 2021-05-24T03:32:41.926Z
 ---

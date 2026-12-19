@@ -3,7 +3,7 @@ title: Useful Tools
 description: companions to the *Arr Suite of Applications or media hoarding in general. They are not maintained, developed, nor supported by the *Arr Development Team.
 published: true
 date: 2024-12-10T21:27:40.985Z
-tags: docker, lidarr, prowlarr, radarr, readarr, scripts, sonarr
+tags: docker, lidarr, prowlarr, radarr, scripts, sonarr
 editor: markdown
 dateCreated: 2021-06-05T20:51:53.183Z
 ---
@@ -70,7 +70,6 @@ Note that the application's database can be found in the Application Data Direct
 - [Lidarr Appdata Directory](/lidarr/appdata-directory)
 - [Prowlarr Appdata Directory](/prowlarr/appdata-directory)
 - [Radarr Appdata Directory](/radarr/appdata-directory)
-- [Readarr Appdata Directory](/readarr/appdata-directory)
 - [Sonarr Appdata Directory](/sonarr/appdata-directory)
 {.links-list}
 
@@ -215,7 +214,6 @@ For detailed environment variable documentation for each app, see:
 - [Sonarr Environment Variables](/sonarr/environment-variables)
 - [Radarr Environment Variables](/radarr/environment-variables)
 - [Lidarr Environment Variables](/lidarr/environment-variables)
-- [Readarr Environment Variables](/readarr/environment-variables)
 - [Prowlarr Environment Variables](/prowlarr/environment-variables)
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.
