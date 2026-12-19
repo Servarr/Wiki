@@ -32,11 +32,21 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `InstanceName`           | `APP`      | `INSTANCENAME`       | `SONARR__APP__INSTANCENAME`       |
 | `Theme`                  | `APP`      | `THEME`              | `SONARR__APP__THEME`              |
 | `LaunchBrowser`          | `APP`      | `LAUNCHBROWSER`      | `SONARR__APP__LAUNCHBROWSER`      |
+| `ProfilerEnabled` | `APP` | `PROFILERENABLED` | `SONARR__APP__PROFILERENABLED` |
+| `ProfilerPosition` | `APP` | `PROFILERPOSITION` | `SONARR__APP__PROFILERPOSITION` |
 | `ApiKey`                 | `AUTH`     | `APIKEY`             | `SONARR__AUTH__APIKEY`            |
 | `AuthenticationEnabled`  | `AUTH`     | `ENABLED`            | `SONARR__AUTH__ENABLED`           |
 | `AuthenticationMethod`   | `AUTH`     | `METHOD`             | `SONARR__AUTH__METHOD`            |
 | `AuthenticationRequired` | `AUTH`     | `REQUIRED`           | `SONARR__AUTH__REQUIRED`          |
 | `TrustCgnatIpAddresses`  | `AUTH`     | `TRUSTCGNATIPADDRESSES` | `SONARR__AUTH__TRUSTCGNATIPADDRESSES` |
+| `OidcAuthority` | `AUTH` | `OIDCAUTHORITY` | `SONARR__AUTH__OIDCAUTHORITY` |
+| `OidcClientId` | `AUTH` | `OIDCCLIENTID` | `SONARR__AUTH__OIDCCLIENTID` |
+| `OidcClientSecret` | `AUTH` | `OIDCCLIENTSECRET` | `SONARR__AUTH__OIDCCLIENTSECRET` |
+| `OidcUserIdentifier` | `AUTH` | `OIDCUSERIDENTIFIER` | `SONARR__AUTH__OIDCUSERIDENTIFIER` |
+| `OidcScopes` | `AUTH` | `OIDCSCOPES` | `SONARR__AUTH__OIDCSCOPES` |
+| `InitialUsername` | `AUTH` | `INITIALUSERNAME` | `SONARR__AUTH__INITIALUSERNAME` |
+| `InitialPassword` | `AUTH` | `INITIALPASSWORD` | `SONARR__AUTH__INITIALPASSWORD` |
+| `ResetToken` | `AUTH` | `RESETTOKEN` | `SONARR__AUTH__RESETTOKEN` |
 | `LogLevel`               | `LOG`      | `LEVEL`              | `SONARR__LOG__LEVEL`              |
 | `FilterSentryEvents`     | `LOG`      | `FILTERSENTRYEVENTS` | `SONARR__LOG__FILTERSENTRYEVENTS` |
 | `LogRotate`              | `LOG`      | `ROTATE`             | `SONARR__LOG__ROTATE`             |
@@ -55,6 +65,8 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `PostgresPassword`       | `POSTGRES` | `PASSWORD`           | `SONARR__POSTGRES__PASSWORD`      |
 | `PostgresMainDb`         | `POSTGRES` | `MAINDB`             | `SONARR__POSTGRES__MAINDB`        |
 | `PostgresLogDb`          | `POSTGRES` | `LOGDB`              | `SONARR__POSTGRES__LOGDB`         |
+| `PostgresMainDbConnectionString` | `POSTGRES` | `MAINDBCONNECTIONSTRING` | `SONARR__POSTGRES__MAINDBCONNECTIONSTRING` |
+| `PostgresLogDbConnectionString` | `POSTGRES` | `LOGDBCONNECTIONSTRING` | `SONARR__POSTGRES__LOGDBCONNECTIONSTRING` |
 | `UrlBase`                | `SERVER`   | `URLBASE`            | `SONARR__SERVER__URLBASE`         |
 | `BindAddress`            | `SERVER`   | `BINDADDRESS`        | `SONARR__SERVER__BINDADDRESS`     |
 | `AllowedHosts`           | `SERVER`   | `ALLOWEDHOSTS`       | `SONARR__SERVER__ALLOWEDHOSTS`    |
@@ -62,12 +74,22 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `EnableSsl`              | `SERVER`   | `ENABLESSL`          | `SONARR__SERVER__ENABLESSL`       |
 | `SslPort`                | `SERVER`   | `SSLPORT`            | `SONARR__SERVER__SSLPORT`         |
 | `SslCertPath`            | `SERVER`   | `SSLCERTPATH`        | `SONARR__SERVER__SSLCERTPATH`     |
+| `SslKeyPath` | `SERVER` | `SSLKEYPATH` | `SONARR__SERVER__SSLKEYPATH` |
 | `SslCertPassword`        | `SERVER`   | `SSLCERTPASSWORD`    | `SONARR__SERVER__SSLCERTPASSWORD` |
 | `TrustedNetworks`        | `SERVER`   | `TRUSTEDNETWORKS`    | `SONARR__SERVER__TRUSTEDNETWORKS` |
 | `UpdateMechanism`        | `UPDATE`   | `MECHANISM`          | `SONARR__UPDATE__MECHANISM`       |
 | `UpdateAutomatically`    | `UPDATE`   | `AUTOMATICALLY`      | `SONARR__UPDATE__AUTOMATICALLY`   |
 | `UpdateScriptPath`       | `UPDATE`   | `SCRIPTPATH`         | `SONARR__UPDATE__SCRIPTPATH`      |
 | `Branch`                 | `UPDATE`   | `BRANCH`             | `SONARR__UPDATE__BRANCH`          |
+
+> These variables were added in Sonarr v5.0.0.2569 (pre-release). Sonarr v4 ignores them:
+>
+> - `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, and `OIDCSCOPES` configure OpenID Connect sign-in.
+> - `INITIALUSERNAME` and `INITIALPASSWORD` set the first user when Sonarr creates it on a fresh install with Forms authentication. When the password is blank, Sonarr generates one and writes it to the log.
+> - `RESETTOKEN` sets a password reset token. Remove it once you no longer need it; see [Password Reset Token](/sonarr/system#password-reset-token).
+> - `PROFILERENABLED` and `PROFILERPOSITION` control the built-in profiler overlay.
+> - `MAINDBCONNECTIONSTRING`, `LOGDBCONNECTIONSTRING`, and `SSLKEYPATH` were also added in Sonarr v5.0.0.2569 (pre-release).
+{.is-info}
 
 ## Usage Examples
 
