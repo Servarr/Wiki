@@ -38,6 +38,7 @@ dateCreated: 2021-06-05T20:51:53.183Z
   - [Lidarr](#lidarr)
     - [AMD](#amd)
     - [AMVD](#amvd)
+    - [Tastearr](#tastearr)
   - [Radarr](#radarr)
   - [AMTD](#amtd)
   - [Subtitles](#subtitles)
@@ -290,6 +291,10 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 ### AMVD
 
 [Automated Music Video Downloader](https://github.com/RandomNinjaAtk/docker-amvd) RandomNinjaAtk/amvd is a Lidarr companion script to automatically download and tag Music Videos for use in other video applications (plex/kodi/jellyfin/emby)
+
+### Tastearr
+
+[Tastearr](https://github.com/stochastic-resonance-studio/tastearr) is a self-hosted Lidarr companion that scrapes year-end "best albums" lists, scores the artists you don't own yet against your library's genre taste, and serves the ones you approve as a Lidarr Custom Import List feed
 
 ## Radarr
 
