@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-20T03:45:52.000954
+date: 2026-12-21T04:04:29.614496
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-20T03:45:52.000954
+dateCreated: 2026-12-21T04:04:29.614496
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.2.1.5869` / [Commit: 51c6aab6474b4c24578b015a620e46743ea5d78b](https://github.com/Prowlarr/Prowlarr/commit/51c6aab6474b4c24578b015a620e46743ea5d78b)
-  - [Prowlarr Indexers Commit: a38c03f80f5a9bdb48c2580712c7de380562bfa5](https://github.com/Prowlarr/Indexers/commit/a38c03f80f5a9bdb48c2580712c7de380562bfa5)
+  - Prowlarr Build `3.3.0.5874` / [Commit: 5cabfc8114179fd9c607bba1ef99e85b066bc044](https://github.com/Prowlarr/Prowlarr/commit/5cabfc8114179fd9c607bba1ef99e85b066bc044)
+  - [Prowlarr Indexers Commit: fe4d6710fa6dbd3eb620f83c5c6b13e3b53dec6b](https://github.com/Prowlarr/Indexers/commit/fe4d6710fa6dbd3eb620f83c5c6b13e3b53dec6b)
 
 ---
 
@@ -53,7 +53,7 @@ dateCreated: 2026-12-20T03:45:52.000954
 |[Free JAV Torrent](https://www.freejavtorrent.com/){#freejavtorrent}|Free JAV Torrent is a Public tracker for Asian 3X (JAV)|English (United States)|
 |[Internet Archive](https://archive.org/){#internetarchive}|Internet Archive is a non-profit digital library offering free universal access to books, movies & music, as well as 406 billion archived web pages|English (United States)|
 |[kickasstorrents\.to](https://kickass.torrentbay.st/){#kickasstorrents-to}|kickasstorrents\.to is a Public KickAssTorrent clone for MOVIES / TV / GENERAL|English (United States)|
-|[kickasstorrents\.ws](https://kickass.ws/){#kickasstorrents-ws}|kickasstorrents\.ws is a Public KickAssTorrent clone for MOVIES / TV / GENERAL|English (United States)|
+|[kickasstorrents\.ws](https://kickasst.net/){#kickasstorrents-ws}|kickasstorrents\.ws is a Public KickAssTorrent clone for MOVIES / TV / GENERAL|English (United States)|
 |[Knaben](https://knaben.org/){#knaben}|Knaben is a Public torrent meta-search engine|English (United States)|
 |[LimeTorrents](https://www.limetorrents.fun/){#limetorrents}|LimeTorrents is a Public general torrent index with mostly verified torrents|English (United States)|
 |[LinuxTracker](https://linuxtracker.org/){#linuxtracker}|LinuxTracker is a Public Linux ISO Torrent Repository|English (United States)|
@@ -202,8 +202,6 @@ dateCreated: 2026-12-20T03:45:52.000954
 |[Aidoru!Online](https://aidoru-online.me/){#aidoruonline}|Aidoru!Online is a JAPANESE Private Torrent Tracker for Female Japanese Idol related files|English (United States)|
 |[Aither (API)](https://aither.cc/){#aither-api}|Aither is a Private Torrent Tracker for HD MOVIES / TV|English (United States)|
 |[AlaBala (API)](https://alabala.net/){#alabala-api}|AlaBala is a BULGARIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Bulgarian (Bulgaria)|
-|[alingPT](https://pt.aling.de/){#alingpt}|alingPT is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
-|[alingPT (API)](https://pt.aling.de/){#alingpt-api}|alingPT is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
 |[AlphaRatio](https://alpharatio.cc/){#alpharatio}|AlphaRatio(AR) is a Private Torrent Tracker for 0DAY / GENERAL|English (United States)|
 |[Amigos Share Club](https://amigos-share.club/){#amigosshare}|Amigos Share Club (ASC) is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
 |[Angel-of-Liberty](https://angel-of-liberty.com/){#angel-of-liberty}|Angel-of-Liberty is a GERMAN Private Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
