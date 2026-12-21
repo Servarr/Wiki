@@ -92,6 +92,6 @@ docker-compose up -d
 
 Visit [`http://ip:9000`](http://ip:9000) to complete setup (where `ip` is the IP address of your synology).
 
-# Setting up Sonarr/Radarr/Lidarr/Readarr
+# Setting up Sonarr/Radarr/Lidarr
 
-For guidance setting up Sonarr/Radarr/Lidarr/Readarr, see the [Docker Guide](/docker-guide), and **remember caveat 2 above.**
+For guidance setting up Sonarr/Radarr/Lidarr, see the [Docker Guide](/docker-guide), and **remember caveat 2 above.**

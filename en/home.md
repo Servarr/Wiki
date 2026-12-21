@@ -1,25 +1,23 @@
 ---
 title: Servarr
-description: Official wiki for Lidarr, Radarr, Readarr, Sonarr, and Whisparr
+description: Official wiki for Lidarr, Radarr, and Sonarr
 published: true
 date: '2026-12-17T22:03:13.539Z'
 tags:
   - radarr
   - sonarr
   - lidarr
-  - readarr
   - prowlarr
   - troubleshooting
   - docker
   - synology
   - installation
-  - whisparr
   - scripts
 editor: markdown
 dateCreated: '2021-05-16T02:37:25.239Z'
 ---
 
-Welcome to the consolidated wiki for Lidarr, Prowlarr, Radarr, Sonarr, and Whisparr. Collectively they are referred to as "\*Arr", "\*Arrs", "Starr", or "Starrs". They are designed to automatically grab, sort, organize, and monitor your Music, Movie, or TV Show collections for Lidarr, Radarr, Sonarr, and Whisparr; and to manage your indexers and keep them in sync with the aforementioned apps for Prowlarr.
+Welcome to the consolidated wiki for Lidarr, Prowlarr, Radarr, and Sonarr. Collectively they are referred to as "\*Arr", "\*Arrs", "Starr", or "Starrs". They are designed to automatically grab, sort, organize, and monitor your Music, Movie, and TV Show collections for Lidarr, Radarr, and Sonarr; and to manage indexers and keep them in sync with these apps through Prowlarr.
 
 Contributions are welcome via Pull Requests on our [repository](https://github.com/Servarr/Wiki).
 
@@ -31,9 +29,7 @@ At times, one may be able to edit on the Wiki directly, just authenticate with G
 
 - [![16.png](/assets/lidarr/logos/16.png)&emsp;Lidarr *Music*](/lidarr)
 - [![16.png](/assets/radarr/logos/16.png)&emsp;Radarr *Movies*](/radarr)
-- [![16.png](/assets/readarr/logos/16.png)&emsp;Readarr *Books*](/readarr)
 - [![16.png](/assets/sonarr/logos/16.png)&emsp;Sonarr *TV*](/sonarr)
-- [![16.png](/assets/whisparr/logos/16.png)&emsp;Whisparr *Adult Videos*](/whisparr)
 {.links-list}
 
 ## Indexer Management

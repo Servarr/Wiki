@@ -11,7 +11,6 @@ docker = "docker"
 lidarr = "lidarr"
 prowlarr = "prowlarr"
 radarr = "radarr"
-readarr = "readarr"
 servarr = "servarr"
 sonarr = "sonarr"
 
