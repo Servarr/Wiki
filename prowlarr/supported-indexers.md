@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-21T04:04:29.614496
+date: 2026-12-22T05:39:52.977395
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-21T04:04:29.614496
+dateCreated: 2026-12-22T05:39:52.977395
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.3.0.5874` / [Commit: 5cabfc8114179fd9c607bba1ef99e85b066bc044](https://github.com/Prowlarr/Prowlarr/commit/5cabfc8114179fd9c607bba1ef99e85b066bc044)
-  - [Prowlarr Indexers Commit: fe4d6710fa6dbd3eb620f83c5c6b13e3b53dec6b](https://github.com/Prowlarr/Indexers/commit/fe4d6710fa6dbd3eb620f83c5c6b13e3b53dec6b)
+  - [Prowlarr Indexers Commit: 23615e3a2e1ac5dd049bb3495a2f5c3c81e9123a](https://github.com/Prowlarr/Indexers/commit/23615e3a2e1ac5dd049bb3495a2f5c3c81e9123a)
 
 ---
 
@@ -220,7 +220,6 @@ dateCreated: 2026-12-21T04:04:29.614496
 |[ArabTorrents](https://arab-torrents.net/){#arabtorrents}|ArabTorrents is an ARABIC Private Torrent Tracker for MOVIES / TV / GENERAL|Arabic (U.A.E.)|
 |[AsianCinema](https://eiga.moi/){#asiancinema}|AsianCinema is a Private Tracker for ASIAN MOVIES / TV / MUSIC|English (United States)|
 |[AsianDVDClub](https://asiandvdclub.org/){#asiandvdclub}|AsianDVDClub (ADC) is a Private Torrent Tracker for ASIAN DVD and BluRay|English (United States)|
-|[AstraTorrent](https://astratorrent.la/){#astratorrent}|AstraTorrent is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
 |[Audiences](https://audiences.me/){#audiences}|Audiences is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[AudioNews](https://audionews.org/){#audionews}|AudioNews (AN) is a Private Torrent Tracker for AUDIO SOFTWARE / SAMPLES / ETC|English (United States)|
 |[Aussierul\.es](https://aussierul.es/){#aussierules}|AussieRul\.es is a Private Torrent Tracker for AUSTRALIAN RULES FOOTBALL|English (Australia)|
@@ -250,6 +249,7 @@ dateCreated: 2026-12-21T04:04:29.614496
 |[BlueTorrents](https://bluetorrents.com/){#bluetorrents}|BlueTorrents is a Private Torrent Tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[BlurayTracker](https://bluraytracker.cz/){#bluraytracker}|BlurayTracker is a CZECH Private Torrent Tracker for MOVIES / TV / GENERAL|Czech (Czech Republic)|
 |[Blutopia (API)](https://blutopia.cc/){#blutopia-api}|Blutopia (BLU) is a Private Torrent Tracker for HD MOVIES / TV|English (United States)|
+|[BookVault (API)](https://bookvault.cc/){#bookvault-api}|BookVault is a Private Torrent Tracker for EBOOKS and AUDIOBOOKS|English (United States)|
 |[Borgzelle](https://borgzelle.borg/){#borgzelle}|Borgzelle is a GERMAN Private Torrent Tracker for MOVIES / TV / GENERAL|German (Germany)|
 |[Boxing Torrents](https://tc-boxing.com/){#boxingtorrents}|Boxing Torrents is a Private Torrent Tracker for BOXING|English (United States)|
 |[BrasilTracker](https://brasiltracker.org/){#brasiltracker}|BrasilTracker is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
