@@ -45,6 +45,7 @@ dateCreated: 2021-06-05T20:51:53.183Z
 - [Other Projects and Programs - Torrents/Downloading](#other-projects-and-programs---torrentsdownloading)
   - [Cross-Seed](#cross-seed)
   - [Toolbarr](#toolbarr)
+  - [Torrentio2](#torrentio2)
   - [Unpackerr](#unpackerr)
   - [qBit Management](#qbit-management)
 - [Other Projects and Programs](#other-projects-and-programs)
@@ -312,6 +313,10 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 ## Toolbarr
 
 [Toolbarr](https://github.com/Notifiarr/toolbarr) provides a suite of utilities to fix problems with Starr applications. Toolbarr allows you to perform various actions against your Starr apps and their SQLite3 databases. The most useful [feature is being able to convert paths from linux to windows and windows to linux](https://github.com/Notifiarr/toolbarr/wiki/Change-Root-Folder).
+
+## Torrentio2
+
+[Torrentio2](https://torrentio.treamz.me) is a Stremio addon that serves torrent streams from scraped torrent providers such as YTS, EZTV, 1337x, ThePirateBay, KickAss and TorrentGalaxy. It integrates with debrid services (RealDebrid, Premiumize, AllDebrid, TorBox, Put.io and others); configure providers and debrid settings on its website.
 
 ## Unpackerr
 
