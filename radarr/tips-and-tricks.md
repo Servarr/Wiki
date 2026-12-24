@@ -45,7 +45,7 @@ dateCreated: 2021-08-14T15:12:58.934Z
 
 > Files 2 Folder is a Windows Application {.is-info}
 
-[Files 2 Folder](http://www.dcmembers.com/skwire/download/files-2-folder/) can movie library orgainzed for import into Radarr. Simply extract the zip to your computer and run the .exe as administrator, then click yes to add it to your right click menu.
+[Files 2 Folder](http://www.dcmembers.com/skwire/download/files-2-folder/) can movie library organized for import into Radarr. Simply extract the zip to your computer and run the .exe as administrator, then click yes to add it to your right click menu.
 
 Once installed it is only a few clicks to organize all your files into their own folders.
 

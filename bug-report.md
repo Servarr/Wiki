@@ -10,7 +10,7 @@ dateCreated: 2023-06-26T02:47:03.542Z
 
 # Reporting a Bug
 
-Reporting a bug is as simple as opening a GitHub Issue on the correct project. However, before doing so, please search our list of open issues. If you are unsure as to if the issue you are experiencing is infact a bug, please stop by our discord server and ask first.
+Reporting a bug is as simple as opening a GitHub Issue on the correct project. However, before doing so, please search our list of open issues. If you are unsure as to if the issue you are experiencing is in fact a bug, please stop by our discord server and ask first.
 
 ## Bug Reporting Info
 
