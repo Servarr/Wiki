@@ -136,7 +136,7 @@ If you only want to grab releases in The Series's TVDb Original Language then yo
 
 ## My Reverse Proxy doesn't work anymore
 
-Due to changes in the backend of Sonarr (migration from mono to donnet) your may not work any more.
+Due to changes in the backend of Sonarr (migration from Mono to .NET) your reverse proxy may not work any more.
 
 ### Nginx
 

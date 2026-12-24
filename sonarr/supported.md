@@ -214,7 +214,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - Episode Metadata - Create `<filename>.nfo` for each episode
   - Series Images - Create various Series images including posters and banners named as `poster.jpg` and `banner.jpg`
   - Season Images - Create various Season images including posters and banners named as `season##-poster.jpg` and `season##-banner.jpg`
-  - Episode Images - Create various Episode images such as thumnbnails named as named as `<filename>-thumb.jpg`
+  - Episode Images - Create various Episode images such as thumbnails named as `<filename>-thumb.jpg`
 - Plex {#plexmetadata}
   - Enable - Enable metadata file creation for this metadata type
   - Series Metadata - Create a `.plexmatch` file in the series root folder

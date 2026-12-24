@@ -351,12 +351,12 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 ## Drazzilb's UserScripts
 
 - [Drazzilb's collection of unRAID (and native compatible) userscripts](https://github.com/Drazzilb08/userScripts) and other scripts around the internet that he finds neat/useful. The [list of scripts can be found on his wiki](https://github.com/Drazzilb08/userScripts/wiki).
-  - [Drazzilb's Upgradinatorr](https://github.com/Drazzilb08/userScripts/wiki/upgradinatorr) is a script is designed to keep your media in sync with your Radarr/Sonarr's Custom Formats/Scoring. It is a python script to manually search N items that are not tagged with a specific tag in your Radarr/Sonarr media library. N is the number of items this script will search for, this has the added benefit that you don't hammer your indexers and get banned :) This script is a python port of [Cuban's Powershell Upgradinatorr](https://github.com/angrycuban13/Scripts/blob/main/Upgradinatorr/README.md); thanks again Cuban.
+  - [Drazzilb's Upgradinatorr](https://github.com/Drazzilb08/userScripts/wiki/upgradinatorr) is a script designed to keep your media in sync with your Radarr/Sonarr's Custom Formats/Scoring. It is a python script to manually search N items that are not tagged with a specific tag in your Radarr/Sonarr media library. N is the number of items this script will search for, this has the added benefit that you don't hammer your indexers and get banned :) This script is a python port of [Cuban's Powershell Upgradinatorr](https://github.com/angrycuban13/Just-A-Bunch-Of-Starr-Scripts/blob/main/Upgradinatorr/README.md); thanks again Cuban.
 
 ## Just A Bunch Of Starr Scripts
 
 - [Just A Bunch Of Starr Scripts](https://github.com/angrycuban13/Just-A-Bunch-Of-Starr-Scripts)
-  - [Cuban's Upgradinatorr](https://github.com/angrycuban13/Scripts/blob/main/Upgradinatorr/README.md) is a Powershell script to manually search N items that are not tagged with a specific tag in your Radarr/Sonarr media library. N is the number of items this script will search for, this has the added benefit that you don't hammer your indexers and get banned :)
+  - [Cuban's Upgradinatorr](https://github.com/angrycuban13/Just-A-Bunch-Of-Starr-Scripts/blob/main/Upgradinatorr/README.md) is a Powershell script to manually search N items that are not tagged with a specific tag in your Radarr/Sonarr media library. N is the number of items this script will search for, this has the added benefit that you don't hammer your indexers and get banned :)
 
 ## Just A Bunch Of Plex Scripts
 
