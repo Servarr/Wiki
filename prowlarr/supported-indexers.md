@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-24T04:58:16.013758
+date: 2026-12-25T04:45:16.305604
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-24T04:58:16.013758
+dateCreated: 2026-12-25T04:45:16.305604
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.3.0.5894` / [Commit: 8b502107cb1a4a0ce93f2528cc32bfbfb04b4f3a](https://github.com/Prowlarr/Prowlarr/commit/8b502107cb1a4a0ce93f2528cc32bfbfb04b4f3a)
-  - [Prowlarr Indexers Commit: c1756e4dc9ed73b3f3fcef1f2f6ff6ac7bf0db8f](https://github.com/Prowlarr/Indexers/commit/c1756e4dc9ed73b3f3fcef1f2f6ff6ac7bf0db8f)
+  - Prowlarr Build `3.3.0.5896` / [Commit: 3b8f0d5dffdf150ea70ae07db0c80c9fc3bce792](https://github.com/Prowlarr/Prowlarr/commit/3b8f0d5dffdf150ea70ae07db0c80c9fc3bce792)
+  - [Prowlarr Indexers Commit: c32bc145a2495dd647248b3abaaa21c3457b693c](https://github.com/Prowlarr/Indexers/commit/c32bc145a2495dd647248b3abaaa21c3457b693c)
 
 ---
 
@@ -107,7 +107,7 @@ dateCreated: 2026-12-24T04:58:16.013758
 |[VST Torrentz](https://vsttorrentz.net/){#vsttorrents}|VST Torrentz is a Public site for AUDIO apps, plugins and samples|English (United States)|
 |[VSTHouse](https://vsthouse.ru/){#vsthouse}|VSTHouse is a RUSSIAN Public site for AUDIO apps, plugins and samples|Russian (Russia)|
 |[VSTorrent](https://vstorrent.org/){#vstorrent}|VSTorrent is a Public site for AUDIO apps, plugins and samples|English (United States)|
-|[World-torrent](https://www.darkfox8.cc/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
+|[World-torrent](https://darkfox.rocks/){#world-torrent}|World-torrent is a FRENCH Public site for MOVIES / TV / GENERAL|French (France)|
 |[XXXClub](https://xxxclub.to/){#xxxclub}|XXXClub is a Public torrent site for 3X|English (United States)|
 |[xxxtor](https://xxxtor.com/){#xxxtor}|xxxtor is a RUSSIAN Public Torrent Tracker for 3X|Russian (Russia)|
 |[YTS](https://yts.pw/){#yts}|YTS is a Public torrent site specialising in HD movies of small size|English (United States)|
@@ -524,8 +524,6 @@ dateCreated: 2026-12-24T04:58:16.013758
 |[PTLGS](https://ptlgs.org/){#ptlgs}|PTLGS is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
 |[PTSBAO (API)](https://ptsbao.club/){#ptsbao-api}|PTSBAO (烧包) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[PTSBAO (烧包)](https://ptsbao.club/){#ptsbao}|PTSBAO (烧包) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
-|[PTSKIT](https://www.ptskit.org/){#ptskit}|PTSKIT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
-|[PTSKIT (API)](https://www.ptskit.org/){#ptskit-api}|PTSKIT is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[PTTey](https://pt.tey.cc/){#pttey}|PTTey is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[PTTime](https://www.pttime.org/){#pttime}|PTTime is a ratioless CHINESE Private Torrent Tracker for HD MOVIES / TV / GENERAL|Chinese (China)|
 |[PTYING (樱花)](https://pt.yinghuapt.top/){#ptying}|PTYING (樱花) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
@@ -550,7 +548,6 @@ dateCreated: 2026-12-24T04:58:16.013758
 |[Redacted](https://redacted.sh/){#redacted}|REDActed (Aka\.PassTheHeadPhones) is one of the most well-known music trackers|English (United States)|
 |[ReelFLiX (API)](https://reelflix.cc/){#reelflix-api}|ReelFLiX (HD4Free, LegacyHD) is a Private Torrent Tracker for HD MOVIES|English (United States)|
 |[RetroFlix](https://retroflix.net/){#retroflix}|RetroFlix (RFX) is a Private Torrent Tracker for Classic Movies / TV / General Releases|English (United States)|
-|[RetroFlix](https://retroflix.club/){#retroflix}|RetroFlix (RFX) is a Private Torrent Tracker for Classic Movies / TV / General Releases|English (United States)|
 |[RetroMoviesClub (API)](https://retro-movies.club/){#retromoviesclub-api}|RetroMoviesClub (RMC) is a Private Torrent Tracker for Classic Movies|English (United States)|
 |[RetroToon](https://www.retrotoon.world/){#retrotoon}|RetroToon is a Private Torrent Tracker for ANIMATED MOVIES / TV|English (United States)|
 |[RevolutionTT](https://revott.me/){#revolutiontt}|The Revolution has begun|English (United States)|
@@ -583,7 +580,6 @@ dateCreated: 2026-12-24T04:58:16.013758
 |[SoulVoice (聆音Club)](https://pt.soulvoice.club/){#soulvoice}|SoulVoice (聆音Club) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[SoulVoice (聆音Club) (API)](https://pt.soulvoice.club/){#soulvoice-api}|SoulVoice (聆音Club) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[SpeedApp](https://speedapp.io/){#speedapp}|SpeedApp is a ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Romanian (Romania)|
-|[SpeedApp\.io](https://speedapp.io/){#speedapp.io}|SpeedApp is a ROMANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Romanian (Romania)|
 |[SpeedCD](https://speed.cd/){#speedcd}|Your home now!|English (United States)|
 |[Speedmaster HD](https://speedmaster-hd.net/){#speedmasterhd}|Speedmaster HD is a GERMAN Time based Torrent Tracker for MOVIES / TV|German (Germany)|
 |[Spirit of Revolution](https://sor-next.org/){#spiritofrevolution}|Spirit of Revolution is a GERMAN Time based Torrent Tracker for 0DAY|German (Germany)|
@@ -591,6 +587,7 @@ dateCreated: 2026-12-24T04:58:16.013758
 |[SportsCult](https://sportscult.org/){#sportscult}|SportsCult is a Private Torrent Tracker for SPORTS|English (United States)|
 |[SportsHD (API)](https://www.sportshd.online/){#sportshd-api}|SportsHD is a Private Torrent Tracker for SPORTS|English (United States)|
 |[SpringSunday](https://springsunday.net/){#springsunday}|SpringSunday (SSD) is a CHINESE Private Torrent Tracker for HD MOVIES / TV / GENERAL|Chinese (China)|
+|[StageAbove (API)](https://www.stageabove.top/){#stageabove-api}|StageAbove (PTSKIT) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[Stellarwinds](https://stellarwinds.me/){#stellarwinds}|Stellarwinds is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[Superbits](https://superbits.org/){#superbits}|SuperBits (SBS) is a SWEDISH Private Torrent Tracker for MOVIES / TV / GENERAL|Swedish (Sweden)|
 |[Swarmazon (API)](https://swarmazon.club/){#swarmazon-api}|Swarmazon is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
