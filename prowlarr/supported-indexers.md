@@ -2,15 +2,15 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2026-12-25T04:45:16.305604
+date: 2026-12-26T04:42:10.646749
 tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: 2026-12-25T04:45:16.305604
+dateCreated: 2026-12-26T04:42:10.646749
 ---
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.3.0.5896` / [Commit: 3b8f0d5dffdf150ea70ae07db0c80c9fc3bce792](https://github.com/Prowlarr/Prowlarr/commit/3b8f0d5dffdf150ea70ae07db0c80c9fc3bce792)
-  - [Prowlarr Indexers Commit: c32bc145a2495dd647248b3abaaa21c3457b693c](https://github.com/Prowlarr/Indexers/commit/c32bc145a2495dd647248b3abaaa21c3457b693c)
+  - [Prowlarr Indexers Commit: 03c8a668f7a76e281b82156318f411568d913183](https://github.com/Prowlarr/Indexers/commit/03c8a668f7a76e281b82156318f411568d913183)
 
 ---
 
@@ -28,7 +28,7 @@ dateCreated: 2026-12-25T04:45:16.305604
 |:--|:--|:--|
 |[0Magnet](https://16mag.net/){#0magnet}|ØMagnet is a CHINESE Public tracker for Asian 3X (JAV)|Chinese (China)|
 |[1337x](https://1337x.to/){#1337x}|1337x is a Public torrent site that offers verified torrent downloads|English (United States)|
-|[52BT](https://4gyma85b.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
+|[52BT](https://ofp2vaxq.529075.xyz/){#52bt}|52BT is a Public tracker for MOVIES / TV / MUSIC / GENERAL|English (United States)|
 |[97D](https://97d.org/){#97d}|97D is a Public BitTorrent index for 3X Asian and international media|English (United States)|
 |[ACG\.RIP](https://acg.rip/){#acgrip}|ACG\.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents|Chinese (China)|
 |[Anibt](https://anibt.net/){#anibt}|Anibt is a CHINESE Public aggregate indexer for ANIME"|Chinese (China)|
@@ -475,6 +475,7 @@ dateCreated: 2026-12-25T04:45:16.305604
 |[NordicQuality (API)](https://nordicq.org/){#nordicquality}|NordicQuality is a NORDIC Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[Nostradamus](https://nostradamus.foo/){#nostradamus}|Nostradamus is a ratioless FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
 |[NovaHD](https://pt.novahd.top/){#novahd}|NovaHD is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
+|[NovaHD (API)](https://www.nicept.net/){#novahd-api}|NovaHD is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[The Occult](https://theoccult.click/){#theoccult}|TheOccult (TO) is a Private Torrent Tracker for CULT / MYTHOLOGY E-LEARNING|English (United States)|
 |[OKPT](https://www.okpt.net/){#okpt}|OKPT is a CHINESE Private Torrent Tracker for MOVIES / TV / MUSIC / GENERAL|Chinese (China)|
 |[Old Greek Tracker (OGT)](https://greekseeders.site/){#oldgreektracker}|Old Greek Tracker (OGT) is a GREEK Private Torrent Tracker for PRE-2020 MOVIES / TV / GENERAL|Greek (Greece)|
