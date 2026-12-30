@@ -307,6 +307,6 @@ Kjellerr's EU hosting location does not by itself determine the governing law of
 
 Questions about these Terms, security reports, privacy matters, or other legal enquiries may be sent to:
 
-**Operator:** Servarr  
-**Contact:** development@lidarr.audio  
+**Operator:** Servarr
+**Contact:** development@lidarr.audio
 **Support server:** https://radarr.video/discord

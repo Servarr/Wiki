@@ -425,8 +425,8 @@ Material changes may also be announced through the Servarr Discord server or ano
 
 For privacy questions, access requests, correction requests, or deletion requests:
 
-**Operator:** Servarr  
-**Privacy contact:** development@lidarr.audio  
+**Operator:** Servarr
+**Privacy contact:** development@lidarr.audio
 **Support server:** https://radarr.video/discord
 
 When contacting us about your data, provide only the information reasonably necessary to identify the relevant Discord account, server, or record.
