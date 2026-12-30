@@ -136,7 +136,7 @@ If you only want to grab releases in The Series's TVDb Original Language then yo
 
 ## My Reverse Proxy doesn't work anymore
 
-Due to changes in the backend of Sonarr (migration from mono to donnet) your may not work any more.
+Due to changes in the backend of Sonarr (migration from Mono to .NET) your reverse proxy may not work any more.
 
 ### Nginx
 
@@ -183,4 +183,3 @@ The Season Pass page has also been retired. Part of the functionality remains in
 
 v4 uses a per episode run time from TVDb. If the runtime for the episode is 0 it will try to fall back to the series’ runtime.
 If the series runtime is also 0 then Sonarr will use a runtime of 45 for any episode that aired within 24 hours of the first episode.
-
