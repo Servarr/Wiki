@@ -22,4 +22,3 @@ dateCreated: '2021-05-17T01:14:47.863Z'
 - [Setup Reverse Proxy *Complete guide for reverse proxy setup with Nginx or Apache*](/radarr/installation/reverse-proxy)
 - [Setup Multiple Instances *Setup guide for running multiple instances on various platforms*](/radarr/installation/multiple-instances)
 {.links-list}
-

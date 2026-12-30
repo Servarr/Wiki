@@ -2,10 +2,10 @@
 title: Readarr Wanted (Retired)
 description: Wanted/missing books management for the retired Readarr application
 published: true
-date: 2021-11-24T19:25:33.912Z
-tags: readarr, needs-love, wanted
+date: '2021-11-24T19:25:33.912Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-10T01:37:09.224Z
+dateCreated: '2021-06-10T01:37:09.224Z'
 ---
 
 # Announcement: Retirement of Readarr

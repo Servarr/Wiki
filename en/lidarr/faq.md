@@ -365,4 +365,3 @@ Two fixes:
    - Start the service.
 
 2. **Use a UNC path instead of a mapped drive.** Mapped drives are per-user. `LocalService` can't see `Z:` even if your desktop session can. Configure Lidarr paths as `\\server\share\path` instead, and make sure the share allows access to whichever user the service runs as.
-

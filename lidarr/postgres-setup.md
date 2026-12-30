@@ -2,10 +2,10 @@
 title: Lidarr Configuring PostgreSQL Database
 description: Configuring Lidarr with a Postgres Database
 published: true
-date: 2026-06-12T13:03:27.430Z
-tags: lidarr, installation, postgres, database
+date: '2026-06-12T13:03:27.430Z'
+tags: []
 editor: markdown
-dateCreated: 2022-11-25T01:35:56.796Z
+dateCreated: '2022-11-25T01:35:56.796Z'
 ---
 
 ## Lidarr and Postgres

@@ -2,10 +2,10 @@
 title: Prowlarr FreeBSD Installation
 description: FreeBSD installation guide for Prowlarr
 published: true
-date: 2023-07-03T20:30:47.519Z
-tags: freebsd, installation, prowlarr
+date: '2023-07-03T20:30:47.519Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:11:02.991Z
+dateCreated: '2023-07-03T20:11:02.991Z'
 ---
 
 # FreeBSD

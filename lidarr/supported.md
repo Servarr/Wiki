@@ -1,11 +1,13 @@
 ---
 title: Lidarr Supported
-description: List of supported music indexers, trackers, and download clients compatible with Lidarr
+description: >-
+  List of supported music indexers, trackers, and download clients compatible
+  with Lidarr
 published: true
-date: 2026-09-12T12:05:38.329Z
-tags: lidarr, indexers, music, supported, download-clients, compatibility, trackers
+date: '2026-09-12T12:05:38.329Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-23T07:55:13.803Z
+dateCreated: '2021-06-23T07:55:13.803Z'
 ---
 
 This page is the disambiguation target for all **More Info** links in the Lidarr UI. Each entry corresponds to a specific integration type.

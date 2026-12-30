@@ -1,11 +1,13 @@
 ---
 title: Sonarr Wanted
-description: Managing wanted episodes, manual searches, and download monitoring in Sonarr's Wanted section
+description: >-
+  Managing wanted episodes, manual searches, and download monitoring in Sonarr's
+  Wanted section
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: wanted, episodes, search, monitoring, missing, sonarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-10T01:40:02.329Z
+dateCreated: '2021-06-10T01:40:02.329Z'
 ---
 
 # Wanted

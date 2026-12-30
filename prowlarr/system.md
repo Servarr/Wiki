@@ -1,11 +1,13 @@
 ---
 title: Prowlarr System
-description: System information, logs, scheduled tasks, and status monitoring for Prowlarr administration and troubleshooting
+description: >-
+  System information, logs, scheduled tasks, and status monitoring for Prowlarr
+  administration and troubleshooting
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: system, administration, logs, tasks, status, prowlarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-03T21:21:08.969Z
+dateCreated: '2021-08-03T21:21:08.969Z'
 ---
 
 # Table of Contents

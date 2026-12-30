@@ -1,11 +1,13 @@
 ---
 title: Lidarr Library
-description: Managing your music library in Lidarr including artist monitoring, album tracking, and metadata management
+description: >-
+  Managing your music library in Lidarr including artist monitoring, album
+  tracking, and metadata management
 published: true
-date: 2026-09-09T13:10:21.885Z
-tags: lidarr, library, monitoring, albums, music, metadata, artists
+date: '2026-09-09T13:10:21.885Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:34:03.446Z
+dateCreated: '2021-06-14T21:34:03.446Z'
 ---
 
 # Artists

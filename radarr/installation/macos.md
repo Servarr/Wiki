@@ -2,10 +2,10 @@
 title: Radarr MacOS Installation
 description: MacOS installation guide for Radarr
 published: true
-date: 2025-09-15T02:43:12.347Z
-tags: radarr, installation, macos
+date: '2025-09-15T02:43:12.347Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:12:05.036Z
+dateCreated: '2023-07-03T20:12:05.036Z'
 ---
 
 # MacOS (OSX)

@@ -2,10 +2,10 @@
 title: Lidarr Installation
 description: Instructions and Guides for Installation of Lidarr
 published: true
-date: 2026-05-29T13:05:53.867Z
-tags: lidarr, docker, installation, guide, scripts, setup
+date: '2026-05-29T13:05:53.867Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-24T05:12:27.036Z
+dateCreated: '2021-05-24T05:12:27.036Z'
 ---
 
 # By Platform

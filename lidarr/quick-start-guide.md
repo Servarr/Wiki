@@ -2,10 +2,10 @@
 title: Lidarr Quick Start
 description: From a fresh install to your first Lidarr download in about 15 minutes
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, library, setup, music, quick-start, getting-started
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-13T06:14:53.615Z
+dateCreated: '2021-06-13T06:14:53.615Z'
 ---
 
 # Lidarr Quick Start

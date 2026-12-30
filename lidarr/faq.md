@@ -1,11 +1,13 @@
 ---
 title: Lidarr FAQ
-description: Frequently asked questions and common issues with solutions for Lidarr music management
+description: >-
+  Frequently asked questions and common issues with solutions for Lidarr music
+  management
 published: true
-date: 2026-06-12T14:23:52.565Z
-tags: lidarr, troubleshooting, faq, questions, help, common-issues
+date: '2026-06-12T14:23:52.565Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T14:33:41.344Z
+dateCreated: '2021-06-14T14:33:41.344Z'
 ---
 
 ## Lidarr FAQ

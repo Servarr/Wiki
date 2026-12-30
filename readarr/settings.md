@@ -2,10 +2,10 @@
 title: Readarr Settings (Retired)
 description: Configuration settings guide for the retired Readarr application
 published: true
-date: 2023-09-17T12:32:59.037Z
-tags: readarr, settings
+date: '2023-09-17T12:32:59.037Z'
+tags: []
 editor: markdown
-dateCreated: 2021-11-25T15:07:27.926Z
+dateCreated: '2021-11-25T15:07:27.926Z'
 ---
 
 # Announcement: Retirement of Readarr

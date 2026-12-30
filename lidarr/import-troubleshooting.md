@@ -1,11 +1,13 @@
 ---
 title: Lidarr Import Troubleshooting
-description: Why a download finishes but Lidarr does not import it — match-quality thresholds, the manual-import path, and when human intervention is necessary
+description: >-
+  Why a download finishes but Lidarr does not import it — match-quality
+  thresholds, the manual-import path, and when human intervention is necessary
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, troubleshooting, plugins, import, matching
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-20T13:06:15.307Z
+dateCreated: '2026-04-20T13:06:15.307Z'
 ---
 
 # Import Troubleshooting

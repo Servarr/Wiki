@@ -1,11 +1,13 @@
 ---
 title: Sonarr Supported
-description: Comprehensive list of supported indexers, download clients, and services for Sonarr
+description: >-
+  Comprehensive list of supported indexers, download clients, and services for
+  Sonarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, supported, indexers, download-clients, services, compatibility
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-23T07:55:33.769Z
+dateCreated: '2021-06-23T07:55:33.769Z'
 ---
 
 > This page is a work in progress and requires additional effort. {.is-warning}

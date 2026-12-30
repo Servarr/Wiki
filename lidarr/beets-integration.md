@@ -1,11 +1,11 @@
 ---
 title: Lidarr and beets Integration
-description:
+description: ''
 published: true
-date: 2026-09-12T12:12:17.429Z
-tags: lidarr, beets
+date: '2026-09-12T12:12:17.429Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-26T15:17:29.688Z
+dateCreated: '2026-04-26T15:17:29.688Z'
 ---
 
 # Lidarr and beets Integration

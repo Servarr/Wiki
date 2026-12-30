@@ -2,10 +2,10 @@
 title: Prowlarr Configuring  PostgreSQL Database
 description: Configuring Prowlarr with a Postgres Database
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: prowlarr, postgres, database, installation
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2022-01-10T15:38:53.538Z
+dateCreated: '2022-01-10T15:38:53.538Z'
 ---
 
 # Prowlarr and Postgres

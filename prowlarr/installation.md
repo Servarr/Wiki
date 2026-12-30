@@ -2,10 +2,10 @@
 title: Prowlarr Installation
 description: Instructions and Guides for Installation of Prowlarr
 published: true
-date: 2023-07-03T20:26:01.103Z
-tags: installation, setup, docker, prowlarr, guide
+date: '2023-07-03T20:26:01.103Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-24T05:07:51.882Z
+dateCreated: '2021-05-24T05:07:51.882Z'
 ---
 
 # By Platform

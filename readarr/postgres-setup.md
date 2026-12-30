@@ -2,10 +2,10 @@
 title: Readarr Configuring PostgreSQL Database (Retired)
 description: Configuring Readarr with a Postgres Database
 published: true
-date: 2025-05-29T21:30:46.018Z
-tags:
+date: '2025-05-29T21:30:46.018Z'
+tags: []
 editor: markdown
-dateCreated: 2022-07-25T22:49:56.668Z
+dateCreated: '2022-07-25T22:49:56.668Z'
 ---
 
 # Announcement: Retirement of Readarr

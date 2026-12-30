@@ -1,11 +1,13 @@
 ---
 title: Sonarr Tips and Tricks
-description: Advanced tips, optimization techniques, and workflow improvements for experienced Sonarr users
+description: >-
+  Advanced tips, optimization techniques, and workflow improvements for
+  experienced Sonarr users
 published: true
-date: 2026-06-27T00:00:00.000Z
-tags: tips, tricks, optimization, workflow, advanced, sonarr
+date: '2026-06-27T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-14T15:15:35.157Z
+dateCreated: '2021-08-14T15:15:35.157Z'
 ---
 
 # TRaSH's Custom Formats

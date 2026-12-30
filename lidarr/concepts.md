@@ -1,11 +1,13 @@
 ---
 title: Lidarr Concepts
-description: How Lidarr models music, why MusicBrainz metadata matters, and when Lidarr is (and isn't) the right tool for your library
+description: >-
+  How Lidarr models music, why MusicBrainz metadata matters, and when Lidarr is
+  (and isn't) the right tool for your library
 published: true
-date: 2026-07-27T20:58:20.511Z
-tags: lidarr, releases, metadata, concepts, musicbrainz, artist
+date: '2026-07-27T20:58:20.511Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-18T16:48:08.649Z
+dateCreated: '2026-04-18T16:48:08.649Z'
 ---
 
 # Lidarr Concepts

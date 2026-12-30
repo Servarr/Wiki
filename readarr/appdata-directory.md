@@ -2,10 +2,10 @@
 title: Readarr Appdata Directory (Retired)
 description: AppData directory information for the retired Readarr application
 published: true
-date: 2021-11-24T19:24:45.782Z
-tags: readarr, appdata
+date: '2021-11-24T19:24:45.782Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-09T15:54:32.028Z
+dateCreated: '2021-06-09T15:54:32.028Z'
 ---
 
 # Announcement: Retirement of Readarr

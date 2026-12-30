@@ -2,10 +2,10 @@
 title: Lidarr Plugins
 description: Basic Setup and Details for Plugins beta Testing Branch
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, installation, plugins, configuration
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2025-01-18T16:05:16.687Z
+dateCreated: '2025-01-18T16:05:16.687Z'
 ---
 
 ## Lidarr Plugins Branch

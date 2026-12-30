@@ -1,11 +1,13 @@
 ---
 title: Sonarr Appdata Directory
-description: Guide to Sonarr application data directory structure, configuration files, and data management
+description: >-
+  Guide to Sonarr application data directory structure, configuration files, and
+  data management
 published: true
-date: 2021-11-24T19:25:42.806Z
-tags: sonarr, appdata, configuration, directory, files, data, structure
+date: '2021-11-24T19:25:42.806Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-09T15:53:57.860Z
+dateCreated: '2021-06-09T15:53:57.860Z'
 ---
 
 > Below are the default paths for the application data directory {.is-info}

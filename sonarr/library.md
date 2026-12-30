@@ -2,10 +2,10 @@
 title: Sonarr Library
 description: Manage your TV series collection, monitor status, and organize media in Sonarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, library, series, management, collection, organization
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-11T23:31:01.289Z
+dateCreated: '2021-06-11T23:31:01.289Z'
 ---
 
 # Series

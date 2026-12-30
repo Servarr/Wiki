@@ -1,11 +1,13 @@
 ---
 title: Radarr Custom Scripts
-description: Guide for creating and implementing custom scripts for automation and integration in Radarr
+description: >-
+  Guide for creating and implementing custom scripts for automation and
+  integration in Radarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, scripts, automation, custom, integration, hooks, api
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-16T15:55:44.765Z
+dateCreated: '2021-06-16T15:55:44.765Z'
 ---
 
 If you're looking to trigger a custom script, you can find more details here. Scripts are added to Radarr via the [Connect Settings](/radarr/settings#connections).

@@ -2,10 +2,10 @@
 title: Sonarr v4 FAQ
 description: Sonarr v4 FAQ
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags:
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2022-11-25T14:02:10.493Z
+dateCreated: '2022-11-25T14:02:10.493Z'
 ---
 
 # Sonarr v4 FAQ

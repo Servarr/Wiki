@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Contributing
-description: Guide for contributing to Prowlarr development including setup, building, testing, and submitting changes
+description: >-
+  Guide for contributing to Prowlarr development including setup, building,
+  testing, and submitting changes
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: prowlarr, development, contributing, guide, setup
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-12-11T19:42:15.627Z
+dateCreated: '2021-12-11T19:42:15.627Z'
 ---
 
 # How to Contribute

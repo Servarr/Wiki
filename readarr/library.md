@@ -2,10 +2,10 @@
 title: Readarr Library (Retired)
 description: Library management guide for the retired Readarr application
 published: true
-date: 2021-11-30T01:41:54.243Z
-tags: readarr, needs-love, library
+date: '2021-11-30T01:41:54.243Z'
+tags: []
 editor: markdown
-dateCreated: 2021-11-30T00:50:59.442Z
+dateCreated: '2021-11-30T00:50:59.442Z'
 ---
 
 # Announcement: Retirement of Readarr

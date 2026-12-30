@@ -2,10 +2,10 @@
 title: Sonarr Settings
 description: Documentation of Sonarr Settings Page. Needs work to reflect v4 changes.
 published: true
-date: 2026-08-25T14:32:44.747Z
-tags: sonarr, settings, indexers, configuration, quality, profiles
+date: '2026-08-25T14:32:44.747Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-11T23:29:12.300Z
+dateCreated: '2021-06-11T23:29:12.300Z'
 ---
 
 # Table of Contents

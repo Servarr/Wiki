@@ -2,10 +2,10 @@
 title: Lidarr Activity
 description: Monitor download progress, search history, and queue management in Lidarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, activity, queue, downloads, history, monitoring
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:35:25.390Z
+dateCreated: '2021-06-14T21:35:25.390Z'
 ---
 
 ## Activity

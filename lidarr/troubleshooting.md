@@ -1,11 +1,13 @@
 ---
 title: Lidarr Troubleshooting
-description: Common issues, error codes, and solutions for troubleshooting Lidarr installation, configuration, and operational problems
+description: >-
+  Common issues, error codes, and solutions for troubleshooting Lidarr
+  installation, configuration, and operational problems
 published: true
-date: 2026-09-13T13:16:20.603Z
-tags: lidarr, troubleshooting, support, issues, debugging, errors
+date: '2026-09-13T13:16:20.603Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:36:46.193Z
+dateCreated: '2021-06-14T21:36:46.193Z'
 ---
 
 # Asking for Help

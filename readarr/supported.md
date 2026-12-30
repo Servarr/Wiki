@@ -2,10 +2,10 @@
 title: Readarr Supported (Retired)
 description: Supported features for the retired Readarr application
 published: true
-date: 2022-01-07T19:44:47.143Z
-tags:
+date: '2022-01-07T19:44:47.143Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-23T07:55:28.684Z
+dateCreated: '2021-06-23T07:55:28.684Z'
 ---
 
 # Announcement: Retirement of Readarr

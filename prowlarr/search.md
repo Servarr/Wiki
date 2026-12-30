@@ -1,11 +1,11 @@
 ---
 title: Prowlarr Search
-description:
+description: ''
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: prowlarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-08T23:31:53.221Z
+dateCreated: '2021-06-08T23:31:53.221Z'
 ---
 
 This page will show you how to perform a search from within Prowlarr. In general, your searches would be via app, but it's possible to do them directly in Prowlarr as well.

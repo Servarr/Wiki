@@ -2,10 +2,10 @@
 title: Readarr Metadata Issues (Retired)
 description: Summary of Readarr metadata issues
 published: true
-date: 2025-06-17T11:58:13.112Z
-tags:
+date: '2025-06-17T11:58:13.112Z'
+tags: []
 editor: markdown
-dateCreated: 2024-08-23T18:20:51.850Z
+dateCreated: '2024-08-23T18:20:51.850Z'
 ---
 
 # Announcement: Retirement of Readarr 2025-06-27

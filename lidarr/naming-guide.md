@@ -1,11 +1,13 @@
 ---
 title: Lidarr File Naming Guide
-description: Common file and folder naming schemes for Lidarr music organization including custom formats and multi-disc album handling
+description: >-
+  Common file and folder naming schemes for Lidarr music organization including
+  custom formats and multi-disc album handling
 published: true
-date: 2026-09-13T12:53:48.092Z
-tags: lidarr, naming, configuration
+date: '2026-09-13T12:53:48.092Z'
+tags: []
 editor: markdown
-dateCreated: 2024-03-30T13:23:53.095Z
+dateCreated: '2024-03-30T13:23:53.095Z'
 ---
 
 # Lidarr File Naming Guide

@@ -2,10 +2,10 @@
 title: Readarr Troubleshooting (Retired)
 description: Troubleshooting guide for the retired Readarr application
 published: true
-date: 2024-07-15T15:13:25.259Z
-tags: readarr, troubleshooting
+date: '2024-07-15T15:13:25.259Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-20T20:06:25.552Z
+dateCreated: '2021-06-20T20:06:25.552Z'
 ---
 
 # Announcement: Retirement of Readarr

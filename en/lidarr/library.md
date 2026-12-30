@@ -132,4 +132,3 @@ See [Importing an Existing Library](/lidarr/importing-existing-library) for the 
 
 > Library Import is for an already-organised library. To import files from a download folder, use **Manual Import** from the toolbar instead.
 {.is-info}
-

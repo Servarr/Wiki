@@ -2,10 +2,10 @@
 title: Readarr Quick Start Guide (Retired)
 description: Quick start guide for the retired Readarr application
 published: true
-date: 2024-08-23T18:13:33.210Z
-tags: readarr
+date: '2024-08-23T18:13:33.210Z'
+tags: []
 editor: markdown
-dateCreated: 2021-12-11T19:42:31.825Z
+dateCreated: '2021-12-11T19:42:31.825Z'
 ---
 
 # Announcement: Retirement of Readarr

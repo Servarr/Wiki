@@ -1,11 +1,13 @@
 ---
 title: Radarr Environment Variables
-description: Complete guide to Radarr environment variables for configuration management including Docker, database, authentication, and server settings
+description: >-
+  Complete guide to Radarr environment variables for configuration management
+  including Docker, database, authentication, and server settings
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, docker, installation, configuration, postgres, environment-variables
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2025-09-06T22:32:10.936Z
+dateCreated: '2025-09-06T22:32:10.936Z'
 ---
 
 # Radarr Environment Variables

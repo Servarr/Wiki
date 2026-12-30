@@ -2,10 +2,10 @@
 title: Readarr Custom Scripts (Retired)
 description: Custom scripts guide for the retired Readarr application
 published: true
-date: 2022-05-02T03:36:38.595Z
-tags: readarr, needs-love, custom scripts
+date: '2022-05-02T03:36:38.595Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-23T06:41:11.792Z
+dateCreated: '2021-06-23T06:41:11.792Z'
 ---
 
 # Announcement: Retirement of Readarr

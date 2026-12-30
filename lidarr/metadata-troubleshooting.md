@@ -1,11 +1,13 @@
 ---
 title: Lidarr Metadata Troubleshooting
-description: Why can't I add or update this album? Diagnose MusicBrainz metadata problems in Lidarr — propagation, unknown release statuses, matching, cache-busts
+description: >-
+  Why can't I add or update this album? Diagnose MusicBrainz metadata problems
+  in Lidarr — propagation, unknown release statuses, matching, cache-busts
 published: true
-date: 2026-09-13T13:15:40.800Z
-tags: lidarr, troubleshooting, releases, metadata, musicbrainz, cache-bust
+date: '2026-09-13T13:15:40.800Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-20T13:04:32.647Z
+dateCreated: '2026-04-20T13:04:32.647Z'
 ---
 
 # Metadata Troubleshooting

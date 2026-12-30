@@ -1,11 +1,13 @@
 ---
 title: Lidarr Contributing
-description: Guidelines for contributing to the Lidarr project including bug reports, feature requests, and development
+description: >-
+  Guidelines for contributing to the Lidarr project including bug reports,
+  feature requests, and development
 published: true
-date: 2026-06-06T13:41:31.961Z
-tags: lidarr, development, contributing, bug-reports, features, community
+date: '2026-06-06T13:41:31.961Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-26T02:28:31.770Z
+dateCreated: '2021-05-26T02:28:31.770Z'
 ---
 
 ## How to Contribute

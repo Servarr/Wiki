@@ -1,11 +1,13 @@
 ---
 title: Sonarr Environment Variables
-description: Complete guide to Sonarr environment variables for configuration management including Docker, database, authentication, and server settings
+description: >-
+  Complete guide to Sonarr environment variables for configuration management
+  including Docker, database, authentication, and server settings
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, docker, installation, configuration, postgres, environment-variables
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2025-09-06T22:34:56.401Z
+dateCreated: '2025-09-06T22:34:56.401Z'
 ---
 
 # Sonarr Environment Variables

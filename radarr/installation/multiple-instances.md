@@ -2,10 +2,10 @@
 title: Radarr Multiple Instances
 description: Requirements and how to install multiple instances of Radarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: installation, radarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:12:10.189Z
+dateCreated: '2023-07-03T20:12:10.189Z'
 ---
 
 # Multiple Instances

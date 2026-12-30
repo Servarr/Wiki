@@ -2,10 +2,10 @@
 title: Sonarr FreeBSD Installation
 description: FreeBSD installation guide for Sonarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-07-10T16:07:37.425Z
+dateCreated: '2021-07-10T16:07:37.425Z'
 ---
 
 # FreeBSD

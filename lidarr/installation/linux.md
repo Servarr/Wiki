@@ -2,10 +2,10 @@
 title: Lidarr Linux Installation
 description: Linux installation guide for Lidarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, installation, linux
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:10:49.328Z
+dateCreated: '2023-07-03T20:10:49.328Z'
 ---
 
 # Linux

@@ -2,10 +2,10 @@
 title: Sonarr Configuring PostgreSQL Database
 description: Configuring Sonarr with a Postgres Database
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: database, postgres, postgresql, setup, configuration, sonarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2023-08-12T12:26:25.094Z
+dateCreated: '2023-08-12T12:26:25.094Z'
 ---
 
 # Sonarr and Postgres

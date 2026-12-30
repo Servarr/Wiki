@@ -1,11 +1,13 @@
 ---
 title: Sonarr System
-description: System information, logs, scheduled tasks, and status monitoring for Sonarr administration and troubleshooting
+description: >-
+  System information, logs, scheduled tasks, and status monitoring for Sonarr
+  administration and troubleshooting
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: system, administration, logs, tasks, status, sonarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-09-08T17:58:43.288Z
+dateCreated: '2021-09-08T17:58:43.288Z'
 ---
 
 # Table of Contents

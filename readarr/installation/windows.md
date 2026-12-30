@@ -2,10 +2,10 @@
 title: Readarr Windows Installation (Retired)
 description: Windows installation guide for Readarr
 published: true
-date: 2023-07-04T15:23:25.114Z
-tags:
+date: '2023-07-04T15:23:25.114Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:13:03.495Z
+dateCreated: '2023-07-03T20:13:03.495Z'
 ---
 
 # Announcement: Retirement of Readarr

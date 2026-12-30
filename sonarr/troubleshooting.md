@@ -1,11 +1,13 @@
 ---
 title: Sonarr Troubleshooting
-description: Common issues, error codes, and solutions for troubleshooting Sonarr installation, configuration, and operational problems
+description: >-
+  Common issues, error codes, and solutions for troubleshooting Sonarr
+  installation, configuration, and operational problems
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, troubleshooting, support, issues, debugging, errors
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-20T19:13:01.108Z
+dateCreated: '2021-06-20T19:13:01.108Z'
 ---
 
 # Asking for Help

@@ -2,10 +2,10 @@
 title: Readarr Activity (Retired)
 description: Activity monitoring for the retired Readarr application
 published: true
-date: 2022-02-06T09:05:37.496Z
-tags:
+date: '2022-02-06T09:05:37.496Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-25T16:14:58.862Z
+dateCreated: '2021-05-25T16:14:58.862Z'
 ---
 
 # Announcement: Retirement of Readarr

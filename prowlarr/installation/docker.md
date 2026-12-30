@@ -2,10 +2,10 @@
 title: Prowlarr Docker Installation
 description: Docker installation guide for Prowlarr
 published: true
-date: 2023-08-12T16:03:43.190Z
-tags: docker, installation, prowlarr
+date: '2023-08-12T16:03:43.190Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:11:13.937Z
+dateCreated: '2023-07-03T20:11:13.937Z'
 ---
 
 # Docker

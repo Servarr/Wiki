@@ -2,10 +2,10 @@
 title: Lidarr FreeBSD Installation
 description: FreeBSD installation guide for Lidarr
 published: true
-date: 2026-06-06T14:50:58.941Z
-tags: lidarr, installation, freebsd
+date: '2026-06-06T14:50:58.941Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:10:42.484Z
+dateCreated: '2023-07-03T20:10:42.484Z'
 ---
 
 # FreeBSD

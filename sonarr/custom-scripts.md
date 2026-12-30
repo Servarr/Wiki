@@ -1,11 +1,13 @@
 ---
 title: Sonarr Custom Scripts
-description: Guide for creating and implementing custom scripts for automation and integration
+description: >-
+  Guide for creating and implementing custom scripts for automation and
+  integration
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, scripts, automation, custom, integration, hooks, api
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-16T15:55:53.999Z
+dateCreated: '2021-06-16T15:55:53.999Z'
 ---
 
 If you're looking to trigger a custom script, you can find more details here. Scripts are added to Sonarr via the [Connect Settings](/sonarr/settings#connections).

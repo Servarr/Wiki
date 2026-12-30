@@ -2,10 +2,10 @@
 title: Radarr Configuring PostgreSQL Database
 description: Configuring Radarr with a Postgres Database
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, postgres, database, installation
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2022-01-10T15:42:34.178Z
+dateCreated: '2022-01-10T15:42:34.178Z'
 ---
 
 # Radarr and Postgres

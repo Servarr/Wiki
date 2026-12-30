@@ -2,10 +2,10 @@
 title: Readarr System (Retired)
 description: System settings and information for the retired Readarr application
 published: true
-date: 2024-08-23T18:25:35.762Z
-tags: readarr, needs-love, system
+date: '2024-08-23T18:25:35.762Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-20T19:54:43.262Z
+dateCreated: '2021-06-20T19:54:43.262Z'
 ---
 
 # Announcement: Retirement of Readarr

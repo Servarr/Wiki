@@ -2,10 +2,10 @@
 title: Readarr FAQ (Retired)
 description: Frequently asked questions for the retired Readarr application
 published: true
-date: 2025-03-30T15:48:25.855Z
-tags: readarr, needs-love, troubleshooting, faq
+date: '2025-03-30T15:48:25.855Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-25T20:01:09.320Z
+dateCreated: '2021-05-25T20:01:09.320Z'
 ---
 
 # Announcement: Retirement of Readarr

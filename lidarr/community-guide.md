@@ -2,12 +2,11 @@
 title: Lidarr Community Guide
 description: Like TRaSH Guides, but Davo for Lidarr
 published: true
-date: 2026-05-29T13:19:53.528Z
-tags: lidarr, guide, configuration, quality
+date: '2026-05-29T13:19:53.528Z'
+tags: []
 editor: markdown
-dateCreated: 2024-02-27T14:10:01.585Z
+dateCreated: '2024-02-27T14:10:01.585Z'
 ---
-
 
 This guide's content now lives in these wiki pages:
 

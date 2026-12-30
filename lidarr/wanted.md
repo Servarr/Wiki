@@ -1,11 +1,13 @@
 ---
 title: Lidarr Wanted
-description: Managing wanted albums, manual searches, and download monitoring in Lidarr's Wanted section
+description: >-
+  Managing wanted albums, manual searches, and download monitoring in Lidarr's
+  Wanted section
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, wanted, monitoring, albums, search, missing
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:35:43.417Z
+dateCreated: '2021-06-14T21:35:43.417Z'
 ---
 
 # Wanted

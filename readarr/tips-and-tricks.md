@@ -2,10 +2,10 @@
 title: Readarr Tips and Tricks (Retired)
 description: Tips and tricks for the retired Readarr application
 published: true
-date: 2021-11-24T19:25:26.576Z
-tags: readarr, needs-love, tips-and-tricks
+date: '2021-11-24T19:25:26.576Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-14T15:16:06.486Z
+dateCreated: '2021-08-14T15:16:06.486Z'
 ---
 
 # Announcement: Retirement of Readarr

@@ -1,11 +1,13 @@
 ---
 title: Lidarr Custom Scripts
-description: Guide for creating and implementing custom scripts for automation and integration in Lidarr
+description: >-
+  Guide for creating and implementing custom scripts for automation and
+  integration in Lidarr
 published: true
-date: 2026-09-13T12:55:07.858Z
-tags: lidarr, scripts, automation, custom, integration, hooks, api
+date: '2026-09-13T12:55:07.858Z'
+tags: []
 editor: markdown
-dateCreated: 2021-11-24T19:22:09.331Z
+dateCreated: '2021-11-24T19:22:09.331Z'
 ---
 
 # Lidarr Custom Scripts

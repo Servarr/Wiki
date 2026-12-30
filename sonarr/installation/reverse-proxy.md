@@ -1,3 +1,13 @@
+---
+title: reverse-proxy
+description: ''
+published: true
+date: '2026-12-30T17:55:45.383Z'
+tags: []
+editor: markdown
+dateCreated: '2026-12-30T05:02:56.366Z'
+---
+
 # Reverse Proxy Configuration
 
 Sample config examples for configuring Sonarr to be accessible from the outside world through a reverse proxy.

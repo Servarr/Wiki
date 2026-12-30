@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Indexers
-description: Configure and manage indexers in Prowlarr for torrent and usenet search aggregation
+description: >-
+  Configure and manage indexers in Prowlarr for torrent and usenet search
+  aggregation
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: prowlarr, indexers, configuration, search, torrent, usenet, aggregation
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-06T11:45:31.974Z
+dateCreated: '2021-06-06T11:45:31.974Z'
 ---
 
 This page will describe how to add and configure indexers in Prowlarr.

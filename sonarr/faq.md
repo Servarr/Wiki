@@ -2,10 +2,10 @@
 title: Sonarr FAQ
 description: Sonarr Frequently Asked Questions
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags:
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2025-10-31T12:02:16.100Z
+dateCreated: '2025-10-31T12:02:16.100Z'
 ---
 
 > For Sonarr v4 specific FAQ entries - Please see the [Sonarr v4 FAQ](/sonarr/faq-v4)

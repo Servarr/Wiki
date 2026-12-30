@@ -2,11 +2,12 @@
 title: Readarr Calendar (Retired)
 description: Calendar functionality for the retired Readarr application
 published: true
-date: 2021-11-24T19:24:48.673Z
-tags: readarr
+date: '2021-11-24T19:24:48.673Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-09T18:38:59.543Z
+dateCreated: '2021-06-09T18:38:59.543Z'
 ---
+
 # Announcement: Retirement of Readarr
 
 We would like to announce that the [Readarr project](https://github.com/Readarr/Readarr) has been retired. This difficult decision was made due to a combination of factors: the project's metadata has become unusable, we no longer have the time to remake or repair it, and the community effort to transition to using Open Library as the source has stalled without much progress.

@@ -1,11 +1,13 @@
 ---
 title: Radarr Contributing
-description: Guide for contributing to Radarr development including setup, building, testing, and submitting changes
+description: >-
+  Guide for contributing to Radarr development including setup, building,
+  testing, and submitting changes
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, development, contributing, guide, setup
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-16T21:58:50.719Z
+dateCreated: '2021-05-16T21:58:50.719Z'
 ---
 
 # How to Contribute

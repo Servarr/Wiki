@@ -1,11 +1,13 @@
 ---
 title: Lidarr Settings
-description: Complete configuration guide for Lidarr settings including media management, profiles, quality definitions, and metadata preferences
+description: >-
+  Complete configuration guide for Lidarr settings including media management,
+  profiles, quality definitions, and metadata preferences
 published: true
-date: 2026-09-13T13:08:53.732Z
-tags: lidarr, settings, configuration, quality, profiles, metadata, media
+date: '2026-09-13T13:08:53.732Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:36:07.513Z
+dateCreated: '2021-06-14T21:36:07.513Z'
 ---
 
 # Lidarr Settings

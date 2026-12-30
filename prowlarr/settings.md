@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Settings
-description: Configuration guide for Prowlarr settings including applications, indexers, notifications, and general preferences
+description: >-
+  Configuration guide for Prowlarr settings including applications, indexers,
+  notifications, and general preferences
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: settings, configuration, prowlarr, indexers, applications, notifications
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-06T15:04:48.057Z
+dateCreated: '2021-06-06T15:04:48.057Z'
 ---
 
 # Table of Contents

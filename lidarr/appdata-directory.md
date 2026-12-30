@@ -1,11 +1,13 @@
 ---
 title: Lidarr Appdata Directory
-description: Guide to Lidarr application data directory structure, configuration files, and data management
+description: >-
+  Guide to Lidarr application data directory structure, configuration files, and
+  data management
 published: true
-date: 2026-06-08T13:02:12.338Z
-tags: lidarr, appdata, configuration, directory, files, data, structure
+date: '2026-06-08T13:02:12.338Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-09T15:53:13.142Z
+dateCreated: '2021-06-09T15:53:13.142Z'
 ---
 
 > Below are the default paths for the application data directory {.is-info}

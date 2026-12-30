@@ -1,11 +1,13 @@
 ---
 title: Radarr Reverse Proxy
-description: Configuring reverse proxy setup for Radarr with nginx, Apache, and other web servers
+description: >-
+  Configuring reverse proxy setup for Radarr with nginx, Apache, and other web
+  servers
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: reverse-proxy, nginx, apache, web-server, configuration, radarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:12:15.231Z
+dateCreated: '2023-07-03T20:12:15.231Z'
 ---
 
 # Reverse Proxy Configuration

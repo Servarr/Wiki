@@ -1,11 +1,13 @@
 ---
 title: Lidarr Tips and Tricks
-description: Advanced tips, optimization techniques, and workflow improvements for experienced Lidarr users
+description: >-
+  Advanced tips, optimization techniques, and workflow improvements for
+  experienced Lidarr users
 published: true
-date: 2026-07-02T16:57:06.791Z
-tags: lidarr, tips, tricks, optimization, workflow, advanced, advanced tips
+date: '2026-07-02T16:57:06.791Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-14T15:15:51.656Z
+dateCreated: '2021-08-14T15:15:51.656Z'
 ---
 
 # Lidarr Tips and Tricks

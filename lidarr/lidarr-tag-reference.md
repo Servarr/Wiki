@@ -1,11 +1,14 @@
 ---
 title: Lidarr Audio Tags Reference
-description: Complete list of the metadata fields Lidarr writes into audio files on import, where each one is stored per file format, and the rules that govern when writing happens
+description: >-
+  Complete list of the metadata fields Lidarr writes into audio files on import,
+  where each one is stored per file format, and the rules that govern when
+  writing happens
 published: true
-date: 2026-09-12T11:42:03.216Z
-tags: lidarr, reference, metadata, musicbrainz, tagging
+date: '2026-09-12T11:42:03.216Z'
+tags: []
 editor: markdown
-dateCreated: 2026-09-12T11:26:03.301Z
+dateCreated: '2026-09-12T11:26:03.301Z'
 ---
 
 # Lidarr Audio Tags Reference

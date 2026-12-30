@@ -1,11 +1,13 @@
 ---
 title: Radarr Appdata Directory
-description: Guide to Radarr application data directory structure, configuration files, and data management
+description: >-
+  Guide to Radarr application data directory structure, configuration files, and
+  data management
 published: true
-date: 2025-11-18T10:35:55.246Z
-tags: radarr, appdata, configuration, directory, files, data, structure
+date: '2025-11-18T10:35:55.246Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-25T02:34:50.549Z
+dateCreated: '2021-05-25T02:34:50.549Z'
 ---
 
 > Below are the default paths for the application data directory {.is-info}

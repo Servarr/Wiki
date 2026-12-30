@@ -1,11 +1,14 @@
 ---
 title: Prowlarr Supported Indexers
-description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
+description: >-
+  Indexers currently named as supported in the current nightly build of
+  Prowlarr. Other indexers may be available via either Generic Newznab or
+  Generic Torznab.
 published: true
-date: 2026-12-29T06:00:15.191696
-tags: prowlarr, indexers, reference
+date: '2026-12-29T06:00:15.191Z'
+tags: []
 editor: markdown
-dateCreated: 2026-12-29T06:00:15.191696
+dateCreated: '2026-12-29T06:00:15.191Z'
 ---
 
 - Supported Trackers and Indexers as of

@@ -2,10 +2,10 @@
 title: Lidarr Calendar
 description: View upcoming album releases and track music release schedules
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, calendar, releases, schedule, albums, music, planning
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:35:03.094Z
+dateCreated: '2021-06-14T21:35:03.094Z'
 ---
 
 # Calendar

@@ -1,11 +1,14 @@
 ---
 title: Lidarr Importing an Existing Library
-description: End-to-end guide for migrating an existing music library into Lidarr — preparation, pre-import checks, the import process itself, and post-import cleanup
+description: >-
+  End-to-end guide for migrating an existing music library into Lidarr —
+  preparation, pre-import checks, the import process itself, and post-import
+  cleanup
 published: true
-date: 2026-09-12T11:36:24.476Z
-tags: lidarr, library, musicbrainz, importing, migration, tagging
+date: '2026-09-12T11:36:24.476Z'
+tags: []
 editor: markdown
-dateCreated: 2026-04-18T16:54:14.510Z
+dateCreated: '2026-04-18T16:54:14.510Z'
 ---
 
 # Importing an Existing Library

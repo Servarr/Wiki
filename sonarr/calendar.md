@@ -2,10 +2,10 @@
 title: Sonarr Calendar
 description: View upcoming and aired episodes in a calendar format for better scheduling
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, calendar, schedule, episodes, planning
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-11T23:31:36.392Z
+dateCreated: '2021-06-11T23:31:36.392Z'
 ---
 
 # Calendar

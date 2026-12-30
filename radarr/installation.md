@@ -2,10 +2,10 @@
 title: Radarr Installation
 description: Instructions and Guides for Installation of Radarr
 published: true
-date: 2023-07-03T20:24:32.935Z
-tags: installation, setup, docker, radarr, guide
+date: '2023-07-03T20:24:32.935Z'
+tags: []
 editor: markdown
-dateCreated: 2021-05-17T01:14:47.863Z
+dateCreated: '2021-05-17T01:14:47.863Z'
 ---
 
 # By Platform

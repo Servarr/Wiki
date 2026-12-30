@@ -2,10 +2,10 @@
 title: Radarr Tips and Tricks
 description: Advanced tips and tricks for optimizing Radarr configuration and workflow
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, tips, tricks, configuration, optimization, workflow
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-14T15:12:58.934Z
+dateCreated: '2021-08-14T15:12:58.934Z'
 ---
 
 # TRaSH's Custom Formats

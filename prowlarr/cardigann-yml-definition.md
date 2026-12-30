@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Cardigann YML Definition
-description: Complete reference guide for creating Cardigann YAML indexer definitions in Prowlarr
+description: >-
+  Complete reference guide for creating Cardigann YAML indexer definitions in
+  Prowlarr
 published: true
-date: 2026-09-23T00:00:00.000Z
-tags: prowlarr, cardigann, yml, yaml, indexers, development, reference, guide
+date: '2026-09-23T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-08-14T18:19:59.428Z
+dateCreated: '2021-08-14T18:19:59.428Z'
 ---
 
 # Table of Contents

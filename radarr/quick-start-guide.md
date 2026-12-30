@@ -2,10 +2,10 @@
 title: Radarr Quick Start Guide
 description: Step-by-step guide to setting up and configuring Radarr for movie management
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: radarr, quick-start, setup, configuration, guide, installation, movies
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-20T20:05:44.814Z
+dateCreated: '2021-06-20T20:05:44.814Z'
 ---
 
 # Table of Contents

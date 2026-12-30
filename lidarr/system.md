@@ -1,11 +1,13 @@
 ---
 title: Lidarr System
-description: System information, logs, scheduled tasks, and status monitoring for Lidarr administration and troubleshooting
+description: >-
+  System information, logs, scheduled tasks, and status monitoring for Lidarr
+  administration and troubleshooting
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: lidarr, system, logs, administration, tasks, status
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-14T21:36:28.225Z
+dateCreated: '2021-06-14T21:36:28.225Z'
 ---
 
 # Table of Contents

@@ -2,10 +2,10 @@
 title: Sonarr Linux Installation
 description: Linux installation guide for Sonarr
 published: true
-date: 2024-04-05T19:14:26.741Z
-tags: sonarr, installation, linux
+date: '2024-04-05T19:14:26.741Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:13:25.657Z
+dateCreated: '2023-07-03T20:13:25.657Z'
 ---
 
 # Linux

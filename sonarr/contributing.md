@@ -1,11 +1,13 @@
 ---
 title: Sonarr Contributing
-description: Guide for contributing to Sonarr development including setup, building, testing, and submitting changes
+description: >-
+  Guide for contributing to Sonarr development including setup, building,
+  testing, and submitting changes
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: sonarr, contributing, development, guide, setup
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-11T23:10:04.820Z
+dateCreated: '2021-06-11T23:10:04.820Z'
 ---
 
 # How to Contribute

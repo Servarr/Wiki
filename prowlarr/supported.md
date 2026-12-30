@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Supported
-description: List of supported indexers, trackers, and download clients compatible with Prowlarr
+description: >-
+  List of supported indexers, trackers, and download clients compatible with
+  Prowlarr
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: supported, indexers, trackers, download-clients, compatibility, prowlarr
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2021-06-23T03:06:57.769Z
+dateCreated: '2021-06-23T03:06:57.769Z'
 ---
 
 > This page is a work in progress and requires additional effort.{.is-warning}

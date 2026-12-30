@@ -1,11 +1,13 @@
 ---
 title: Prowlarr Environment Variables
-description: Complete guide to Prowlarr environment variables for configuration management including Docker, database, authentication, and server settings
+description: >-
+  Complete guide to Prowlarr environment variables for configuration management
+  including Docker, database, authentication, and server settings
 published: true
-date: 2026-06-07T00:00:00.000Z
-tags: prowlarr, docker, installation, postgres
+date: '2026-06-07T00:00:00.000Z'
+tags: []
 editor: markdown
-dateCreated: 2025-09-06T22:30:15.859Z
+dateCreated: '2025-09-06T22:30:15.859Z'
 ---
 
 # Prowlarr Environment Variables

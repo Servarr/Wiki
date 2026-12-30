@@ -2,10 +2,10 @@
 title: Sonarr Docker Installation
 description: Docker installation guide for Sonarr
 published: true
-date: 2023-08-12T16:03:21.613Z
-tags: sonarr
+date: '2023-08-12T16:03:21.613Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:13:15.754Z
+dateCreated: '2023-07-03T20:13:15.754Z'
 ---
 
 # Docker

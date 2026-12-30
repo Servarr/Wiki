@@ -2,10 +2,10 @@
 title: Prowlarr Windows Installation
 description: Windows installation guide for Prowlarr
 published: true
-date: 2023-08-28T19:43:08.146Z
-tags: installation, prowlarr, windows
+date: '2023-08-28T19:43:08.146Z'
+tags: []
 editor: markdown
-dateCreated: 2023-07-03T20:11:39.779Z
+dateCreated: '2023-07-03T20:11:39.779Z'
 ---
 
 # Windows
