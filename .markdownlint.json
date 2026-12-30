@@ -4,6 +4,7 @@
   "MD007": { "indent": 2 },
   "MD009": { "br_spaces": 2 },
   "MD010": false,
+  "MD012": { "maximum": 2 },
   "MD013": false,
   "MD024": false,
   "MD025": false,

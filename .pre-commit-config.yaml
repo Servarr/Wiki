@@ -19,6 +19,8 @@ repos:
       - id: check-merge-conflict
         stages: [pre-commit, pre-merge-commit, pre-push, manual]
       - id: check-case-conflict
+        # The live wiki ignores letter case, so removing one of each pair could remove the image pages use.
+        exclude: (?i)^assets/(radarr/radarr-[^/]*|(sonarr|lidarr)/logos/96-outline-white)\.png$
         stages: [pre-commit, pre-merge-commit, pre-push, manual]
       - id: check-added-large-files
         args: ["--maxkb=1000"]
