@@ -9,6 +9,7 @@ Specifcally the indexer tables are compared.
 
 import json
 import logging
+import os
 import sys
 import argparse
 from datetime import datetime
@@ -484,9 +485,13 @@ def main(app_commit, indexer_commit, build, app_apikey, output_file, hashfile, a
     # Headers
     headers = {"X-Api-Key": app_apikey}
 
+    # A token raises GitHub's rate limit, which shared runner addresses exhaust
+    token = os.environ.get("GITHUB_TOKEN")
+    gh_headers = {"Authorization": f"Bearer {token}"} if token else None
+
     # Determine App Commit
     if not app_commit:
-        response = get_request(GH_APP_URL)
+        response = get_request(GH_APP_URL, gh_headers)
         github_req = json.loads(response.content)
         app_commit = github_req[0]["sha"]
     _logger.info("App Commit is {%s}", app_commit)
@@ -498,7 +503,7 @@ def main(app_commit, indexer_commit, build, app_apikey, output_file, hashfile, a
 
     # Determine Indexers Commit
     if not indexer_commit:
-        response = get_request(GH_INDEXER_URL)
+        response = get_request(GH_INDEXER_URL, gh_headers)
         github_req = json.loads(response.content)
         indexer_commit = github_req[0]["sha"]
     _logger.info("Indexer Commit is {%s}", indexer_commit)
@@ -589,6 +594,15 @@ def main(app_commit, indexer_commit, build, app_apikey, output_file, hashfile, a
 
     # Build and Output Page
     date = datetime.utcnow().isoformat()
+    # Keep the creation date of the existing page
+    created = f"{date}"
+    try:
+        with open(output_file, "r", encoding=WIKI_ENCODING) as file:
+            match = re.search(r"^dateCreated: (.+)$", file.read(), re.MULTILINE)
+            if match:
+                created = match.group(1)
+    except FileNotFoundError:
+        _logger.info("No existing page. Using a new creation date.")
     header_wiki = (
         f"---\n"
         f"title: Prowlarr Supported Indexers\n"
@@ -596,9 +610,12 @@ def main(app_commit, indexer_commit, build, app_apikey, output_file, hashfile, a
         f"Other indexers may be available via either Generic Newznab or Generic Torznab.\n"
         f"published: true\n"
         f"date: {date}\n"
-        f"tags: prowlarr, indexers, reference\n"
+        f"tags:\n"
+        f"  - prowlarr\n"
+        f"  - indexers\n"
+        f"  - reference\n"
         f"editor: markdown\n"
-        f"dateCreated: {date}\n"
+        f"dateCreated: {created}\n"
         f"---"
     )
     wiki_page_version = (
