@@ -379,6 +379,7 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 - Errors occurs while Radarr tried to use one of your indexers. To limit retries, Radarr will not use the indexer for an increasing amount of time (up to 24h).
 - This mechanism is triggered if Radarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error caused the problem.
+- If the indexer answered with HTTP 429 (Too Many Requests) and a `Retry-After` header, Radarr disables it for exactly that time and does not raise the back-off level. A 429 without the header, and most other failures, can still raise the level. A failed DNS lookup or a refused connection does not. Changed in Radarr v7.2.0.11156 (pre-release).
 - You can prevent the warning by disabling the affected indexer.
 - Run the Test on the indexer to force Radarr to recheck the indexer, please note that the Health Check warning will not always disappear immediately.
 
@@ -606,4 +607,3 @@ Unsupported legacy mono build. [Update to a supported release](/radarr/faq#how-d
 ## Currently installed mono version is old and unsupported
 
 Unsupported legacy mono build. [Update to a supported release](/radarr/faq#how-do-i-update-radarr).
-
