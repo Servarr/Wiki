@@ -60,7 +60,7 @@ You can give the databases any name you want but make sure `config.xml` file has
 
 ### Schema creation
 
- We need to tell Sonarr to use Postgres. The `config.xml` should already be populated with the entries we need:
+ We need to tell Sonarr to use Postgres. Sonarr does not write these entries to `config.xml`, so add them yourself:
 
 ```xml
 <PostgresUser>qstick</PostgresUser>
@@ -156,15 +156,14 @@ DELETE FROM "ScheduledTasks";
     select setval('public."QualityDefinitions_Id_seq"',(SELECT MAX("Id")+1 FROM "QualityDefinitions"));
     select setval('public."QualityProfiles_Id_seq"',(SELECT MAX("Id")+1 FROM "QualityProfiles"));
     select setval('public."RemotePathMappings_Id_seq"',(SELECT MAX("Id")+1 FROM "RemotePathMappings"));
+    select setval('public."Restrictions_Id_seq"',(SELECT MAX("Id")+1 FROM "ReleaseProfiles"));
     select setval('public."RootFolders_Id_seq"',(SELECT MAX("Id")+1 FROM "RootFolders"));
     select setval('public."SceneMappings_Id_seq"',(SELECT MAX("Id")+1 FROM "SceneMappings"));
     select setval('public."ScheduledTasks_Id_seq"',(SELECT MAX("Id")+1 FROM "ScheduledTasks"));
     select setval('public."Series_Id_seq"',(SELECT MAX("Id")+1 FROM "Series"));
     select setval('public."SubtitleFiles_Id_seq"',(SELECT MAX("Id")+1 FROM "SubtitleFiles"));
     select setval('public."Tags_Id_seq"',(SELECT MAX("Id")+1 FROM "Tags"));
-    select setval('public."UpdateHistory_Id_seq"',(SELECT MAX("Id")+1 FROM "UpdateHistory"));
     select setval('public."Users_Id_seq"',(SELECT MAX("Id")+1 FROM "Users"));
     ```
 
 3. Start Sonarr
-

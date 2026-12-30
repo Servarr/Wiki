@@ -63,6 +63,9 @@ You can bulk grab results at once by checking the select boxes on the left side 
 
 ## Search Feed
 
+> The Search Feed needs the API Key, sent in an `X-Api-Key` header or as a query parameter
+{.is-info}
+
 - `http://{prowlarrhost}:{prowlarrport}/{baseurl}/api/v1/search?query={encoded term}&indexerIds={comma separated list}&categories={cat}&categories={other-cat}&type={searchtype}`
   - e.g. `http://192.168.1.100/prowlarr/api/v1/search?query=black%20hawk%20down&indexerIds=-1&categories=2000&type=search`
   - e.g. `http://192.168.1.100/prowlarr/api/v1/search?query=%7BTvdbId%3A71663%7D%20%7BSeason%3A32%7D&categories=5000&type=tvsearch`
@@ -83,4 +86,4 @@ Parameters
   - `movie` - Movie Query - Supports Movie parameters
   - `music` - Audio/Music Query - Supports Music parameters
   - `book` - Book Query - Supports Book parameters
-
+- `limit` and `offset` - optional, to page through results

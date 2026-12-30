@@ -20,7 +20,7 @@ dateCreated: '2021-05-25T01:24:18.386Z'
 
 ## Library View
 
-- Update All - Update metadata for all movies, refresh posters, rescan movie folders, and rescan movie files (if enabled)
+- Update All / Update Filtered / Update Selected - Update metadata for all movies, refresh posters, rescan movie folders, and rescan movie files (if enabled)
 - Refresh & Scan - Refresh the currently viewed movie's metadata and rescan its folder
 - RSS Sync - Refresh the RSS feed from your Indexers and see if anything new has been posted to be grabbed
 - Search All / Search Filtered / Search Selected - Search all movies or selected movies in the current view
@@ -30,7 +30,7 @@ dateCreated: '2021-05-25T01:24:18.386Z'
 - Manual Import (Movie) - Manually import a movie file for a movie you have added to Radarr from the assigned movie's folder
   - Move Automatically -  Automatically attempt to match a file to a Movie in Radarr and import by moving it.
   - Interactive Import -  Review all files within the path and attempt to match to a Movie in Radarr allowing the user to review the results. Move or Copy/Hardlink is a selectable option in the bottom left corner.
-- Movie Editor / Movie Index - Toggle between Mass Editor mode and Movie Index (Library) mode
+- Edit Movies / Stop Selecting - Toggle between selecting movies for bulk editing and the normal library view
 - Options - Change display options
 - View - Toggle View Type
   - Table - Tabular View (list view)
@@ -78,6 +78,7 @@ dateCreated: '2021-05-25T01:24:18.386Z'
     - Genres \[contains\] (Enum Genres)
     - Keywords \[contain\] (Array)
     - Release Groups (Array)
+    - Movie File Qualities
     - TMDB Rating (Float)
     - TMDB Votes (Int)
     - IMDb Rating (Float)
@@ -180,4 +181,3 @@ Discover shows recommended Movies
     1. Would you like Radarr to automatically search for this movie after you add it?
     1. Do you want Radarr to exclude these movies from any lists that would be imported? ([More info](/radarr/settings#list-exclusions))
     1. Finally, Add the movie to your library.
-

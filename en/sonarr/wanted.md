@@ -37,7 +37,7 @@ At the top of the page is `Manual Import` which allows you to arbitrarily import
 - Move Automatically will attempt to automatically match the files to series/episodes in Sonarr and will move - not copy nor hard link - them to your library folder
 - Interactive Import will allow you to review the matches and adjust various specifications as needed. It provides the option (bottom left corner) to `Move` or `Copy/Hardlink` your files. Be sure to choose the correct option for your needs.
 
-  > If a directory has more than 100 files in it then Sonarr will not recursively search the directory nor attempt to parse and match the files. {.is-info}
+  > If Sonarr cannot tell the series from the folder name and the folder has more than 100 video files in it, Sonarr will not search its subfolders nor attempt to parse and match the files. {.is-info}
 
 # Cutoff Unmet
 
@@ -51,4 +51,3 @@ There are a couple of options available to you on this page
 1. Search Selected / Search All - When episodes are selected, this button performs an automatic search for upgrades to only the selected files. When no episodes are selected, it searches all cutoff unmet episodes. This can be resource-intensive depending on the size of your list.
 1. Unmonitor Selected / Monitor Selected - When viewing monitored episodes, selecting certain episodes and clicking this button will unmonitor them so Sonarr no longer looks for upgrades. When viewing unmonitored episodes, this button will re-monitor the selected episodes.
 1. Filter - The filter button (top right) lets you toggle between viewing Monitored and Unmonitored cutoff unmet episodes.
-

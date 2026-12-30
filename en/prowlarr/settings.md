@@ -74,7 +74,7 @@ Also, note that for each individual settings page, there are some options at the
 
 Here is where you can add proxies or Flaresolverr configurations for those indexers that require them.
 
-Navigate to on `Settings` => `Indexer Proxies`, and then click the <kb>+</kb> to add a proxy.
+Navigate to `Settings` => `Indexers`, and then click the <kb>+</kb> to add a proxy.
 
 ![proxies.png](/assets/prowlarr/proxies.png)
 
@@ -82,6 +82,9 @@ Navigate to on `Settings` => `Indexer Proxies`, and then click the <kb>+</kb> to
 
 - Name - Name of the Proxy in Prowlarr
 - Tags - The tags for this proxy. Proxies apply to all matching (same tag) indexers. If blank this proxy is disabled.
+
+> Each indexer uses at most one HTTP or SOCKS proxy and one FlareSolverr proxy, even if more have a matching tag.
+{.is-info}
 
 ## FlareSolverr Proxy Settings
 
@@ -152,8 +155,12 @@ All programs you can add are listed. You should only add programs you currently 
 
 - Application Server -  Enter the App server URL (including http, port, and baseurl if needed) of your program here. Again, enter the full URL Base if used.
 - API Key - Enter the API Key of your program here. For \*Arrs this can be found in Settings => General. You can get this from your program in the `Settings` => `General` tab, and copy/paste it here.
+- (Advanced Setting) Auth Username and Auth Password - Only needed if your app sits behind HTTP Basic authentication
 - (Advanced Setting) Sync Categories - Select the categories to sync to this app. Indexers that support these categories will be synced.
   - Indexer Custom Categories get mapped into the Standard Torznab/Newznab  categories, so searching for the Standardized Categories includes all underlying custom categories. Indexer Custom Categories are listed for fine tuning if you don't want them all at once.
+- (Advanced Setting) Anime Sync Categories (Sonarr only) - Select the categories to sync to Sonarr for anime
+- (Advanced Setting) Sync Anime Standard Format Search (Sonarr only) - Also search for anime with standard numbering
+- (Advanced Setting) Sync Reject Blocklisted Torrent Hashes While Grabbing (Sonarr, Radarr, and Lidarr only) - Sync this indexer setting to the app
 
 ## Testing the Application
 
@@ -200,7 +207,7 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Host - The URL of your download client
 - Port - The port of your download client
 - Use SSL - Use a secure connection with your download client. Please be aware of this common mistake.
-- URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
+- (Advanced Option, except Flood) URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
 - API Key - the API key to authenticate to your client
 - Username - the username to authenticate to your client (typically not needed)
 - Password- the password to authenticate to your client (typically not needed)
@@ -215,12 +222,13 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Host - The URL of your download client
 - Port - The port of your download client; this is typically the webgui port
 - Use SSL - Use a secure connection with your download client. Please be aware of this common mistake.
-- URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
+- (Advanced Option, except Flood) URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
+- API Key - qBittorrent only: the API key to authenticate to your client. Leave Username and Password blank when you use it
 - Username - the username to authenticate to your client
 - Password- the password to authenticate to your client
 - Category - the category within your download client that Prowlarr will use
 - Priority - download client priority for added items
-- Initial State - Initial state for torrents (Qbittorrent Only: Forced bypasses all seed thresholds)
+- Initial State - Initial state for torrents (qBittorrent and uTorrent only. qBittorrent: Force Started bypasses all seed thresholds)
 - Client Priority - Priority of the download client within Prowlarr. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority.
 
 ## Testing the Download Client
@@ -256,6 +264,7 @@ Connections are how you want Prowlarr to communicate with the outside world.
   - Enabling Flaresolverr Proxy for use with an indexer; Note that Flaresolverr Proxies are disabled without a tag
   - Enabling a HTTP or SOCKS Proxy for use with an indexer
   - Specifying Indexers to certain apps
+  - Limiting On Release Grab notifications to certain indexers
 
 # General
 
@@ -270,14 +279,17 @@ Click on `Settings` => `General`.
 
 ![general_host.png](/assets/prowlarr/general-host.png)
 
-- (Advanced Option) Bind Address - Leave this as `*` unless you need to change it. The IPv4 address/host on the system Prowlarr will listen on. (default: `*`)
+- (Advanced Option) Bind Address - Leave this as `*` unless you need to change it. The IP address (or `localhost`) on the system Prowlarr will listen on. (default: `*`)
   - Note that `*` is any/all addresses
 - Port Number - the port that Prowlarr runs on. It must be unique. (default: 9696)
 - BaseUrl - Enter a URL base here if you are using a reverse proxy. (restart required) (default: blank)
 - Allowed Hosts - Comma-separated list of the hostnames and IP addresses Prowlarr will accept requests for. Use `*.` as a wildcard for subdomains (for example `*.example.com`, or `*.internal` for Docker containers named with a `.internal` suffix such as `prowlarr.internal`). Required if Authentication Required is not set to `Enabled`, where a blank value is rejected on save; a blank value is accepted only when Authentication Required is `Enabled`. (default: blank)
 - (Advanced Option) Instance Name - Name to use for Browser Tab and SysLog (if enabled) (restart required) (default: Prowlarr)
 - (Advanced Option) Application URL - The external URL used to access Prowlarr, including `http(s)://`, port, and URL base. Leave blank if not needed.
-- (Advanced Option) Use SSL - Check this box if you use an https address to connect to Prowlarr. If you are using `localhost` or an IP address, this should almost NEVER be checked. (default: false)
+- (Advanced Option) Enable SSL - Check this box to have Prowlarr itself serve HTTPS. Leave it unchecked if a reverse proxy handles HTTPS. (restart required) (default: false)
+  - (Advanced Option) SSL Port - Shown when Enable SSL is checked (default: 6969)
+  - (Advanced Option) SSL Cert Path - Shown when Enable SSL is checked. Path to the certificate file
+  - (Advanced Option) SSL Cert Password - Shown when Enable SSL is checked. Password for the certificate file
 - Launch Browser (Windows Only) - Check this box if you want a browser window to be launched when Prowlarr starts. (default: yes)
 
 ## Security
@@ -285,10 +297,10 @@ Click on `Settings` => `General`.
 ![general_security.png](/assets/prowlarr/general-security.png)
 
 - Authentication - How would you like to authenticate to access your Prowlarr instance
-  - None - You have no authentication to access your Prowlarr. Typically if you're the only user of your network, do not have anybody on your network that would care to access your Prowlarr or your Prowlarr is not exposed to the web
-  - Basic (Browser pop-up) - Removed in Prowlarr v2.0.0. From v2.0.1, an existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
+  - None - Cannot be selected. [Authentication is mandatory](/prowlarr/faq#forced-authentication)
+  - Basic (Browser pop-up) - Removed in Prowlarr v2.0.0.5094 (pre-release; stable since v2.0.5.5160). An existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
   - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Prowlarr
-  - External - External authentication is handled by a reverse proxy. Prowlarr will trust authentication headers passed by the proxy.
+  - External - Not shown in the UI. Set it in the config file. External authentication is handled by a reverse proxy. Prowlarr will trust authentication headers passed by the proxy.
 - Authentication Required - Controls which requests require authentication
   - Enabled - All requests require authentication
   - Disabled for Local Addresses - Requests from local network addresses bypass authentication; all remote requests still require authentication
@@ -345,12 +357,12 @@ The default log level is `Debug`. This is very basic logging. You can change it 
 
 - (Advanced Option) Branch - This is the branch of Prowlarr that you are running on.
   - [Please see this FAQ entry for more information](/prowlarr/faq#how-do-i-update-prowlarr)
-- Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Note: Windows Users are always automatically updated.
-- Mechanism - Use Prowlarr built-in updater or a script
+- (Advanced Option) Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Enabled by default on Windows.
+- (Advanced Option) Mechanism - Use Prowlarr built-in updater or a script
   - Built-in - Use Prowlarr's own updater
   - Script - Have Prowlarr run the update script
   - Docker - Do not update Prowlarr from inside the Docker, instead pull a brand new image with the new update
-- Script - Visible only when Mechanism is set to Script - Path to update script
+- (Advanced Option) Script - Visible only when Mechanism is set to Script - Path to update script
 - Update Process - Prowlarr will download the update file, verify its integrity and extract it to a temporary location and call the chosen method. The update process will be be run under the same user that Prowlarr is run under, it will need permissions to update the Prowlarr files as well as stop/start Prowlarr.
 - Built-in - The built-in method will backup Prowlarr files and settings, stop Prowlarr, update the installation and Start Prowlarr, if your system will not handle the stopping of Prowlarr and will attempt to restart it automatically it may be best to use a script instead. In the event of failure the previous version of Prowlarr will be restarted.
 - Script - The script should handle the the same as the built-in updater, if you need to handle stopping and starting services (upstart/launchd/etc) you will need to do that here.
@@ -383,4 +395,3 @@ The default log level is `Debug`. This is very basic logging. You can change it 
 ## Language
 
 - UI Language - Select the Language for Prowlarr to use within the application UI
-

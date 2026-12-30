@@ -1,6 +1,7 @@
 #!/bin/bash
 
 ### Version 0.0.2 - nostrusdominion - moved root check, added colors, improved reability, added check for what services are installed instead of just listing services, 1removed AppData confirmation it felt redundant, added confirmations for user and group removal, added a check for users in $group before deletion,
+### Version 0.0.3 - removes the whole installation folder instead of only the program file, refuses system folders, shared folders, and folders that hold kept AppData, added Sonarr
 
 ### Boilerplate Warning
 #THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
@@ -18,8 +19,8 @@ red='\033[0;31m'
 brown='\033[0;33m'
 reset='\033[0m' # No Color
 
-scriptversion="0.0.2"
-scriptdate="2024-04-10"
+scriptversion="0.0.3"
+scriptdate="2026-12-29"
 
 set -euo pipefail
 
@@ -56,7 +57,7 @@ service_is_running() {
 }
 
 # Array of services
-services=("lidarr" "prowlarr" "radarr")
+services=("lidarr" "prowlarr" "radarr" "sonarr")
 
 ### Fake echo to let the user think the computer is searching
 
@@ -135,8 +136,36 @@ fi
 
 User=$(systemctl show -p User --value "$app.service")
 Group=$(systemctl show -p Group --value "$app.service")
-bindir=$(echo "$ExecStart" | awk -F ' ' '{ for(i=1; i<=NF; i++) { if ($i ~ /path=/) { split($i, path, "="); print path[2]; } } }')
+binary=$(echo "$ExecStart" | awk -F ' ' '{ for(i=1; i<=NF; i++) { if ($i ~ /path=/) { split($i, path, "="); print path[2]; } } }')
+bindir=$(dirname -- "$(readlink -m -- "$binary")")
 appdatadir=$(echo "$ExecStart" | awk -F ' ' '{ for(i=1; i<=NF; i++) { if ($i ~ /-data=/) { split($i, data, "="); print data[2]; } } }')
+
+homedir=$(getent passwd "${User:-root}" | cut -d: -f6 || true)
+
+# Print why the installation directory must stay. Print nothing if it is safe to remove.
+# A service can start through a shared program such as /usr/bin/mono, so only a folder
+# named after the app counts as its own.
+bindir_problem() {
+    local folder data others
+    folder=$(basename -- "$bindir")
+    # Without -data, the app keeps its AppData in the home folder of its user.
+    data=$(readlink -m -- "${appdatadir:-$homedir/.config/${app^}}")
+    others=$(grep -rlF --include='*.service' -- "$bindir/" /etc/systemd/system 2>/dev/null || true)
+
+    if [[ ${folder,,} != "${app,,}" ]]; then
+        echo "it is not a folder named '${app^}'"
+    elif [[ ! $bindir =~ ^/(opt|srv|home|usr/lib|usr/local)/ ]]; then
+        echo "it is not in a usual place for apps"
+    elif [[ -n $homedir && "$(readlink -m -- "$homedir")/" == "$bindir/"* ]]; then
+        echo "it holds the home folder of user '${User:-root}'"
+    elif [[ -n $others ]]; then
+        echo "another service uses it: $others"
+    elif [[ -e $data && "$data/" == "$bindir/"* ]]; then
+        echo "it holds the AppData directory $data"
+    elif [[ -n $(find "$bindir" \( -name config.xml -o -iname "$app.db" \) 2>/dev/null) ]]; then
+        echo "it holds AppData files"
+    fi
+}
 
 # Output all relevant data
 echo ""
@@ -191,6 +220,18 @@ if [[ $deldata =~ ^[Yy]$ ]]; then
     sleep 2
 fi
 
+# Remove the application directory
+echo ""
+problem=$(bindir_problem)
+if [ -n "$problem" ]; then
+    echo -e "Installation directory $bindir was ${red}NOT${reset} removed: $problem."
+    echo "Check what it holds, then remove it yourself if you no longer need it."
+else
+    rm -rf -- "$bindir"
+    echo -e "${brown}${app^}${reset} installation directory removed from $bindir."
+fi
+sleep 2
+
 # User confirmation remove $User
 echo ""
 read -p "Do you want to delete USER '$User'? (y/N): " deluser
@@ -208,8 +249,12 @@ else
 fi
 
 # Check if there are users in the group
-users_in_group=$(getent group "$Group" | cut -d: -f4)
-if [ -n "$users_in_group" ]; then
+users_in_group=$(getent group "$Group" | cut -d: -f4 || true)
+if ! getent group "$Group" >/dev/null; then
+    # userdel also removes a group that only that user had.
+    echo ""
+    echo "Group '$Group' is already gone from your system."
+elif [ -n "$users_in_group" ]; then
     echo ""
     echo -e "There are still users in the group '$Group':" ${yellow}$users_in_group${reset}
     sleep 1
@@ -233,10 +278,6 @@ else
     fi
 fi
 
-# Remove the application directory
-rm -rf "$bindir"
-echo ""
-echo -e "${brown}${app^}${reset} installation directory removed from $bindir."
 echo ""
 echo -e "${brown}${app^}${reset} uninstallation has been completed."
 echo ""

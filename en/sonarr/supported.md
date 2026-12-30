@@ -44,6 +44,8 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - qBittorrent {#qbittorrent}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
+- RQBit {#rqbit}
+  - Added in Sonarr v5.0.0.2569 (pre-release). [Refer to the Settings Page](/sonarr/settings#download-clients)
 - rTorrent {#rtorrent}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - SABnzbd {#sabnzbd}
@@ -95,10 +97,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#indexer-settings)
 - Nyaa {#nyaa}
   - Torrent Tracker for Japanese Media (Anime) exclusively.
-  - Nyaa only supports search for Anime Series Types
-  - Known Issues exist with the native Sonarr version
-    - [Nyaa seeders/leechers not parsed properly anymore. #4614](https://github.com/Sonarr/Sonarr/issues/4614)
-      - This can be fixed when / if [Pull Request #4637](https://github.com/Sonarr/Sonarr/pull/4637) is merged
+  - Nyaa searches by absolute episode number for Anime Series Types. Season and episode number searches need Anime Standard Format Search enabled on the indexer. Daily episode searches are not supported
   - > Nyaa frowns upon automation and frequently will ban your IP. {.is-warning}
   - [Refer to the Settings Page](/sonarr/settings#indexer-settings)
 - Torrent RSS Feed {#torrentrssindexer}
@@ -128,10 +127,14 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - This allows you to make a custom script for when a particular action happens this script will run. See [Custom Scripts](/sonarr/custom-scripts) for more details.
 - Discord {#discord}
   - By far one of the most common ways to push notifications of actions happening on your Sonarr
-  - Supported field types:
+  - Supported field types for On Grab:
   `Overview, Rating, Genres, Quality, Group, Size, Links, Release, Poster, Fanart, Indexer, CustomFormats, CustomFormatScore`
+  - Supported field types for import notifications:
+  `Overview, Rating, Genres, Quality, Codecs, Group, Size, Languages, Subtitles, Links, Release, Poster, Fanart, CustomFormats, CustomFormatScore`
+  - Supported field types for On Manual Interaction Required:
+  `Overview, Rating, Genres, Quality, Group, Size, Links, DownloadTitle, Poster, Fanart`
 - Email {#email}
-  - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
+  - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, less secure apps are no longer supported. Turn on 2-Step Verification and use an App Password.
 
 > You can use a "pretty address" like `SomePrettyName <email@example.org>` {.is-info}
 
@@ -158,7 +161,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 - Pushover {#pushover}
 - SendGrid {#sendgrid}
 - Signal {#signal}
-  - Requires [Signal-CLI](https://github.com/AsamK/signal-cli)
+  - Requires a [signal-cli REST API](https://github.com/bbernhard/signal-cli-rest-api) server, which uses [Signal-CLI](https://github.com/AsamK/signal-cli)
 - Simplepush {#simplepush}
 - Slack {#slack}
 - Synology Indexer {#synologyindexer}
@@ -169,6 +172,8 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 - Webhook {#webhook}
 
 ## Deprecated Notifications
+
+These are no longer available in Sonarr.
 
 - Boxcar {#boxcar}
 - Plex Home Theater {#plexhometheater}
@@ -184,7 +189,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - IMDb Lists {#imdblistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
-  - The IMDb import list was removed in Sonarr v5 (February 2025) because IMDb changed how `ls`-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.
+  - The IMDb import list was removed in Sonarr v5.0.0.2569 (pre-release) because IMDb changed how `ls`-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.
 - MyAnimeList {#myanimelistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Plex Watchlist {#pleximport}
@@ -214,11 +219,13 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 
 - Kometa {#kometametadata}
   - Enable - Enable metadata file creation for this metadata type
-  > Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5. {.is-warning}
+  > Kometa metadata is deprecated in Sonarr v4 and removed in Sonarr v5.0.0.2569 (pre-release). {.is-warning}
 - Kodi (XBMC) / Emby {#xbmcmetadata}
   - Enable - Enable metadata file creation for this metadata type
   - Series Metadata - Create a `tvshow.nfo` with full series metadata
   - (Advanced Option) Series Metadata URL - Create tvshow.nfo with TheTVDb series URL
+  - (Advanced Option) Series Metadata Episode Guide - Include a JSON formatted episode guide element in `tvshow.nfo`. Requires Series Metadata
+  - (Advanced Option) Episode Metadata Image Thumbs - Include image thumb tags in `<filename>.nfo`. Requires Episode Metadata
   - Episode Metadata - Create `<filename>.nfo` for each episode
   - Series Images - Create various Series images including posters and banners named as `poster.jpg` and `banner.jpg`
   - Season Images - Create various Season images including posters and banners named as `season##-poster.jpg` and `season##-banner.jpg`
@@ -226,6 +233,7 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
 - Plex {#plexmetadata}
   - Enable - Enable metadata file creation for this metadata type
   - Series Metadata - Create a `.plexmatch` file in the series root folder
+  - Episode Mappings - Include episode mappings for all files in the `.plexmatch` file
 - Roksbox {#roksboxmetadata}
   - Enable - Enable metadata file creation for this metadata type
   - Episode Metadata - Create `Season##\<filename>.xml` for each episode

@@ -185,8 +185,7 @@ Branch=master
 ## Notes
 
 - Environment variables override config.xml entries
-- Variable names are case-sensitive
+- Variable names are not case-sensitive
 - Restart Prowlarr after changing environment variables
 - The `package_info` file is read at startup and overrides built-in update mechanisms
 - These variables are particularly useful for Docker deployments and automation
-

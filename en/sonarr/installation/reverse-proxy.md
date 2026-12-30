@@ -50,7 +50,7 @@ server {
 
   # more configuration
 
-  include subfolders-enabled/*.conf
+  include subfolders-enabled/*.conf;
 }
 ```
 
@@ -118,4 +118,3 @@ ProxyPassReverse / http://127.0.0.1:8989/sonarr/
 If you implement any additional authentication through Apache, you should exclude the following paths:
 
 - `/sonarr/api/`
-

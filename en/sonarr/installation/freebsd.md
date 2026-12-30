@@ -19,6 +19,9 @@ Instructions for FreeBSD installations are also maintained by the FreeBSD commun
 
 ## Jail Setup Using TrueNAS GUI
 
+> FreeBSD 13 reached end of life on April 30, 2026, and `pkg.freebsd.org` no longer hosts its packages. TrueNAS CORE 13.3 runs FreeBSD 13.3, and a jail can't run a newer FreeBSD release than its host. So `pkg install` can't get packages from the official repository in a jail there. TrueNAS also [calls jails obsolete and provides them without support](https://www.truenas.com/docs/core/13.3/coretutorials/jailspluginsvms/) as of 13.3.
+{.is-warning}
+
 1. From the main screen select Jails
 
 1. Click ADD
@@ -29,7 +32,7 @@ Instructions for FreeBSD installations are also maintained by the FreeBSD commun
 
 1. Jail Type: Default (Clone Jail)
 
-1. Release: 12.2-Release (or newer)
+1. Release: the newest one listed that isn't newer than the FreeBSD version of your TrueNAS system
 
 1. Configure Basic Properties to your liking
 
@@ -61,12 +64,12 @@ Assumes iocage is installed and configured (<https://iocage.readthedocs.io/en/la
 Assumes iocage network bridge (vnet) is configured (<https://iocage.readthedocs.io/en/latest/networking.html>)
 
 Replace "10.0.0.100" with an open IPV4 address on your network
-Replace "13.1-RELEASE" with preferred FreeBSD version
+Replace "14.5-RELEASE" with a [supported FreeBSD release](https://www.freebsd.org/releases/) that isn't newer than your host
 Replace "sonarr" with your preferred jail name
 Replace "accept_rtadv" or remove ip6_addr if you do not want auto configure IPV6
 
 ```shell
-iocage create -n "sonarr" -r 13.1-RELEASE ip4_addr="vnet0|10.0.0.100/24" vnet="on" allow_raw_sockets="1" boot="on" allow_mlock="1" ip6_addr="vnet0|accept_rtadv" enforce_statfs="1"
+iocage create -n "sonarr" -r 14.5-RELEASE ip4_addr="vnet0|10.0.0.100/24" vnet="on" allow_raw_sockets="1" boot="on" allow_mlock="1" ip6_addr="vnet0|accept_rtadv" enforce_statfs="1"
 iocage console sonarr
 ```
 
@@ -101,7 +104,7 @@ To install Sonarr
 Install the following libraries to support sonarr
 
 ```shell
-pkg install icu libunwind krb5 libnotify libinotify sqlite3
+pkg install ca_root_nss icu libunwind krb5 libiconv libinotify sqlite3
 ```
 
 Create Sonarr User and Group (If you do not want to use user/group 'sonarr' it can be changed based on preference)
@@ -110,11 +113,11 @@ Create Sonarr User and Group (If you do not want to use user/group 'sonarr' it c
 pw user add sonarr -c sonarr -u 351 -d /nonexistent -s /usr/bin/nologin
 ```
 
-Download the latest version from <https://services.sonarr.tv/v1/download/develop/latest?version=4&os=freebsd&arch=x64> and set its permissions
+Download the latest version from <https://services.sonarr.tv/v1/download/main/latest?version=4&os=freebsd&arch=x64> and set its permissions
 
 ```shell
-curl -J -L "https://services.sonarr.tv/v1/download/develop/latest?version=4&os=freebsd&arch=x64" -o Sonarr.develop.freebsd-x64.tar.gz
-tar -xvf Sonarr.develop.freebsd-x64.tar.gz -C /usr/local/share
+curl -J -L "https://services.sonarr.tv/v1/download/main/latest?version=4&os=freebsd&arch=x64" -o Sonarr.main.freebsd-x64.tar.gz
+tar -xvf Sonarr.main.freebsd-x64.tar.gz -C /usr/local/share
 chown -R sonarr:sonarr /usr/local/share/Sonarr
 ```
 
@@ -248,4 +251,3 @@ You can now safely close the shell
 
 - SSL or other Certificate issues (i.e. `unable to verify SSL certificate`)
   - See [this TrueNAS forum post for jail certificate troubleshooting](https://www.truenas.com/community/threads/sonarr-radarr-probably-other-arr-jails-unable-to-verify-ssl-certificates-after-latest-update.96008/)
-

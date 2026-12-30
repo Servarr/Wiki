@@ -67,7 +67,7 @@ As of Prowlarr v1, Authentication is Mandatory.
 
 ### Authentication Method
 
-- `Basic` (Browser pop-up) - Removed in Prowlarr v2.0.0. From v2.0.1, a `Basic` value left in the config is rewritten to `Forms` on load
+- `Basic` (Browser pop-up) - Removed in Prowlarr v2.0.0.5094 (pre-release; stable since v2.0.5.5160). A `Basic` value left in the config is rewritten to `Forms` on load
 - `Forms` (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Prowlarr. This is recommended.
 - `External` - Configurable via Config File Only
   - Disables app authentication completely. *Use at your own risk especially if exposed to the internet* Suggested only if you use an **external authentication** such as Authelia, Authetik, NGINX Basic auth, etc. you can prevent needing to double authenticate by shutting down the app, setting `<AuthenticationMethod>External</AuthenticationMethod>` in the [config file](/prowlarr/appdata-directory), and restarting the app. **Note that multiple `AuthenticationMethod` entries in the file are not supported and only the topmost value will be used**
@@ -96,19 +96,19 @@ As of Prowlarr v1, Authentication is Mandatory.
 
 ## Can I add any (generic) Torrent RSS Feed
 
-Yes. Use "TorrentRSS".
+Yes. Use the "Torrent RSS Feed" indexer.
 
 The following attributes are mandatory:
 
-- guid
 - title
-- infohash
 - enclosure or link
-
-The following attributes are optional, but recommended:
-
-- size
 - pubDate
+- size, unless you turn on `Allow Zero Size`
+
+The following attributes are optional. If `guid` is present, each item needs its own:
+
+- guid
+- infohash
 
 ## Can I add any (generic) Torznab or Newznab indexer
 
@@ -145,17 +145,18 @@ The following attributes are optional, but recommended:
 
 ## Prowlarr will not sync to Sonarr
 
-- Prowlarr only supports Sonarr v3+
+- Prowlarr only supports Sonarr v3.0.5 or newer
 - Sonarr v2 (fka nzbdrone) is not supported by Prowlarr nor supported in general and has been end-of-life since March 2021
 
 ## Prowlarr will not sync X Indexer to App
 
 - Prowlarr only syncs if Add and Remove or Full Sync is enabled for the app.
-- Only in instances where an App and Indexer have matching tags or no tags at all will an indexer be synced to an app
+- An indexer is only synced to an App if the App has no tags, or the App and Indexer have a matching tag
 - Indexers are synced based on the capabilities/categories they claim to support.
   - If an indexer supports only TV categories it will not be synced to Lidarr or Radarr.
-- A given indexer will only be synced to Sonarr if "Supported" Categories can be selected as an advanced setting on a per app basis.
-- Indexers will not be attempted to be synced if the specific Categories supported by the Indexer are not selected in Settings => Application => {App} => Sync Categories (Advanced Settings) and logs will not show any indication of a sync attempt.
+  - It will only be synced to Sonarr.
+- Sync Categories can be selected as an advanced setting on a per app basis.
+- Indexers will not be attempted to be synced if the specific Categories supported by the Indexer are not selected in Settings => Apps => {App} => Sync Categories (Advanced Settings) and logs will not show any indication of a sync attempt.
 - The most common cause for this is that the \*Arrs only accept indexers whose test queries return results containing at least one of the configured categories. In other words, if you're syncing to an App and your indexer's empty query does not return results with any release within the categories configured for the App then it will be unable to add the indexer to \*Arr.
 - The specific error will be an HTTP 400 from \*Arr stating `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
   - Possibly that indexer simply cannot be used with that \*Arr. This is common for attempting to use public trackers or usenet indexers with Lidarr.
@@ -228,6 +229,10 @@ When Full Sync is enabled, Prowlarr compares the following settings between the 
 | **Seed Time** | Minimum seed time for torrents | `LidarrIndexer.cs:46-48` |
 | **Discography Seed Time** | Seed time for discography downloads | `LidarrIndexer.cs:50-52` |
 | **Reject Blocklisted Torrent Hashes** | Whether to reject blocklisted torrent hashes while grabbing | `LidarrIndexer.cs:58-60` |
+
+### Other Apps
+
+- LazyLibrarian and Mylar compare the address, API key, name, categories, and enabled state. LazyLibrarian also compares priority, seed ratio, seed time, and minimum seeders.
 
 With Full Sync enabled, if any of the above settings differ between the \*Arr app and Prowlarr, the indexer will be synced and updated in the \*Arr app.
 
@@ -322,7 +327,7 @@ To request a feature for Prowlarr, first search on GitHub to ensure no similar r
 > This workaround is only for older end-of-standard-support systems with outdated GLIBC/SQLite versions. This is not applicable to systems with SQLite corruption issues.
 {.is-warning}
 
-Prowlarr v2.1.5.5216+ uses SQLite from SourceGear.sqlite3, which requires newer GLIBC versions and may cause compatibility issues on older end-of-standard-support systems including Debian 10, Debian 11, Synology DSM, Ubuntu 18, and Ubuntu 20. If you encounter SQLite-related errors (not corruption) on these platforms, you can force Prowlarr to use your system's native SQLite library instead, which is compatible with your GLIBC version.
+Prowlarr v2.1.3.5208+ uses SQLite from SourceGear.sqlite3, which requires newer GLIBC versions and may cause compatibility issues on older end-of-standard-support systems including Debian 10, Debian 11, Synology DSM, Ubuntu 18, and Ubuntu 20. If you encounter SQLite-related errors (not corruption) on these platforms, you can force Prowlarr to use your system's native SQLite library instead, which is compatible with your GLIBC version.
 
 ### Solution
 
@@ -390,13 +395,13 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 #### Using built-in backup
 
 - Go to System => Backup in the Prowlarr UI
-- Click the Backup button
+- Click the Backup Now button
 - Download the zip after the backup is created for safekeeping
 
 #### Using file system directly
 
 - Find the location of the AppData directory for Prowlarr
-  - Via the Prowlarr UI go to System => About
+  - Via the Prowlarr UI go to System => Status
   - [Prowlarr Appdata Directory](/prowlarr/appdata-directory)
 - Stop Prowlarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -420,7 +425,7 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 
 - Re-install Prowlarr (if applicable / not already installed)
 - Find the location of the AppData directory for Prowlarr
-  - Running Prowlarr once and via the UI go to System => About
+  - Running Prowlarr once and via the UI go to System => Status
   - [Prowlarr Appdata Directory](/prowlarr/appdata-directory)
 - Stop Prowlarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -435,26 +440,26 @@ After creating the symlink, restart Prowlarr. It will now use the system's SQLit
 
 - Re-install Prowlarr (if applicable / not already installed)
 - Find the location of the AppData directory for Prowlarr
-  - Running Prowlarr once and via the UI go to System => About
+  - Running Prowlarr once and via the UI go to System => Status
   - [Prowlarr Appdata Directory](/prowlarr/appdata-directory)
 - Stop Prowlarr
 - Connect to the Synology NAS through SSH and log in as root
 
-> On some installations, the user is different than the below commands: `chown -R sc-Prowlarr:Prowlarr *` {.is-info}
+> These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/prowlarr/var/.config/Prowlarr` and the owner is `sc-prowlarr:sc-download`. If yours differs, use the folder shown in Prowlarr and the owner of the existing files (`ls -l`). {.is-info}
 
 - Execute the following commands:
 
     ```shell
-        rm -r /usr/local/Prowlarr/var/.config/Prowlarr/Prowlarr.db
-        cp -f /tmp/Prowlarr_backup/* /usr/local/Prowlarr/var/.config/Prowlarr/
+        rm -r /volume1/@appdata/prowlarr/.config/Prowlarr/prowlarr.db
+        cp -f /tmp/Prowlarr_backup/* /volume1/@appdata/prowlarr/.config/Prowlarr/
     ```
 
 - Update permissions on the files:
 
     ```shell
-        cd /usr/local/Prowlarr/var/.config/Prowlarr/
-        chown -R Prowlarr:users *
-        chmod -R 0644 *
+        cd /volume1/@appdata/prowlarr/.config/Prowlarr/
+        chown -R sc-prowlarr:synocommunity *
+        chmod -R u=rwX,go=rX *
     ```
 
 - Start Prowlarr
@@ -469,7 +474,7 @@ Some sites cannot be logged into automatically and require you to login manually
 
 ## I got a pop-up that said config.xml was corrupt, what now
 
-Prowlarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Prowlarr back online, you will need to delete `.xml` in your AppData Folder, once deleted start Prowlarr and it will start on the default port (9696), you should now re-configure any settings you configured on the General Settings page.
+Prowlarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Prowlarr back online, you will need to delete `config.xml` in your AppData Folder, once deleted start Prowlarr and it will start on the default port (9696), you should now re-configure any settings you configured on the General Settings page.
 
 ## Invalid Certificate and other HTTPS or SSL issues
 
@@ -477,7 +482,7 @@ Your download client stopped working and you're getting an error like `Localhost
 
 Prowlarr validates SSL certificates. If there is no SSL certificate set in the download client, or you're using a self-signed https certificate without the CA certificate added to your local certificate store, then Prowlarr will refuse to connect. Free properly signed certificates are available from let's encrypt.
 
-If your download client and Prowlarr are on the same machine there is no reason to use HTTPS, so the easiest solution is to disable SSL for the connection. Most would agree it's not required on a local network either. It is possible to disable certificate validation in advanced settings if you want to keep an insecure SSL setup.
+If your download client and Prowlarr are on the same machine there is no reason to use HTTPS, so the easiest solution is to disable SSL for the connection. Most would agree it's not required on a local network either. It is possible to disable certificate validation in [Settings => General => Security](/prowlarr/settings#security) if you want to keep an insecure SSL setup.
 
 ## Help I have locked myself out
 
@@ -519,4 +524,3 @@ Depending on your OS, there are multiple possible ways.
 ## Can I easily add all indexers at once
 
 No. This would not be a good thing to do, and this functionality will not be added. It is much better to choose your indexers wisely, pay attention to the stats to remove indexers that are too slow or not producing grabs. Proper pruning and maintenance of your indexers will result in much better results overall, and quicker results on searches from your apps.
-

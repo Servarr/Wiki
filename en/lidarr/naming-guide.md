@@ -15,9 +15,9 @@ dateCreated: '2024-03-30T13:23:53.095Z'
 
 # Lidarr File Naming Guide
 
-Lidarr renames and organises files on import according to three configurable templates: **Standard Track Format**, **Multi-Disc Track Format**, and **Artist Folder Format**. There's no separate album folder template; the album folder is whatever path segment you build into Standard Track Format and Multi-Disc Track Format (for example, `{Album Title}/{track:00} {Track Title}`). Getting these right before you populate your library matters. Changing them later forces a full rename of every file the next time Lidarr refreshes each artist.
+Lidarr renames and organises files on import according to three configurable templates: **Standard Track Format**, **Multi-Disc Track Format**, and **Artist Folder Format**. There's no separate album folder template; the album folder is whatever path segment you build into Standard Track Format and Multi-Disc Track Format (for example, `{Album Title}/{track:00} {Track Title}`). Getting these right before you populate your library matters. Lidarr only uses the track formats when **Rename Tracks** is enabled. Changing them later doesn't rename existing files until you rename them yourself.
 
-> Changing any naming template after you have populated your library will rename every existing file the next time Lidarr refreshes that artist. Test on a small artist first, and make sure your backup is current before changing naming on a large library.
+> After you change a naming template, renaming an existing library moves every file whose name no longer matches. Test on a small artist first with **Preview Rename**, and make sure your backup is current before renaming a large library.
 {.is-warning}
 
 # Before you choose a format
@@ -26,7 +26,7 @@ Lidarr renames and organises files on import according to three configurable tem
 
 **Windows** enforces a 260-character limit on full file paths by default. Most users hit this limit on nested libraries. Long album titles and artist names compound fast: `Root\Artist\Album\Track.flac` can push 200 characters before the filename. The `:N` truncation syntax (see below) is the standard workaround. Most Windows-friendly naming conventions cap tokens at 100-150 characters.
 
-**Windows also prohibits** these characters in file and folder names: `\ / : * ? " < > |`. Lidarr's **Replace Illegal Characters** setting handles these automatically, but be aware that Lidarr substitutes or removes characters that are valid on Linux/macOS (colons in particular) on Windows.
+**Windows also prohibits** these characters in file and folder names: `\ / : * ? " < > |`. Lidarr never writes these characters into a name, on any operating system, even the ones that Linux/macOS allow (colons in particular). With **Replace Illegal Characters** enabled it substitutes them, otherwise it removes them.
 
 **Linux and macOS** have a 255-byte limit per path component and prohibit only `/` and null bytes. Long names aren't a practical problem unless you share the library with a Windows machine.
 
@@ -42,13 +42,13 @@ If you run more than one media server against the same library, choose a format 
 
 ## Cost of changing naming later
 
-Every naming change triggers a rename of all files the next time Lidarr refreshes the artist. On a large library this means thousands of file moves. All must be on the same filesystem for hardlinks (or full copies if they're not). Media servers will also need to re-scan after a mass rename. It's worth spending time upfront to pick a format you can live with permanently.
+A naming change applies to new imports. Existing files keep their names until you rename them, with **Preview Rename** on an artist page or **Rename Files** after selecting artists. On a large library this means thousands of file moves. All must be on the same filesystem for hardlinks (or full copies if they're not). Media servers will also need to re-scan after a mass rename. It's worth spending time upfront to pick a format you can live with permanently.
 
 # Naming token reference
 
 Wrap tokens in `{}`. Lidarr substitutes them at import time. Any token that resolves to an empty string Lidarr omits, including any surrounding literal text that's inside the same `{}`. This is how conditional formatting works (for example, `{ (Album Disambiguation)}` produces nothing if there's no disambiguation string).
 
-**Truncation:** append `:N` inside any token to cap the rendered value at N characters: `{Album Title:150}` truncates to 150 characters. Use this on Windows to stay within path limits.
+**Truncation:** append `:N` inside an artist name, album title, track artist name, track title, or release group token to cap the rendered value at N characters: `{Album Title:150}` truncates to 150 characters. Use this on Windows to stay within path limits.
 
 ## Artist tokens
 
@@ -103,8 +103,8 @@ Wrap tokens in `{}`. Lidarr substitutes them at import time. Any token that reso
 
 | Token | Description |
 |---|---|
-| `{Quality Title}` | Quality profile name as defined in Lidarr (for example, FLAC, MP3-320). |
-| `{Quality Full}` | Full quality string including proper/repack designation. |
+| `{Quality Title}` | Quality name as set in Settings → Quality (for example, FLAC, MP3-320). |
+| `{Quality Full}` | Same value as `{Quality Title}`. It doesn't include the proper/repack designation; use `{Quality Proper}` for that. |
 | `{Quality Proper}` | Proper/repack designation for the track's quality, for example `Proper`. Empty when the release wasn't a proper. |
 | `{MediaInfo AudioBitRate}` | Audio bitrate (for example, 320kbps). Only available after import; blank on pre-import rename previews. |
 | `{MediaInfo AudioBitsPerSample}` | Audio bit depth (for example, 16bit). |
@@ -118,7 +118,7 @@ Wrap tokens in `{}`. Lidarr substitutes them at import time. Any token that reso
 |---|---|
 | `{Original Title}` | The original release title as parsed from the track file's release name. |
 | `{Original Filename}` | The literal original filename of the imported file, unmodified. |
-| `{Release Group}` | Ripping or encoding group tag from the file. |
+| `{Release Group}` | Ripping or encoding group tag from the file. When there is no group, a bare `{Release Group}` renders as `Lidarr`; a token with a prefix or suffix inside the braces, such as `{-Release Group}`, renders as nothing. |
 | `{Custom Formats}` | Every Custom Format that matched the release and has "Include Custom Format when Renaming" enabled, joined by spaces. |
 | `{Custom Format:Name}` | A single named Custom Format. `Name` is a placeholder for the exact Custom Format name, for example `{Custom Format:FLAC}`. Produces no output unless a format with that name matched and has "Include Custom Format when Renaming" enabled. |
 
@@ -238,4 +238,3 @@ Minimal format aligned with [Plex's music folder naming recommendations](https:/
 ```jinja
 {Artist Name}
 ```
-

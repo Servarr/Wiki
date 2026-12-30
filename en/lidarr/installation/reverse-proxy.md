@@ -50,7 +50,7 @@ server {
 
   # more configuration
 
-  include subfolders-enabled/*.conf
+  include subfolders-enabled/*.conf;
 }
 ```
 
@@ -120,4 +120,3 @@ ProxyPassReverse / http://127.0.0.1:8686/lidarr/
 If you add authentication through Apache, exclude the following paths:
 
 - `/lidarr/api/`
-

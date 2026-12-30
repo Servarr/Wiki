@@ -29,7 +29,7 @@ dateCreated: '2021-06-09T15:53:57.860Z'
 
 Unless otherwise specified Sonarr will store it's application data in the home folder of the user Sonarr is running under `/home/$USER/.config/Sonarr` or `~/.config/Sonarr`
 
-> For apt repo based installs, it defaults to `/var/lib/Sonarr`
+> For installs made with the Debian / Ubuntu install script, it defaults to `/var/lib/sonarr`
 {.is-info}
 
 # MacOS (OSX)
@@ -44,13 +44,13 @@ If you are using the SynoCommunity package for Sonarr, this is where you should 
 
 ## DSM 7 and above
 
-`/volume1/@appdata/nzbdrone/.config/Sonarr`
+`/volume1/@appdata/sonarr/.config/Sonarr`
 
 ## DSM 6 and below
 
-`/volume1/@appstore/nzbdrone/.config/Sonarr`
+`/volume1/@appstore/sonarr/var/.config/Sonarr`
 
-> The SynoCommunity still uses the original package name `nzbdrone` for the underlying package name {.is-info}
+> The older SynoCommunity "Sonarr v3" package is named `nzbdrone`. If you still run it, use `nzbdrone` in place of `sonarr` in these paths {.is-info}
 
 # QNAP
 
@@ -69,4 +69,3 @@ If you are using the SynoCommunity package for Sonarr, this is where you should 
 The `-data=` argument forces the location of the AppData folder, so your startup command may be forcing a specific location. This is required when trying to run multiple instances. On Windows this would be `/data=`
 
 The `-nobrowser` argument refrains from launching/opening the browser on startup. On Windows this would be `/nobrowser`
-

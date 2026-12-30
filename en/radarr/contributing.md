@@ -25,19 +25,20 @@ Setup guides, [FAQ](/radarr/faq), the more information we have on the [wiki](htt
 
 # Development
 
-Radarr is written in C# (backend) and JS (frontend). The backend is built on the .NET8 framework (.NET10 for the unreleased Radarr v7), while the frontend utilizes Reactjs.
+Radarr is written in C# (backend) and JS (frontend). The backend is built on the .NET 10 framework, while the frontend utilizes Reactjs.
 
 ## Tools required
 
-- Visual Studio 2022 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
+- Visual Studio 2026 (18.0) or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
 
-> VS 2022 V17.0 or higher is recommended as it includes the .NET8 SDK (Radarr v7 needs the .NET10 SDK)
+> Radarr needs the .NET 10 SDK, and Visual Studio 2022 cannot target .NET 10
 {.is-info}
 
 - HTML/Javascript editor of choice (VS Code/Sublime Text/Webstorm/Atom/etc)
 - [Git](https://git-scm.com/downloads)
 - The [Node.js](https://nodejs.org/) runtime is required. The following versions are supported:
   - **20** (any minor or patch version within this)
+  - **24** (any minor or patch version within this, used by the build pipeline)
 {.grid-list}
 
 > The Application will **NOT** run on older versions such as `18.x`, `16.x` or any version below 20.0! Due to a dependency issue, it will also not run on `21.x` and is untested on other versions.
@@ -76,7 +77,7 @@ The backend solution is most easily built and ran in Visual Studio or Rider, how
 
 #### Visual Studio
 
-> Ensure startup project is set to `Radarr.Console` and framework to `net8.0`
+> Ensure startup project is set to `Radarr.Console` and framework to `net10.0`
 {.is-info}
 
 1. First `Build` the solution in Visual Studio, this will ensure all projects are correctly built and dependencies restored
@@ -200,4 +201,3 @@ import translate from 'Utilities/String/translate';
   {translate('UnableToAddANewIndexerPleaseTryAgain')}
 </div>
 ```
-

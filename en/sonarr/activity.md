@@ -22,16 +22,22 @@ The activity tab is where you can see past and present activities that \*Arr  ha
 
 When something is actively downloading and not yet imported into \*Arr, it will show in the Queue page.
 
-The queue shows all items the application can recognize that is in the specified download client's category (Settings => Download Client => Category). To view all releases Options => Show Unknown. The queue is not stored anywhere within the application, but is updated via your Download Client's API responses.
+The queue shows all items the application can recognize that is in the specified download client's category (Settings => Download Client => Category). To view all releases enable Options => Show Unknown Series Items. The queue is not stored anywhere within the application, but is updated via your Download Client's API responses.
 
-> For Usenet Clients, \*Arr will only look 60 items deep in the queue for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
+> For Usenet Clients, \*Arr will only look 60 items deep in the client history for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
 > Remove Completed Downloads should be enabled for your Download Client as well. {.is-warning}
 
 ## Queue Action Icons
 
 - X - Remove Item from Queue
-  - Remove Release From Download Client - Remove Release from Download Client. Mandatory for unmatched release items
-  - Blocklist Release - Add Release to Blocklist
+  - Removal Method - Not shown for pending releases
+    - Remove from Download Client - Remove the download and its files from the download client
+    - Change Category - Change the download to the `Post-Import Category` of the download client. Only available when that category is set
+    - Ignore Download - Stop Sonarr from processing this download. Only available for some items
+  - Blocklist Release
+    - Do not Blocklist - Remove without blocklisting
+    - Blocklist and Search - Blocklist the release and search for a replacement. Not available for pending releases
+    - Blocklist Only - Blocklist the release without searching for a replacement
 - Human Icon - Manual Import Release
 - Grab Icon - Send Release to Download Client
 
@@ -78,4 +84,3 @@ Clicking on the `x` on the far right removes the item from the blocklist, so tha
 - User Marked Download as Failed Manually
 - User Selected "Add to Blocklist" when removing from queue
 - Usenet Download Client reported release download failure
-

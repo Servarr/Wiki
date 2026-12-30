@@ -77,11 +77,12 @@ Some indexers have special settings, but most are standard as shown.
   - etc.
 - (Advanced Option) Additional Parameters - Additional parameters to add to the requests for this indexer.
 - VIP Expiration - Enter the date in ISO format (yyyy-MM-DD) to be notified 1 week prior to expiration; otherwise leave blank
-- Tags - Use tags to specify default download clients, specify Indexer Proxies, specify indexers to applications or just to organize your indexers.
-- (Advanced Option) Query Limit - If your indexer limits your API hits per day, you can enter that number here to avoid exceeding the limit.
-- (Advanced Option) Grab Limit - If your indexer limits your Grabs per day, you can enter that number here to avoid exceeding the limit. Once the grab limit is reached further queries will trigger an unhandled exception in \*Arr Apps. Other apps may very.
-- (Advanced Option) Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty is app's default
-- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty is app's default
+- Download Client - Specify which download client is used for grabs made within Prowlarr from this indexer.
+- Tags - Use tags to specify Indexer Proxies, specify indexers to applications or just to organize your indexers.
+- (Advanced Option) Query Limit - If your indexer limits your API hits, you can enter that number here to avoid exceeding the limit. The Limits Unit setting selects whether it counts per day or per hour.
+- (Advanced Option) Grab Limit - If your indexer limits your Grabs, you can enter that number here to avoid exceeding the limit. The Limits Unit setting also applies here. Once the grab limit is reached, Prowlarr rejects further grabs with an HTTP 429 error.
+- Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty uses the download client's default
+- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty uses the download client's default
 - (Advanced Option) Indexer Priority - Select the indexer priority here from 1-50 (1 being highest). These priorities will sync to your apps.
 
 Test your entry. If a green check-mark appears, you can save your entry, and repeat as necessary for each indexer you'd like Prowlarr to use. If it fails, you will need to check your log for the error (URL, API Key, etc.).
@@ -173,7 +174,7 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - API Key - the API key to authenticate to your client
 - Username - the username to authenticate to your client (typically not needed)
 - Password- the password to authenticate to your client (typically not needed)
-- Category - the category within your download client that Prowlarr will use
+- Default Category - the category within your download client that Prowlarr will use
 - Priority - download client priority for added items
 - Client Priority - Priority of the download client within Prowlarr. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority.
 
@@ -185,9 +186,10 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Port - The port of your download client
 - Use SSL - Use a secure connection with your download client. Please be aware of this common mistake.
 - URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
+- API Key - the API key to authenticate to your client (qBittorrent)
 - Username - the username to authenticate to your client
 - Password- the password to authenticate to your client
-- Category - the category within your download client that Prowlarr will use
+- Default Category - the category within your download client that Prowlarr will use
 - Priority - download client priority for added items
 - Initial State - Initial state for torrents (Qbittorrent Only: Forced bypasses all seed thresholds)
 - Client Priority - Priority of the download client within Prowlarr. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority.
@@ -199,4 +201,3 @@ Test your entry. If a green check-mark appears, you can save your entry, and rep
 # Setup Complete
 
 That's it for the basics! You can then add notifications and other more advanced setup options as needed. Those are documented in the full Settings page.
-

@@ -50,9 +50,9 @@ To provide good and useful logs for sharing:
 {.is-warning}
 
 1. [Turn Logging up to Trace (Settings => General => Log Level or Edit The Config File)](#tracedebug-logs)
-2. [Clear Logs (System => Logs => Clear Logs or Delete all the Logs in the Log Folder)](#clearing-logs)
+2. [Clear Logs (System => Log Files => Clear or Delete all the Logs in the Log Folder)](#clearing-logs)
 3. Reproduce the Issue (Redo what's breaking things)
-4. [Open the trace log file (Lidarr.trace.txt) via the UI or the log file](#standard-logs-location) on the filesystem and find the relevant context
+4. [Open the trace log file (lidarr.trace.txt) via the UI or the log file](#standard-logs-location) on the filesystem and find the relevant context
 5. Copy a big chunk before the issue, the issue itself, and a big chunk after the issue.
 6. Use [Gist](https://gist.github.com/), [0bin (**Be sure to disable colorization**)](https://0bin.net/), [PrivateBin](https://privatebin.net/), [Notifiarr PrivateBin](http://logs.notifiarr.com/), [Hastebin](https://hastebin.com/), [Ubuntu's Pastebin](https://pastebin.ubuntu.com/), or similar sites - excluding those noted to avoid below - to share the copied logs from above
 
@@ -86,7 +86,7 @@ To provide good and useful logs for sharing:
 
 ## Standard Logs Location
 
-Lidarr stores log files in the [Appdata Directory](/lidarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Logs => Files.
+Lidarr stores log files in the [Appdata Directory](/lidarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
 > Note: The Logs ("Events") Table in the UI isn't the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
 {.is-info}
@@ -103,7 +103,7 @@ Logs are long and hard to read in forum posts, and too verbose to paste into Dis
 
 You can change the log level at Settings => General => Logging. Lidarr doesn't need to be restarted for the change to take effect. This change only affects the log files, not the logging database. The latest debug/trace log files are `lidarr.debug.txt` and `lidarr.trace.txt` respectively.
 
-If you can't access the UI to set the log level, edit config.xml in the AppData directory. Set LogLevel to Debug or Trace instead of Info.
+If you can't access the UI to set the log level, edit config.xml in the AppData directory. Set LogLevel to Debug or Trace. The default is Debug.
 
 ```xml
  <Config>
@@ -115,7 +115,7 @@ If you can't access the UI to set the log level, edit config.xml in the AppData 
 
 ## Clearing Logs
 
-You can clear log files and the logs database directly from the UI, under System => Logs => Files and System => Logs => Delete (Trash Can Icon)
+You can clear log files and the logs database directly from the UI, with the Clear button under System => Log Files and the Clear button under System => Events
 
 # Log File Rotation
 
@@ -325,13 +325,11 @@ This error also appears if there's no valid media file in the folder.
 
 ### Repeated downloads
 
-Repeated downloads have a few causes. One relates to the Indexer restriction in Release Profiles. Because the indexer *isn’t* stored with the data, any preferred word scores are *zero* for media in your library, *but* during “RSS” and search, Lidarr applies them. This creates a loop: the item looks like an upgrade, then isn’t, then reappears and looks like an upgrade again. Don’t restrict your release profile to an indexer.
-
-This can also happen because the download never imports and drops from the queue, so Lidarr grabs a new download that also never imports. Check the other common problems and troubleshooting steps.
+Repeated downloads can happen because the download never imports and drops from the queue, so Lidarr grabs a new download that also never imports. Check the other common problems and troubleshooting steps.
 
 ### Usenet download misses import
 
-Lidarr only looks at the 60 most recent downloads in SABnzbd and NZBGet. If you keep your history, large queues with import issues can cause Lidarr to miss downloads. The best way to avoid that's to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling Remove under Completed and Failed Download Handler. In NZBGet, this will move items to the *hidden* history which is great. SABnzbd doesn't have a similar feature. The best you can achieve there's to use the nzb backup folder.
+Lidarr only looks at the 60 most recent downloads in SABnzbd and NZBGet. If you keep your history, large queues with import issues can cause Lidarr to miss downloads. The best way to avoid that's to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling **Remove Completed** and **Remove Failed** on the download client. In NZBGet, this will move items to the *hidden* history which is great. SABnzbd doesn't have a similar feature. The best you can achieve there's to use the nzb backup folder.
 
 ### Download client clearing items
 
@@ -341,13 +339,13 @@ For SABnzbd, use the History Retention setting.
 
 ### Removing a queue item fails with a 500 error
 
-If a queued download couldn't be matched to an artist at all (for example, a release parsed as "Unknown Artist" or one where multiple artists matched ambiguously), clicking the plain **Remove** button on that queue item throws an internal server error instead of removing it.
+If a queued download couldn't be matched to an artist at all (for example, a release parsed as "Unknown Artist" or one where multiple artists matched ambiguously), removing it with **Ignore Download** and **Do not Blocklist** throws an internal server error.
 
-**Workaround:** use **Remove and Blocklist** instead of plain Remove for these items. It takes a different code path that doesn't hit this crash, and removes the item just as effectively; blocklisting only prevents Lidarr from grabbing that exact same release again, which is rarely a downside for something you're removing anyway.
+**Workaround:** set **Removal Method** to **Remove from Download Client** for these items. It takes a different code path that doesn't hit this crash.
 
 ### Download doesn't match a library item
 
-Lidarr can't parse some releases once grabbed and sent to the download client. Activity => Options => Show Unknown (this is now enabled by default in recent builds) will display all items not otherwise ignored / already imported within Lidarr's download client category. These need manual mapping and import.
+Lidarr can't parse some releases once grabbed and sent to the download client. Activity => Queue => Options => Show Unknown Artist Items (enabled by default) will display all items not otherwise ignored / already imported within Lidarr's download client category. These need manual mapping and import.
 
 This can also occur if you have a release in your download client but that media item (album/artist) doesn't exist in Lidarr. See [Import Troubleshooting](/lidarr/import-troubleshooting) for match and import issues.
 
@@ -410,7 +408,7 @@ mv <foldername...> <foldername>
 
 (Replace `<foldername...>` with the actual name including its trailing dots/spaces. Tab-completion inside WSL works even when the Windows shell can't see the folder.)
 
-**Prevention:** adjust the naming format to avoid truncation that could land on a trailing space or period. A common pattern is to trim whitespace from the end of the truncated segment in the naming template.
+**Prevention:** Lidarr ends a truncated name with `...`. Adjust the folder format so a truncated token isn't the last thing in a folder name.
 
 # Searches Indexers and Trackers
 
@@ -538,6 +536,7 @@ Similarly to rate limits, certain indexers - such as Nyaa - may outright ban an 
 ### Using the Jackett /all endpoint
 
 {#jacketts-all-endpoint}
+
 {#jackett-all-endpoint}
 
 The Jackett `/all` endpoint is convenient, but that's its only benefit. Everything else is potential problems, so add each tracker individually. You may also want to check out [Prowlarr](/prowlarr) as an alternative to Jackett & NZBHydra2
@@ -595,4 +594,3 @@ Other causes include:
 ### Problem Not Listed
 
 You can also review some common permissions and networking troubleshooting commands [in the guide](/permissions-and-networking). Otherwise please discuss with the support team on [Discord](https://lidarr.audio/discord). If this is something that may be a common problem, please suggest adding it to the wiki.
-

@@ -19,7 +19,7 @@ dateCreated: '2021-06-14T21:36:07.513Z'
 
 # Lidarr Settings
 
-This page covers all settings available in Lidarr. For field-level detail on a specific area, jump directly to the relevant section below.
+This page covers the settings available in Lidarr. For field-level detail on a specific area, jump directly to the relevant section below.
 
 # Media Management
 
@@ -29,14 +29,18 @@ This page covers all settings available in Lidarr. For field-level detail on a s
 
 ### Rename Tracks
 
-When enabled, Lidarr renames imported track files according to the format strings below, and reveals the [Standard Track Format and Multi Disc Track Format](#naming-format) fields. When disabled, Lidarr imports files using their original filenames. It still manages the folder structure but leaves individual filenames as-is.
+When enabled, Lidarr renames imported track files according to the format strings below, and reveals the [Standard Track Format and Multi Disc Track Format](#naming-format) fields. When disabled, Lidarr keeps the original filename (or the release name, when it has one) and places the file directly in the artist folder, without an album folder.
 
 > Renaming files that a torrent client is currently seeding will break seeding unless you are using hardlinks. See [Hardlinks and Completed Downloads](/lidarr/concepts#hardlinks-and-completed-downloads) before enabling this.
 {.is-warning}
 
 ### Replace Illegal Characters
 
-Replaces characters in filenames that aren't valid on the target filesystem (for example, `: / \ * ? " < > |` on Windows). When disabled, Lidarr won't sanitize filenames and imports may fail on restricted filesystems.
+Replaces characters in filenames that aren't valid on the target filesystem (for example, `: / \ * ? " < > |` on Windows). When disabled, Lidarr removes these characters instead of replacing them.
+
+### Colon Replacement
+
+Shown when **Replace Illegal Characters** is enabled. Sets how Lidarr replaces a colon (`:`) in filenames: **Delete**, **Replace with Dash**, **Replace with Space Dash**, **Replace with Space Dash Space**, or **Smart Replace** (default), which uses a dash or a space dash depending on the name.
 
 ## Naming Format
 
@@ -57,7 +61,7 @@ The filename template for tracks on releases with more than one disc. Use `{medi
 
 Example: `{Album Title}/{medium:00}-{track:00} {Track Title}` → `Mellon Collie/01-01 Mellon Collie and the Infinite Sadness.flac`
 
-> Enable **Settings → Show Advanced** to reveal **Artist Folder Format**.
+> Enable **Settings → Show Advanced** to reveal **Artist Folder Format**, and the **Folders**, **Importing**, **File Management**, and **Permissions** settings below.
 {.is-info}
 
 ### Artist Folder Format
@@ -70,8 +74,8 @@ Example: `{Artist Name}` → `/music/The Beatles/`
 
 | Setting | Default | Description |
 |---|---|---|
-| **Create Empty Artist Folders** | Off | Lidarr creates an artist folder immediately when you add an artist, even before importing any tracks. |
-| **Delete Empty Folders** | Off | Lidarr automatically removes empty artist and album folders after deleting or moving files. |
+| **Create Empty Artist Folders** | Off | Lidarr creates missing artist folders during a disk scan. It doesn't create them while **Delete Empty Folders** is on. |
+| **Delete Empty Folders** | Off | Lidarr removes empty artist and album folders during a disk scan and when it deletes track files. |
 
 ## Importing
 
@@ -80,8 +84,9 @@ Example: `{Artist Name}` → `/music/The Beatles/`
 | **Skip Free Space Check** | Off | Skip the available disk space check before importing. Only enable this if Lidarr can't correctly detect free space (some network shares and unusual storage setups). |
 | **Minimum Free Space** | 100 MB | Lidarr will refuse to import if available space in the root folder falls below this value. |
 | **Use Hardlinks Instead of Copy** | On | Use hardlinks when the source and destination are on the same filesystem. Hardlinks avoid copying data and allow seeding to continue. Falls back to copy if hardlinks aren't supported. |
+| **Import Using Script** | Off | Copy files for import with your own script (for example, to transcode). Enabling it shows **Import Script Path**. |
 | **Import Extra Files** | Off | Import sidecar files with the same base name alongside audio files at import time (for example, lyric files, NFO files, cover images). See below. |
-| **Extra File Extensions** | (empty) | Comma-separated list of file extensions to import when you enable **Import Extra Files**. Example: `lrc,nfo,jpg,png`. Don't use `*`; the code treats it as a literal character, not a wildcard, and it matches nothing. |
+| **Extra File Extensions** | `srt` | Comma-separated list of file extensions to import when you enable **Import Extra Files**. The UI labels this text box **Import Extra Files** too. Example: `lrc,nfo,jpg,png`. Don't use `*`; the code treats it as a literal character, not a wildcard, and it matches nothing. |
 
 ### How Import Extra Files works
 
@@ -93,9 +98,9 @@ Matching files are then filtered against the configured extension list. Files th
 2. Renamed to match the track filename, preserving the extension.
 3. Recorded in Lidarr's database and associated with the track file.
 
-**NFO files:** Lidarr imports only the first NFO file found in the source folder per run. Lidarr skips later NFO files from the same folder to prevent duplicates.
+**NFO files:** Lidarr imports only the first matching NFO file for each track. Lidarr skips later matching NFO files to prevent duplicates.
 
-**Lyric files** (`.lrc`, `.txt`, `.utf`, `.utf8`, `.utf-8`): a separate lyric manager handles these with priority over the general extra-file handler. Lidarr imports them with the same base name as the track and renames them alongside it.
+**Lyric files** (`.lrc`, `.txt`, `.utf`, `.utf8`, `.utf-8`): a separate lyric manager handles these with priority over the general extra-file handler. The extension must still be in the extension list. Lidarr imports them with the same base name as the track and renames them alongside it.
 
 **When you move an artist to a new root folder**, all files in the artist directory move together at the filesystem level, including extra files Lidarr isn't tracking. Lidarr tracks extra files relative to the artist folder, so stored paths update correctly during the move.
 
@@ -106,11 +111,11 @@ Matching files are then filtered against the configured extension list. Files th
 
 | Setting | Default | Description |
 |---|---|---|
-| **Unmonitor Deleted Tracks** | Off | When something outside Lidarr deletes a track file from disk, automatically unmonitor that track. |
-| **Download Propers and Repacks** | Prefer and Upgrade | How to handle proper/repack releases. **Prefer and Upgrade** grabs and upgrades to propers when found. **Don't Upgrade Automatically** includes them in scores but won't autograb. **Don't Prefer** treats them as equal to the original release. |
-| **Analyse Audio Files** | On | Read audio file metadata (bitrate, sample rate, bit depth) to improve quality detection. Disabling this makes quality detection rely solely on filename parsing. |
-| **Rescan Artist Folder after Refresh** | Always | When to rescan after a metadata refresh. Despite the name, this doesn't scope the rescan to just that artist: refreshing an existing artist rescans every configured root folder, not only the refreshed artist's own folder (a newly-added artist is the one exception, whose first scan is scoped to its own folder). **Always** rescans every time. **After Manual Refresh** only rescans when triggered manually. **Never** disables rescanning. |
-| **Watch Library for File Changes** | On | Monitor the library folder for external file changes (additions, deletions, renames). Disabling this means Lidarr only discovers changes during scheduled rescans. |
+| **Propers and Repacks** | Prefer and Upgrade | How to handle proper/repack releases. **Prefer and Upgrade** grabs and upgrades to propers when found. **Do not Upgrade Automatically** includes them in scores but won't autograb. **Do Not Prefer** treats them as equal to the original release. |
+| **Rescan Artist Folder after Refresh** | Always | When to rescan after a metadata refresh. Despite the name, this doesn't scope the rescan to just that artist: refreshing an existing artist rescans every configured root folder, not only the refreshed artist's own folder (a newly-added artist is the one exception, whose first scan is scoped to its own folder). **Always** rescans after a manual refresh, and after a scheduled refresh that changed the artist's information. **After Manual Refresh** only rescans when triggered manually. **Never** disables rescanning. |
+| **Watch Root Folders for file changes** | On | Rescan automatically when files change in a root folder (additions, deletions, renames). Disabling this means Lidarr only discovers changes during scheduled rescans. |
+| **Allow Fingerprinting** | For new imports only | Use audio fingerprinting to match tracks more accurately. **Always** also fingerprints files already on disk, which slows scans. **Never** turns it off. |
+| **Change File Date** | None | Set the file date on import and rescan. **Album Release Date** uses the album's release date. |
 
 ## Permissions
 
@@ -126,8 +131,8 @@ These settings apply to Linux and macOS only. Leave disabled on Windows.
 
 | Setting | Default | Description |
 |---|---|---|
-| **Recycle Bin** | (empty) | Path to a recycling bin folder. When Lidarr deletes files, they're moved here rather than permanently deleted. Leave empty to skip the recycle bin. |
-| **Recycle Bin Cleanup** | 7 days | Number of days before files in the recycle bin are permanently deleted. Set to `0` to disable automatic cleanup. |
+| **Recycling Bin** | (empty) | Path to a recycling bin folder. When Lidarr deletes files, they're moved here rather than permanently deleted. Leave empty to skip the recycle bin. |
+| **Recycling Bin Cleanup** | 7 days | Number of days before files in the recycle bin are permanently deleted. Set to `0` to disable automatic cleanup. |
 
 ## Root Folders
 
@@ -142,48 +147,70 @@ Click **Add (+)** to add a root folder. The path must exist and Lidarr must have
 
 {#metadata-profiles}
 
-Metadata profiles control which release types are visible per artist. Lidarr hides releases whose type isn't in the assigned profile and won't monitor or search for them.
+Metadata profiles control which release types are visible per artist. Lidarr hides releases whose types or status aren't in the assigned profile and won't monitor or search for them.
 
 ### Fields
 
 | Field | Description |
 |---|---|
 | **Name** | Profile name. |
-| **Release Types** | Checkboxes for each MusicBrainz release type. Only releases matching a checked type appear for artists using this profile. |
+| **Primary Album Types** | Checkboxes for each MusicBrainz primary type. |
+| **Secondary Album Types** | Checkboxes for each MusicBrainz secondary type. |
+| **Release Statuses** | Checkboxes for **Official**, **Promotion**, **Bootleg**, and **Pseudo-Release**. |
 
-### Release Types
+### Primary Album Types
 
 | Type | Description |
 |---|---|
-| **Albums** | Standard studio albums. |
-| **Singles** | Single releases (one or a few tracks). |
-| **EPs** | Extended plays, longer than a single but shorter than an album. |
-| **Broadcasts** | Live broadcasts, radio sessions, and similar. |
-| **Others** | Release types not covered by the above categories. |
+| **Album** | Standard studio albums. |
+| **Single** | Single releases (one or a few tracks). |
+| **EP** | Extended plays, longer than a single but shorter than an album. |
+| **Broadcast** | Live broadcasts, radio sessions, and similar. |
+| **Other** | Release types not covered by the above categories. |
 
-You can include or exclude secondary types (Compilation, Soundtrack, Spokenword, Interview, Live, Remix, DJ-Mix, Mixtape, Demo, etc.) as extra filters on top of the primary type selection.
+Secondary types (Studio, Compilation, Soundtrack, Spokenword, Interview, Audiobook, Live, Remix, DJ-mix, Mixtape/Street, Demo, Audio drama) filter on top of the primary type selection. A new install has a **Standard** profile that allows only Album, Studio, and Official, and a **None** profile that allows nothing.
 
 > MusicBrainz determines release types. If a release you expect to see is missing, check its entry on MusicBrainz: the type may be `Unknown`, which Lidarr can't filter on, or the primary type may be one you have unchecked in your profile.
 {.is-info}
+
+## Quality Profiles
+
+{#quality-profiles}
+
+Quality profiles set which qualities Lidarr may download for an artist and how it ranks them. Find them under **Settings → Profiles**.
+
+| Field | Description |
+|---|---|
+| **Name** | Profile name. |
+| **Upgrades Allowed** | If disabled, Lidarr doesn't upgrade qualities. |
+| **Upgrade Until** | Once this quality is reached, Lidarr no longer downloads the album. Shown when upgrades are allowed. |
+| **Minimum Custom Format Score** | Lowest custom format score Lidarr may download. Shown when custom formats exist. |
+| **Upgrade Until Custom Format Score** | Once this score is reached, Lidarr no longer grabs album releases. Shown when upgrades are allowed and custom formats exist. |
+| **Qualities** | Qualities higher in the list are more preferred. Only checked qualities are wanted. |
+
+## Delay Profiles
+
+{#delay-profiles}
+
+Delay profiles make Lidarr wait before it grabs a release, so that a better one can appear. Each profile sets the protocol order (Usenet, torrent) and a delay for each. **Bypass if Highest Quality** and **Bypass if Above Custom Format Score** skip the delay for the preferred protocol. A search you start yourself ignores the delay. The default profile applies to all artists without a tagged profile.
 
 ## Release Profiles
 
 {#release-profiles}
 
-Release profiles filter and score releases based on their titles. Use them to require certain terms, reject others, or shift scoring without creating a full custom format.
+Release profiles filter releases based on their titles. Use them to require certain terms or reject others. To score releases, use [Custom Formats](#custom-formats-2).
 
 ### Fields
 
 | Field | Description |
 |---|---|
-| **Must Contain** | Comma-separated list of terms (or regex patterns) that a release title must include. Lidarr rejects releases that don't match. |
+| **Enable Profile** | Turns the profile on or off. |
+| **Must Contain** | List of terms (or regex patterns). A release title must include at least one of them, or Lidarr rejects it. |
 | **Must Not Contain** | Comma-separated list of terms a release title must not include. Lidarr rejects releases that match any term. |
-| **Preferred** | Terms with associated scores. Positive scores boost a release; negative scores penalise it. Separate terms with commas to share a score across more than one term. |
-| **Include Preferred when Renaming** | If enabled, Lidarr appends the matched preferred term to the filename during rename. Useful for tagging releases from specific groups in the filename. |
-| **Indexers** | Restrict this profile to specific indexers. Leave empty to apply to all indexers. |
+| **Indexer** | Restrict this profile to one indexer. Leave on **Any** to apply to all indexers. |
 | **Tags** | Restrict this profile to artists with matching tags. Leave empty to apply to all artists. |
 
-> Release profiles apply at **grab/download time**: they filter and score releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See [FAQ → Can Lidarr prefer a specific pressing or format during import?](/lidarr/faq#can-lidarr-prefer-a-specific-pressing-or-format-during-import) for the import side of this.
+> Release profiles apply at **grab/download time**: they filter releases from indexers before Lidarr sends anything to a download client. They have no effect on which MusicBrainz release (pressing, edition, format) Lidarr matches your already-downloaded files to during import. See [FAQ → Can Lidarr prefer a specific pressing or format during import?](/lidarr/faq#can-lidarr-prefer-a-specific-pressing-or-format-during-import) for the import side of this.
 {.is-info}
 
 ## Custom Formats
@@ -199,16 +226,16 @@ Click **Add (+)** to create a format, or **Import** to paste a JSON definition.
 
 ### Specifications
 
-Each custom format contains one or more specifications. A specification defines a single matching rule, for example "release title contains `\bFLAC\b`" or "release is from indexer X." Specifications within a format combine with AND logic (all must match for the format to fire) unless you tick **Negate** (inverts the match) or adjust the **Required** flag.
+Each custom format contains one or more specifications. A specification defines a single matching rule, for example "release title contains `\bFLAC\b`" or "release is larger than 1 GB." Specifications of the same type combine with OR logic. Different types combine with AND logic. A specification marked **Required** must match, and **Negate** inverts a match.
 
-Common specification types for music:
+Specification types:
 
 | Specification | Matches against |
 |---|---|
 | **Release Title** | The full release title string from the indexer. Supports regex. |
 | **Release Group** | The release group part of the title, if parseable. |
 | **Indexer Flag** | Indexer-specific flags (Freeleech, Halfleech, etc.) where the indexer supports them. |
-| **Source** | Audio source tag (CD, WEB, Vinyl, etc.) if present in the title. |
+| **Size** | The release size in GB, between a minimum and a maximum. |
 
 For worked examples and suggested scoring values for a FLAC-focused library, see [Tips and Tricks → Custom Formats](/lidarr/tips-and-tricks#custom-formats).
 
@@ -231,9 +258,12 @@ For audio, size limits use **kilobits per second (kbps)**. Lidarr computes a bit
 | Column | Description |
 |---|---|
 | **Quality** | The quality name (for example, FLAC, MP3-320, MP3-256). |
+| **Title** | The display name of the quality. You can edit it. |
 | **Min** | Minimum acceptable bitrate in kbps. Lidarr rejects releases below this. Set to `0` to disable the lower bound. |
 | **Preferred** | The bitrate Lidarr aims for when scoring releases. Releases at this level receive a higher score than those at the minimum. |
 | **Max** | Maximum acceptable bitrate in kbps. Lidarr rejects releases above this. Set to `0` for no upper limit. |
+
+The **Size Limit** column is a slider. Enable **Show Advanced** to type the **Min**, **Preferred**, and **Max** values.
 
 > FLAC is lossless and doesn't have a consistent bitrate; its effective bitrate varies by content. The FLAC entry in quality definitions serves primarily as a file-size sanity check rather than strict bitrate enforcement.
 {.is-info}
@@ -255,11 +285,11 @@ Indexers are the sources Lidarr searches for releases: Usenet indexers (Newznab-
 | **Enable RSS** | Whether Lidarr includes this indexer in periodic RSS sync (the automatic background search for new releases). |
 | **Enable Automatic Search** | Whether Lidarr uses this indexer for automatic searches, triggered from the UI or by Lidarr itself (for example, on a missing-album search). |
 | **Enable Interactive Search** | Whether this indexer's results appear when you manually search for a release from the UI. |
-| **Indexer Priority** | 1 (highest) to 50 (lowest). Default: 25. Used as a tiebreaker when grabbing between otherwise-equal releases from different indexers. All enabled indexers are still used for RSS sync and searching regardless of priority. |
+| **(Advanced) Indexer Priority** | 1 (highest) to 50 (lowest). Default: 25. Used as a tiebreaker when grabbing between otherwise-equal releases from different indexers. All enabled indexers are still used for RSS sync and searching regardless of priority. |
 | **(Advanced) Download Client** | Pin this indexer's grabs to a specific download client instead of Lidarr's normal client-selection logic. |
 | **Tags** | Restrict this indexer to artists with at least one matching tag. Leave empty to use it for all artists. |
 
-Most Usenet (Newznab-compatible) indexers additionally need a **URL**, **API Path** (defaults to `/api`), **API Key**, and **Categories**. Torrent indexers vary by type but commonly need a **URL** and either an **API Key** or a cookie/session-based login, plus **Minimum Seeders** and, for private trackers, seed ratio and seed time goals.
+Most Usenet (Newznab-compatible) indexers additionally need a **URL**, **API Path** (advanced, defaults to `/api`), **API Key**, and **Categories**. Torrent indexers vary by type but commonly need a **URL** and either an **API Key** or a cookie/session-based login, plus **Minimum Seeders** and, for private trackers, seed ratio and seed time goals.
 
 ## Options
 
@@ -299,7 +329,7 @@ Lidarr sends download requests to a configured client, monitors the client's que
 1. Lidarr sends a download request to the torrent client with a category label.
 2. Lidarr monitors the client's queue for items in that category.
 3. When the download completes, Lidarr imports the files. If the download folder and library folder are on the same filesystem, Lidarr creates a **hardlink**: the file appears in both locations without using extra disk space, and seeding continues uninterrupted.
-4. The torrent client retains the original files so seeding can continue. Lidarr requests removal only after seeding finishes (when you enable **Remove** and the client reaches its seed goal).
+4. The torrent client retains the original files so seeding can continue. Lidarr requests removal only after seeding finishes (when you enable **Remove Completed** and the client reaches its seed goal).
 
 > The download folder and library root folder must be on the **same filesystem** for hardlinks to work. In Docker, both must be mounted through the same volume or bind mount. See [Hardlinks and Completed Downloads](/lidarr/concepts#hardlinks-and-completed-downloads) and [TRaSH's Hardlink Guide](https://trash-guides.info/hardlinks) for setup details.
 {.is-info}
@@ -323,19 +353,20 @@ Click **Add (+)**, choose a client type, and fill in the connection details.
 | **Recent Priority** | Priority level for recently released music. |
 | **Older Priority** | Priority level for back-catalogue music. |
 | **(Advanced) Client Priority** | Order among clients of the same type. `1` = highest priority; `50` = lowest. Lidarr uses round-robin among equal-priority clients. |
+| **Tags** | Use this client only for artists with at least one matching tag. Leave empty to use it for all artists. |
 
-### Usenet-Only Fields
+### API Key Fields
 
 | Field | Description |
 |---|---|
-| **API Key** | API key to authenticate with the Usenet client. |
+| **API Key** | API key to authenticate with the client. SABnzbd and NZBVortex use one. qBittorrent also accepts one. |
 
 ### Torrent-Only Fields
 
 | Field | Description |
 |---|---|
-| **Post-Import Category** | Category to assign after import. Note: setting this disables completed-download removal, since Lidarr can no longer identify the torrent as one it manages. |
-| **Initial State** | Whether new torrents start paused or downloading immediately. |
+| **(Advanced) Post-Import Category** | Category to assign after import. Note: setting this disables completed-download removal, since Lidarr can no longer identify the torrent as one it manages. |
+| **Initial State** / **Add Paused** | Whether new torrents start paused or downloading immediately. |
 
 ### Torrent Client Seed Goal Compatibility
 
@@ -343,9 +374,11 @@ Lidarr can set seed ratio and time goals via the torrent client's API when you a
 
 | Client | Seed Ratio | Seed Time |
 | :---: | :---: | :---: |
+| Aria2 | ✗ | ✗ |
 | Deluge | ✓ | ✗ |
 | Download Station | ✗ | ✗ |
 | Flood | ✓ | ✓ |
+| Freebox Download | ✓ | ✗ |
 | Hadouken | ✗ | ✗ |
 | qBittorrent | ✓ | ✓ |
 | rTorrent | ✓ | ✓ |
@@ -359,16 +392,17 @@ Lidarr can set seed ratio and time goals via the torrent client's API when you a
 | Setting | Description |
 |---|---|
 | **Enable** (Advanced, global) | Automatically import completed downloads from the download client. Disabling this means Lidarr will never import anything, so leave it enabled unless you have a specific reason to disable it. |
-| **Remove** (per-client) | After import, ask the download client to remove the completed item. For torrents, removal only occurs when the client reports seeding is complete and the torrent is paused/stopped. |
+| **Remove Completed** (per-client) | After import, ask the download client to remove the completed item. For torrents, removal only occurs when the client reports seeding is complete and the torrent is paused/stopped. |
 
 ### Failed Download Handling
 
-Failed download handling is available for SABnzbd and NZBGet only. It isn't supported for torrent clients.
+Failed download handling works with clients that report failed downloads: SABnzbd, NZBGet, NZBVortex, Download Station, and Aria2.
 
 | Setting | Description |
 |---|---|
-| **Redownload** | When a download fails, automatically search for a replacement. |
-| **(Advanced) Remove** | Remove the failed download from the client when Lidarr detects the failure. |
+| **(Advanced) Redownload Failed** | When a download fails, automatically search for a replacement. On by default. |
+| **(Advanced) Redownload Failed from Interactive Search** | Also search for a replacement when you grabbed the failed release from interactive search. On by default. |
+| **Remove Failed** (per-client, Usenet clients) | Remove the failed download from the client when Lidarr detects the failure. |
 
 When Lidarr detects a failure, it logs it, optionally removes the failed item, searches for a replacement, and blocklists the failed release so it isn't grabbed again automatically.
 
@@ -380,6 +414,23 @@ A mapping translates a remote path (as reported by the download client) to a loc
 
 > If both Lidarr and the download client are in Docker containers on the same host with matching volume mounts, a remote path mapping isn't needed. See [TRaSH's Remote Path Mapping guide](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) for diagnosis and setup.
 {.is-info}
+
+# Import Lists
+
+{#import-lists}
+
+Import lists add artists and albums to Lidarr from an outside source. Find them under **Settings → Import Lists**. For the list types, see [Supported → Lists](/lidarr/supported#importlist).
+
+| Field | Description |
+|---|---|
+| **Name** | Label for this list. |
+| **Enable Automatic Add** | Add artists and albums to Lidarr when the list syncs. |
+| **Monitor** | **None**, **Specific Album**, or **All Artist Albums**. |
+| **Monitor existing albums** | Also monitor albums on the list that are already in Lidarr. |
+| **Search for New Items** | Search indexers for newly added items. Use with caution for large lists. |
+| **Root Folder**, **Monitor New Albums**, **Quality Profile**, **Metadata Profile**, **Lidarr Tags** | Settings applied to artists the list adds. |
+
+Lidarr sets the refresh interval for each list type. **Import List Exclusions**, at the bottom of the page, holds items that lists must not add again.
 
 # Connect
 
@@ -398,9 +449,11 @@ Click **Add (+)** and select a connection type. Most connections share these fie
 | **On Grab** | Trigger when Lidarr sends a release to a download client. |
 | **On Release Import** | Trigger when a downloaded release is successfully imported. |
 | **On Upgrade** | Trigger when Lidarr upgrades a file to better quality. |
+| **On Download Failure** | Trigger when a download fails. |
+| **On Import Failure** | Trigger when an import fails. |
 | **On Rename** | Trigger when Lidarr renames files. |
-| **On Artist Added** | Trigger when you add an artist to Lidarr. |
-| **On Artist Deleted** | Trigger when you remove an artist. |
+| **On Artist Add** | Trigger when you add an artist to Lidarr. |
+| **On Artist Delete** | Trigger when you remove an artist. |
 | **On Album Delete** | Trigger when Lidarr deletes an album. |
 | **On Track Retag** | Trigger when audio tags are rewritten. |
 | **On Health Issue** | Trigger when a health check fails. |
@@ -433,17 +486,17 @@ For **Custom Script** connections, see the [Custom Scripts](/lidarr/custom-scrip
 > **Writing tags has no hardlink protection.** Renaming a file that a torrent client is still seeding is safe with hardlinks (see the warning under [Track Naming](#track-naming) above), because renaming just relinks a path. Writing tags is different: it rewrites the file's actual content in place, which changes the data at every hardlink to that file, including the copy your torrent client is still seeding. If **Tag Audio Files with Metadata** is enabled and a download is still seeding, retagging it can corrupt the seeding copy the same way editing it directly would.
 {.is-danger}
 
-See [Audio Tags Reference](/lidarr/audio-tags-reference) for the complete list of fields Lidarr writes and where each one is stored per file format.
+See [Audio Tags Reference](/lidarr/lidarr-tag-reference) for the complete list of fields Lidarr writes and where each one is stored per file format.
 
 ## Metadata Consumers
 
-Below **Write Metadata to Audio Files**, the Metadata page lists external metadata formats Lidarr can write to disk alongside your music: NFO files for media-center software (Kodi/XBMC), and image sidecar formats for Roksbox and WD TV. Enable a consumer and choose which of Artist Metadata, Album Metadata, Artist Images, and Album Images it writes. See [Supported → Metadata](/lidarr/supported) for what each consumer generates and which media players read it.
+Below **Write Metadata to Audio Files**, the Metadata page lists external metadata formats Lidarr can write to disk alongside your music: NFO files and images for Kodi (XBMC), XML files and images for Roksbox, and XML track metadata for WD TV. Enable a consumer and choose which of its metadata and image options it writes. See [Supported → Metadata](/lidarr/supported) for what each consumer generates and which media players read it.
 
 # Tags
 
 {#tags}
 
-Tags link artists, indexers, delay profiles, and release profiles together. A tag on an artist and a matching tag on a delay profile means that delay profile applies to that artist. Without a matching tag, the default (untagged) delay profile applies.
+Tags link artists to indexers, download clients, connections, import lists, delay profiles, release profiles, and auto tagging rules. A tag on an artist and a matching tag on a delay profile means that delay profile applies to that artist. Without a matching tag, the default (untagged) delay profile applies.
 
 Tags are particularly useful for:
 
@@ -463,7 +516,7 @@ Host settings live under **Settings → General → Host** and control how the L
 | **(Advanced) Bind Address** | `*` | Network interface to listen on: a specific IP address, `localhost`, or `*` for all interfaces. |
 | **Port** | 8686 | The port Lidarr's web server listens on. |
 | **URL Base** | (empty) | Path prefix for reverse proxy setups, for example `/lidarr`. Leave empty unless your reverse proxy needs one. |
-| **Allowed Hosts** | (empty) | Comma-separated list of hostnames and IP addresses Lidarr will answer to. `*.` works as a subdomain wildcard (for example `*.example.com`). Leave empty to accept any host. See [System → Allowed Hosts Not Configured](/lidarr/system#allowed-hosts-not-configured) for what the health check does and does not catch here, a bare `*` entry is not the same as `*.` and isn't flagged by the check. |
+| **Allowed Hosts** | (empty) | Comma-separated list of hostnames and IP addresses Lidarr will answer to. `*.` works as a subdomain wildcard (for example `*.example.com`). Leave empty to accept any host. See [System → Allowed Hosts Not Configured](/lidarr/system#allowed-hosts-not-configured) for when Lidarr warns about this setting. A bare `*` entry accepts any host and counts as not configured. |
 | **(Advanced) Instance Name** | Lidarr | Shown in the browser tab and used as the Syslog application name. |
 | **(Advanced) Application URL** | (empty) | This instance's full external URL, including scheme, port, and URL base. Used to build links back to Lidarr (for example in notifications). |
 | **(Advanced) Enable SSL** | Off | Serve the UI over HTTPS. Requires restarting Lidarr as an administrator to take effect. |
@@ -502,9 +555,15 @@ Proxy settings live under **Settings → General → Proxy** and route Lidarr's 
 | **Ignored Addresses** | (empty) | Comma-separated hosts that bypass the proxy. `*.` works as a subdomain wildcard. |
 | **Bypass Proxy for Local Addresses** | On | Skips the proxy for local/private network destinations. |
 
+# Logging
+
+{#logging}
+
+Logging settings live under **Settings → General → Logging**.
+
 | Setting | Default | Description |
 |---|---|---|
-| **Log Level** | Info | `Info`, `Debug`, or `Trace`. Debug and Trace produce substantially more output; use them for diagnosing a specific problem, not as a permanent setting. |
+| **Log Level** | Debug | `Info`, `Debug`, or `Trace`. Debug and Trace produce substantially more output; use them for diagnosing a specific problem, not as a permanent setting. |
 | **(Advanced) Log Size Limit** | 1 MB | Maximum size of a single log file before Lidarr archives it and starts a new one, in MB (1 to 10). |
 
 > Trace logging should only be enabled temporarily. Leaving it on generates large log files and can itself affect performance on slower systems.
@@ -532,8 +591,21 @@ Update settings live under **Settings → General → Updates**. This entire sec
 |---|---|---|
 | **(Advanced) Branch** | master | `master`, `develop`, or `nightly`. Read-only when an external update mechanism (Docker, a package manager) manages updates instead of Lidarr's built-in updater; in that case this only controls which branch's Docker tag or package you should be pulling, not what Lidarr updates itself to. See [FAQ → How do I update Lidarr?](/lidarr/faq#how-do-i-update-lidarr). |
 | **(Advanced) Automatic** | On (Windows), Off (other platforms) | Automatically downloads and installs updates. Not functional under the Docker update mechanism, since the container image needs to be updated from outside Lidarr (or via a script); Lidarr warns about this on the setting itself rather than hiding it. You can still update manually from System → Updates regardless of this setting. |
-| **(Advanced) Mechanism** | Built-In | **Built-In** uses Lidarr's own updater. **Script** runs a custom script you provide instead. When an external update mechanism manages this install, this shows that mechanism's name in place of Built-In and isn't changeable. |
+| **(Advanced) Mechanism** | Built-In | **Built-In** uses Lidarr's own updater. **Script** runs a custom script you provide instead. When an external update mechanism manages this install, that mechanism's name shows in place of Built-In. |
 | **(Advanced) Script Path** | (empty) | Path to a script that takes an extracted update package and completes the update. Only shown when Mechanism is Script. |
+
+# UI
+
+{#ui}
+
+UI settings live under **Settings → UI**.
+
+| Section | Settings |
+|---|---|
+| **Calendar** | First Day of Week, Week Column Header. |
+| **Dates** | Short Date Format, Long Date Format, Time Format, Show Relative Dates. |
+| **Style** | Theme, Enable Color-Impaired Mode, and which release types (albums, EPs, singles, broadcasts, others) are expanded by default on the artist page. |
+| **Language** | UI Language. |
 
 # Backup
 
@@ -546,4 +618,3 @@ Backup settings live under **Settings → General → Backup**. This entire sect
 | **(Advanced) Folder** | `Backups` | Where scheduled backups are written. A relative path resolves under Lidarr's AppData directory. |
 | **(Advanced) Interval** | 7 days | How often Lidarr backs up its database and settings automatically. |
 | **(Advanced) Retention** | 28 days | Automatic backups older than this are cleaned up automatically. Manually-triggered backups aren't affected. |
-

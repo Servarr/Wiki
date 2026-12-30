@@ -43,8 +43,8 @@ The installation instructions specify `/var/lib/prowlarr`
 
 # Synology
 
-- `/usr/local/Prowlarr/var/.config/Prowlarr`
-- `/volume1/@appstore/Prowlarr/var/.config/Prowlarr`
+- DSM 7: `/volume1/@appdata/prowlarr/.config/Prowlarr`
+- DSM 6: `/volume1/@appstore/prowlarr/var/.config/Prowlarr`
 
 # QNAP
 
@@ -60,4 +60,3 @@ The installation instructions specify `/var/lib/prowlarr`
 
 - The `-data=` argument forces the location of the AppData folder, so your startup command may be forcing a specific location. This is required when trying to run multiple instances. On Windows this would be `/data=`
 - The `-nobrowser` argument refrains from launching/opening the browser on startup. On Windows this would be `/nobrowser`
-

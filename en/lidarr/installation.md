@@ -33,9 +33,8 @@ Small configuration tweaks that apply regardless of platform. For installation i
 
 By default Lidarr opens a browser window to its UI when it starts. Three ways to turn that off (pick whichever fits your setup):
 
-- **Settings UI:** on most platforms, Settings → General has a **Launch Browser on Start** checkbox. Uncheck it and save. The checkbox isn't present on every platform (notably headless server builds), in which case use one of the options below.
+- **Settings UI:** on Windows, when Lidarr doesn't run as a service, Settings → General has an **Open browser on start** checkbox. Uncheck it and save. The checkbox isn't present on other installs, so use one of the options below there.
 - **Command-line flag:** add `-nobrowser` (Linux/macOS) or `/nobrowser` (Windows) to the Lidarr invocation. For systemd services, add the flag to the `ExecStart=` line in the unit file; for Windows services, edit the service command via `sc config` or directly in the registry. Docker containers never open a browser, so this flag is irrelevant there.
 - **Config file:** stop Lidarr, open `config.xml` in the [AppData directory](/lidarr/appdata-directory), and set `<LaunchBrowser>False</LaunchBrowser>`. Start Lidarr.
 
 Pick one. They don't stack.
-

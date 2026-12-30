@@ -71,9 +71,8 @@ Library Import allows you to import existing, organized series and episode files
 
 # Mass Editor
 
-The mass editor allows you to edit series en masse. You can change any of the previous settings made when you added the series.
+The mass editor allows you to edit series en masse. To use it, click `Select Series` on the series page and select the series. You can then edit settings such as the monitored status, quality profile, series type, season folder, and root folder. You can also rename files, set tags, update monitoring, or delete the selected series.
 
 # Season Pass
 
-This shows information about how many seasons every series has and how many episodes in each season are missing.
-
+There is no separate Season Pass page. On the series page, click `Select Series`, select the series, and click `Update Monitoring` to change which episodes are monitored. In table view with `Select Series` active, click the number in the Seasons column to see how many episodes are downloaded in each season.

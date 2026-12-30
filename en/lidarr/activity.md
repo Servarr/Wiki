@@ -24,10 +24,10 @@ The Queue shows all items that are actively downloading or waiting for import. L
 
 Lidarr only shows items that are in the download client category configured under **Settings → Download Clients → Category**. Items in other categories are invisible to Lidarr.
 
-> For Usenet clients, Lidarr only looks 60 items deep in the queue for potential imports. If your queue exceeds this depth, Lidarr won't pick them up and they'll require manual imports.
+> For SABnzbd and NZBGet, Lidarr only looks at the 60 most recent items in the client's history for potential imports. Lidarr won't pick up older items, and they'll require manual imports.
 {.is-warning}
 
-> Enable **Remove Completed Downloads** in your download client so it clears finished items from the queue automatically.
+> Enable **Remove Completed** on the download client under **Settings → Download Clients** so Lidarr clears finished items automatically.
 {.is-info}
 
 ### Queue columns
@@ -40,16 +40,16 @@ The queue table shows the following columns by default: Status, Artist, Album Ti
 |---|---|---|---|
 | Grey cloud | Queued | The item is waiting in the download client and hasn't started downloading yet. | Wait for the download client to start it. |
 | Grey clock | Release Pending | The download is waiting for a Delay Profile timer to expire before Lidarr sends it to the download client. | Wait for the delay to pass, or adjust your Delay Profile in Settings. |
-| Yellow arrow | Downloading | The item is actively downloading in the download client. | N/A. |
+| Cloud with arrow | Downloading | The item is actively downloading in the download client. | N/A. |
 | Purple arrow | Importing | The download has finished and Lidarr is importing it. | N/A. |
-| Yellow warning | Unable to Import | Lidarr couldn't import the release. Hover over the icon for details. | See [Import Troubleshooting](/lidarr/import-troubleshooting). |
+| Yellow download arrow | Unable to Import | Lidarr couldn't import the release. Hover over the icon for details. | See [Import Troubleshooting](/lidarr/import-troubleshooting). |
 
 ### Queue action icons
 
 Each row has action icons on the right:
 
 - **Manual Import** (person icon): opens the manual import dialog for this item, letting you match and import it yourself.
-- **Grab** (download icon): re-sends the release to the download client. Useful if the client removed an item that's still in the Lidarr queue.
+- **Grab** (download icon): shown only for pending releases. It sends the release to the download client now.
 - **Remove** (✕): opens the Remove dialog, where you choose a **Removal Method** and a **Blocklist Method**.
   - Removal Method:
     - **Remove from Download Client:** deletes the item from the download client as well. Use this for unmatched items Lidarr shouldn't download.
@@ -85,7 +85,7 @@ On `Grabbed` entries, click the `i` icon on the right to see details about the d
 > The Blocklist was formerly called the Blacklist.
 {.is-info}
 
-The Blocklist shows releases that Lidarr won't download again. Lidarr adds entries automatically when a download fails, or you can add them manually by selecting **Add to Blocklist** while removing an item from the queue. Items stay on the blocklist permanently until you remove them.
+The Blocklist shows releases that Lidarr won't download again. Lidarr adds entries automatically when a download fails, or you can add them manually by choosing a **Blocklist Method** that blocklists while removing an item from the queue. Items stay on the blocklist permanently until you remove them.
 
 Click the `i` icon on the right of any entry to see whether Lidarr marked it failed manually or automatically, and what the failure reason was.
 
@@ -94,6 +94,5 @@ Click the `✕` on the right to remove an entry from the blocklist, allowing Lid
 ### Common blocklist reasons
 
 - User manually marked a download as failed
-- User selected **Add to Blocklist** when removing an item from the queue
+- User chose **Blocklist and Search** or **Blocklist Only** when removing an item from the queue
 - Usenet download client reported a download failure
-

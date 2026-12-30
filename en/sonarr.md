@@ -23,6 +23,7 @@ dateCreated: '2021-05-16T16:59:52.354Z'
 - [<i class="fas fa-cog"></i>&emsp;Environment Variables](/sonarr/environment-variables)
 - [<i class="far fa-question-circle"></i>&emsp;FAQ](/sonarr/faq)
 - [<i class="far fa-question-circle"></i>&emsp;v4 FAQ *FAQ entries specific to v4 changes*](/sonarr/faq-v4)
+- [<i class="far fa-question-circle"></i>&emsp;v5 FAQ *FAQ entries specific to v5 changes*](/sonarr/faq-v5)
 {.links-list}
 
 # User Guide
@@ -49,7 +50,7 @@ dateCreated: '2021-05-16T16:59:52.354Z'
 # Development
 
 - [<i class="fas fa-laptop-code"></i>&emsp;Contributing](/sonarr/contributing)
-- [<i class="fas fa-book"></i>&emsp; v4 Beta API Docs](https://sonarr.tv/docs/api)
+- [<i class="fas fa-book"></i>&emsp; v4 API Docs](https://sonarr.tv/docs/api)
 {.links-list}
 
 # Support
@@ -68,4 +69,3 @@ Still having issues? feel free to stop by one of our support sites for extra hel
 - [GitHub *Source Code*](https://github.com/sonarr/sonarr)
 - [XEM Moderation Guide *<i class="fab fa-xing"></i>*](/sonarr/xem-guide)
 {.links-list}
-

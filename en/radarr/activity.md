@@ -22,16 +22,22 @@ The activity tab is where you can see past and present activities that \*Arr  ha
 
 When something is actively downloading and not yet imported into \*Arr, it will show in the Queue page.
 
-The queue shows all items the application can recognize that is in the specified download client's category (Settings => Download Client => Category). To view all releases Options => Show Unknown. The queue is not stored anywhere within the application, but is updated via your Download Client's API responses.
+The queue shows all items the application can recognize that is in the specified download client's category (Settings => Download Client => Category). To view all releases Options => Show Unknown Movie Items. The queue is not stored anywhere within the application, but is updated via your Download Client's API responses.
 
-> For Usenet Clients, \*Arr will only look 60 items deep in the queue for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
+> For SABnzbd and NZBGet, \*Arr will only look at the 60 most recent history items for potential imports! It is important not to exceed this, or you will need to clean up with manual imports when your system gets overloaded and starts missing items!.
 > Remove Completed Downloads should be enabled for your Download Client as well. {.is-warning}
 
 ## Queue Action Icons
 
 - X - Remove Item from Queue
-  - Remove Release From Download Client - Remove Release from Download Client. Mandatory for unmatched release items
-  - Blocklist Release - Add Release to Blocklist
+  - Removal Method
+    - Remove from Download Client - Remove the download and its files from the download client
+    - Change Category - Change the download to the client's Post-Import Category
+    - Ignore Download - Stop Radarr from processing this download. It stays in the download client
+  - Blocklist Release
+    - Do not Blocklist - Remove without blocklisting
+    - Blocklist and Search - Blocklist the release and search for a replacement
+    - Blocklist Only - Blocklist the release without searching
 - Human Icon - Manual Import Release
 - Grab Icon - Send Release to Download Client
 
@@ -41,12 +47,12 @@ The queue shows all items the application can recognize that is in the specified
 
 | Icon                | Status                                     | Description                                                                                              | Resolution Steps                                         |
 | ------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| blue cloud-download | Downloading                                | Release is actively downloading in the Download Client                                                   | N/A                                                      |
-| blue cloud          | Queued                                     | Release is queued in the Download Client and has not started                                            | N/A                                                      |
+| grey cloud-download | Downloading                                | Release is actively downloading in the Download Client                                                   | N/A                                                      |
+| grey cloud          | Queued                                     | Release is queued in the Download Client and has not started                                            | N/A                                                      |
 | pause               | Paused                                     | Download is paused in the Download Client                                                                | Resume the download in your Download Client              |
 | grey clock          | Pending                                    | Release is awaiting the Delay Profile to elapse before being grabbed                                     | N/A                                                      |
 | yellow clock        | Pending - Download Client Unavailable      | \*Arr cannot reach the Download Client to send or check the release                                      | [See the Troubleshooting Guide](/radarr/troubleshooting) |
-| grey download       | Downloaded - Waiting to Import             | Download completed and is queued for import                                                              | N/A                                                      |
+| purple download     | Downloaded - Waiting to Import             | Download completed and is queued for import                                                              | N/A                                                      |
 | blue download       | Downloaded - Importing                     | Download completed and is being imported                                                                 | N/A                                                      |
 | yellow download     | Downloaded - Unable to Import Automatically | Download completed but \*Arr could not import it automatically. Review the tool tip for more details     | [See the Troubleshooting Guide](/radarr/troubleshooting) |
 | red download        | Downloaded - Waiting to Process            | Download completed and is queued for failed-download handling                                            | N/A                                                      |
@@ -85,4 +91,3 @@ Clicking on the `x` on the far right removes the item from the blocklist, so tha
 - User Marked Download as Failed Manually
 - User Selected "Add to Blocklist" when removing from queue
 - Usenet Download Client reported release download failure
-

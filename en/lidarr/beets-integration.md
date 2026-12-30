@@ -19,7 +19,7 @@ This page describes how to run [beets](https://beets.io/) alongside Lidarr to wr
 
 # MusicBrainz fields beets writes that Lidarr doesn't
 
-Both Lidarr and beets pull from MusicBrainz, but beets exposes more of that data as tags. See the [Audio Tags Reference](/lidarr/audio-tags-reference) for the full list of what Lidarr already writes; this section covers only the MusicBrainz fields beets adds on top of that.
+Both Lidarr and beets pull from MusicBrainz, but beets exposes more of that data as tags. See the [Audio Tags Reference](/lidarr/lidarr-tag-reference) for the full list of what Lidarr already writes; this section covers only the MusicBrainz fields beets adds on top of that.
 
 ## Release and catalog identifiers
 
@@ -92,14 +92,14 @@ Platform notes:
 
 Patterns 1 and 2 require that Lidarr doesn't overwrite tags after beets has written them. Set this before configuring either pattern:
 
-**Settings → Metadata → Write Audio Tags → Write Tags: Never**
+**Settings → Metadata → Write Metadata to Audio Files → Tag Audio Files with Metadata: Never**
 
 With this set, Lidarr won't write or rewrite audio file tags at any point. Beets becomes the sole tag writer. Lidarr continues to manage file names and folder structure via its naming templates. Lidarr delegates only tag content to beets.
 
-> If you had **Write Tags** set to anything other than **Never**, consider running a beets pass over your existing library after changing this setting, since Lidarr tagged those files and they may have gaps that beets can fill.
+> If you had **Tag Audio Files with Metadata** set to anything other than **Never**, consider running a beets pass over your existing library after changing this setting, since Lidarr tagged those files and they may have gaps that beets can fill.
 {.is-info}
 
-> **Pattern 3 does the opposite.** It requires Write Tags to stay enabled, since it uses Lidarr's own tag-writing schedule as its trigger. Skip this section if you're going straight to Pattern 3.
+> **Pattern 3 does the opposite.** It requires **Tag Audio Files with Metadata** to stay enabled, since it uses Lidarr's own tag-writing schedule as its trigger. Skip this section if you're going straight to Pattern 3.
 {.is-info}
 
 # Pattern 1: Import script (stateless, per-import)
@@ -119,7 +119,7 @@ Create a dedicated beets config file for this script. Don't reuse your personal 
 
 ```yaml
 # beets-import-script.yaml
-library: /tmp/beets-lidarr-$$.db   # $$ = PID; unique per invocation, discarded after
+library: /tmp/beets-lidarr.db   # reused between runs; delete it to start with no saved state
 directory: /tmp/beets-lidarr-tmp
 import:
   move: no       # critical: Lidarr has already placed the files
@@ -130,7 +130,6 @@ import:
   autotag: yes
 plugins:
   # list your desired plugins here, e.g.:
-  # - acousticbrainz
   # - replaygain
   # - lyrics
 ```
@@ -147,6 +146,8 @@ Save as an executable shell script, for example, `/opt/scripts/beets-import.sh`:
 ```shell
 #!/bin/bash
 set -euo pipefail
+
+if [ "$lidarr_eventtype" = "Test" ]; then exit 0; fi
 
 BEETS_CONFIG="/opt/scripts/beets-import-script.yaml"
 
@@ -175,6 +176,8 @@ Make it executable: `chmod +x /opt/scripts/beets-import.sh`
 Save as a `.ps1` file, for example, `C:\Scripts\beets-import.ps1`:
 
 ```powershell
+if ($env:lidarr_eventtype -eq "Test") { exit 0 }
+
 $beetsConfig = "C:\Scripts\beets-import-script.yaml"
 
 $trackPaths = $env:lidarr_addedtrackpaths -split '\|'
@@ -203,7 +206,7 @@ foreach ($dir in $albumDirs) {
 | **Benefit** | beets runs once at import time with any plugins you want, writing a full tag set that Lidarr wouldn't produce on its own. |
 | **Benefit** | No persistent beets database to maintain or back up. |
 | **Drawback** | Tags written at import time are never updated. If MusicBrainz data improves, or a plugin source updates its data (for example, updated ReplayGain values), the library files won't reflect it until you re-import or run beets manually. |
-| **Drawback** | Lidarr's **Write Tags: Never** setting means files you imported before configuring beets won't have their tags updated automatically. Run a manual beets pass to backfill those. |
+| **Drawback** | Lidarr's **Tag Audio Files with Metadata: Never** setting means files you imported before configuring beets won't have their tags updated automatically. Run a manual beets pass to backfill those. |
 
 # Pattern 2: Side-by-side persistent beets
 
@@ -232,7 +235,7 @@ plugins:
   # your desired plugins
 ```
 
-> **Test this configuration on a small set of files before pointing it at your full library.** Even with `move: no` and `copy: no`, some plugins or beets versions may behave in unexpected ways. Run `beet import --pretend` first to review what beets would do without committing any changes.
+> **Test this configuration on a small set of files before pointing it at your full library.** Even with `move: no` and `copy: no`, some plugins or beets versions may behave in unexpected ways. Run `beet import --pretend` first to list the files beets would import. It doesn't show tag writes or moves, so try the configuration on a copy of a few files.
 {.is-danger}
 
 The `--pretend` flag is your safety net:
@@ -241,15 +244,15 @@ The `--pretend` flag is your safety net:
 beet --config=/config/beets/beets-persistent.yaml import --pretend /music/some-artist
 ```
 
-Review the output. Confirm that beets reports it will write tags but not move or copy files before running without `--pretend`.
+Review the list. Then import a copy of a few files without `--pretend` and confirm beets wrote tags but didn't move or copy them.
 
 ## Keeping beets and Lidarr from fighting
 
 Two scenarios where the tools can conflict:
 
-**Lidarr renames files after beets has tagged them.** When Lidarr renames a file (for example, because you change a naming template), the file path changes but the tags beets wrote remain. beets' persistent database will have the old path and will treat the file as missing. Resolution: after a Lidarr rename, run `beet update` to resync the beets database to the new paths, then a `beet import` pass if you want to re-enrich the renamed files.
+**Lidarr renames files after beets has tagged them.** When Lidarr renames a file (for example, because you change a naming template), the file path changes but the tags beets wrote remain. beets' persistent database will have the old path and will treat the file as missing. Resolution: after a Lidarr rename, run `beet update -M` to drop the old paths from the beets database (`-M` stops beets from moving files), then run a `beet import` pass to add the renamed files again.
 
-**Metadata refresh.** Lidarr periodically refreshes artist metadata from MusicBrainz and can overwrite file tags if Write Tags isn't set to Never. With **Write Tags: Never** set as described above, this doesn't occur.
+**Metadata refresh.** Lidarr periodically refreshes artist metadata from MusicBrainz and can overwrite file tags if **Tag Audio Files with Metadata** isn't set to Never. With **Never** set as described above, this doesn't occur.
 
 ## Trade-offs
 
@@ -271,7 +274,7 @@ Lidarr's periodic artist refresh compares the local library against current Musi
 
 The same event also fires on import and on manual retags, not only the periodic sync, since Lidarr publishes it every time it writes tags for any reason. One script covers all three triggers.
 
-> **This pattern needs Write Tags left enabled**, the opposite of [Disable Lidarr's tag writing](#disable-lidarrs-tag-writing-patterns-1-and-2-only) above. Lidarr's own write always happens first; beets runs after and layers its fields on top. For the handful of fields both tools write (artist name, for example), beets' value wins, since it runs last.
+> **This pattern needs Tag Audio Files with Metadata left enabled**, the opposite of [Disable Lidarr's tag writing](#disable-lidarrs-tag-writing-patterns-1-and-2-only) above. Lidarr's own write always happens first; beets runs after and layers its fields on top. For the handful of fields both tools write (artist name, for example), beets' value wins, since it runs last.
 {.is-warning}
 
 ## Beets configuration
@@ -286,6 +289,8 @@ Same configuration as [Pattern 1](#required-beets-configuration): `move: no`, `c
 #!/bin/bash
 set -euo pipefail
 
+if [ "$lidarr_eventtype" = "Test" ]; then exit 0; fi
+
 BEETS_CONFIG="/opt/scripts/beets-import-script.yaml"
 
 dir="$(dirname "$lidarr_trackfile_path")"
@@ -295,6 +300,8 @@ beet --config="$BEETS_CONFIG" import --quiet "$dir"
 ### Windows (PowerShell)
 
 ```powershell
+if ($env:lidarr_eventtype -eq "Test") { exit 0 }
+
 $beetsConfig = "C:\Scripts\beets-import-script.yaml"
 
 $dir = Split-Path -Parent $env:lidarr_trackfile_path
@@ -325,7 +332,6 @@ $dir = Split-Path -Parent $env:lidarr_trackfile_path
 # See also
 
 - [Custom Scripts](/lidarr/custom-scripts): environment variables available to scripts and how to register them
-- [Settings: Metadata](/lidarr/settings#metadata): Write Tags setting and metadata consumer options
+- [Settings: Metadata](/lidarr/settings#metadata): Tag Audio Files with Metadata setting and metadata consumer options
 - [beets documentation](https://beets.readthedocs.io/en/stable/)
 - [beets installation guide](https://beets.readthedocs.io/en/stable/guides/installation.html)
-
