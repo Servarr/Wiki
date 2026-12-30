@@ -390,6 +390,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### No indexers available with automatic search enabled, Radarr will not provide any automatic search results
 
+{#no-indexers-available-with-automatic-search-enabled-radarr-will-not-provide-any-automatic-search-results}
+
 - Simply put you do not have any of your indexers set to allow automatic searches
 - Go into Settings => Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
 

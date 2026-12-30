@@ -319,6 +319,8 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 #### No indexers available with automatic search enabled, Sonarr will not provide any automatic search results
 
+{#no-indexers-available-with-automatic-search-enabled-sonarr-will-not-provide-any-automatic-search-results}
+
 - Simply put you do not have any of your indexers set to allow automatic searches
 Go into Settings > Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
 
