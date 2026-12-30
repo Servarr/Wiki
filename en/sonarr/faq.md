@@ -581,6 +581,8 @@ Depending on your OS, there are multiple possible ways.
 
 ## Why can Sonarr not see my files on a remote server
 
+{#why-cant-sonarr-see-my-files-on-a-remote-server}
+
 - For all OSes ensure the user/group you're running \*Arr as has read and write access to the mounted drive.
 - For Linux ensure:
   - If you're using an NFS mount ensure `nolock` is enabled for your mount.

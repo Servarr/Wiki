@@ -602,6 +602,8 @@ Using NZBHydra2 as a single indexer entry (i.e. 1 NZBHydra2 Entry in Radarr for 
 
 ### Invalid response received from RadarrAPI
 
+{#invalid-response-received-from-tmdb}
+
 If you are performing a search, and get this error message, please check your log. If the error code is "503.ServiceUnavailable", then you have one of these issues going on:
 
 1. You are using a Unifi router, and have ad blocking turned on. Unifi has decided that all .video sites should be blocked, which includes Radarr's metadata server. To solve this, either turn off ad blocking entirely on Unifi, or add a whitelist for the radarr.video domain.

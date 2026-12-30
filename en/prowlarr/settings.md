@@ -242,6 +242,8 @@ Test your entry. If a green check-mark appears, you can save your entry, and rep
 
 ## Connections
 
+{#connect}
+
 Connections are how you want Prowlarr to communicate with the outside world.
 
 - By pressing the <kb>+</kb> button you will be presented with a new window which will allow you to configure many different endpoints
