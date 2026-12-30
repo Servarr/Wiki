@@ -8,7 +8,6 @@ tags:
   - radarr
   - sonarr
   - lidarr
-  - readarr
   - troubleshooting
   - installation
   - scripts
