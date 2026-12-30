@@ -12,7 +12,6 @@ tags:
   - lidarr
   - prowlarr
   - docker
-  - whisparr
   - scripts
 editor: markdown
 dateCreated: '2021-06-05T20:51:53.183Z'
@@ -225,7 +224,6 @@ For detailed environment variable documentation for each app, see:
 - [Radarr Environment Variables](/radarr/environment-variables)
 - [Lidarr Environment Variables](/lidarr/environment-variables)
 - [Prowlarr Environment Variables](/prowlarr/environment-variables)
-- [Whisparr Environment Variables](/whisparr/environment-variables)
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.
 

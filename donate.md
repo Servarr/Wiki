@@ -3,7 +3,7 @@ title: Donate
 description: Support the Servarr project development through donations and sponsorship
 published: true
 date: 2023-06-26T03:16:42.643Z
-tags: radarr, sonarr, lidarr, prowlarr, whisparr, donate, support, sponsor
+tags: radarr, sonarr, lidarr, prowlarr, donate, support, sponsor
 editor: markdown
 dateCreated: 2021-05-30T17:43:32.301Z
 ---

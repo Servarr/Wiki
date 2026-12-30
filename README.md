@@ -16,7 +16,7 @@ For VPN setup and troubleshooting, see our [VPN Guide](/vpn).
 
 # GitHub
 
-This is the git backup of [WikiArr](https://wikijs.servarr.com/), the consolidated Wiki for Sonarr, Radarr, Lidarr, Prowlarr, and Whisparr.
+This is the git backup of [WikiArr](https://wikijs.servarr.com/), the consolidated Wiki for Sonarr, Radarr, Lidarr, and Prowlarr.
 
 ## Contributing
 
