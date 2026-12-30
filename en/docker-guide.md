@@ -14,7 +14,6 @@ tags:
   - docker
   - synology
   - installation
-  - whisparr
   - scripts
 editor: markdown
 dateCreated: '2021-05-16T20:23:46.192Z'
