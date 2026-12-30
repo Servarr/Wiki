@@ -10,7 +10,6 @@ tags:
   - radarr
   - sonarr
   - lidarr
-  - readarr
   - prowlarr
   - docker
   - whisparr
@@ -81,7 +80,6 @@ Note that the application's database can be found in the Application Data Direct
 - [Lidarr Appdata Directory](/lidarr/appdata-directory)
 - [Prowlarr Appdata Directory](/prowlarr/appdata-directory)
 - [Radarr Appdata Directory](/radarr/appdata-directory)
-- [Readarr Appdata Directory](/readarr/appdata-directory)
 - [Sonarr Appdata Directory](/sonarr/appdata-directory)
 {.links-list}
 
@@ -226,7 +224,6 @@ For detailed environment variable documentation for each app, see:
 - [Sonarr Environment Variables](/sonarr/environment-variables)
 - [Radarr Environment Variables](/radarr/environment-variables)
 - [Lidarr Environment Variables](/lidarr/environment-variables)
-- [Readarr Environment Variables](/readarr/environment-variables)
 - [Prowlarr Environment Variables](/prowlarr/environment-variables)
 - [Whisparr Environment Variables](/whisparr/environment-variables)
 

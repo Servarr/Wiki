@@ -9,7 +9,6 @@ tags:
   - radarr
   - sonarr
   - lidarr
-  - readarr
   - prowlarr
   - whisparr
   - scripts
