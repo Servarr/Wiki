@@ -1,19 +1,16 @@
 ---
 title: Prowlarr Supported Indexers
-description: >-
-  Indexers currently named as supported in the current nightly build of
-  Prowlarr. Other indexers may be available via either Generic Newznab or
-  Generic Torznab.
+description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: '2026-12-29T06:00:15.191Z'
-tags: []
+date: 2026-12-31T05:06:23.833399
+tags: prowlarr, indexers, reference
 editor: markdown
-dateCreated: '2026-12-29T06:00:15.191Z'
+dateCreated: 2026-12-31T05:06:23.833399
 ---
 
 - Supported Trackers and Indexers as of
-  - Prowlarr Build `3.3.0.5898` / [Commit: 0317c7b22fd784744c7663fdbaaa629a0cd316d3](https://github.com/Prowlarr/Prowlarr/commit/0317c7b22fd784744c7663fdbaaa629a0cd316d3)
-  - [Prowlarr Indexers Commit: 230d753a51a3a3766d2a3aca20d8359511626aea](https://github.com/Prowlarr/Indexers/commit/230d753a51a3a3766d2a3aca20d8359511626aea)
+  - Prowlarr Build `3.3.0.5913` / [Commit: 1314881651a95fa726c6c0edd7207c5162113a02](https://github.com/Prowlarr/Prowlarr/commit/1314881651a95fa726c6c0edd7207c5162113a02)
+  - [Prowlarr Indexers Commit: ed76c8a33982323ed26881b330c68d103a95b83d](https://github.com/Prowlarr/Indexers/commit/ed76c8a33982323ed26881b330c68d103a95b83d)
 
 ---
 
@@ -114,6 +111,7 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[YTS](https://yts.pw/){#yts}|YTS is a Public torrent site specialising in HD movies of small size|English (United States)|
 |[Zamunda LIFE](https://zamunda.life/){#zamundalife}|Zamunda LIFE is a BULGARIAN Public Torrent Archive for MOVIES / TV / GENERAL|Bulgarian (Bulgaria)|
 
+
 ### Semi-Private Trackers
 
 |Indexer|Description|Language|
@@ -179,12 +177,12 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[UzTracker](https://uztracker.me/){#uztracker}|UzTracker is an UZBEK Semi-Private Torrent Tracker for MOVIES / TV / GENERAL|Russian (Russia)|
 |[Ztracker](https://ztracker.cc/){#ztracker}|Ztracker is a HUNGARIAN Semi-Private Torrent Tracker for 0DAY / GENERAL|Hungarian (Hungary)|
 
+
 ### Private Trackers
 
 |Indexer|Description|Language|
 |:--|:--|:--|
 |[0day\.kiev](https://tracker.0day.community/){#0daykiev}|0day\.kiev\.ua is a UKRAINIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Ukrainian (Ukraine)|
-|[0DayFiles (API)](https://0dayfiles.net/){#0dayfiles-api}|0DayFiles is a Private Torrent Tracker for 0DAY / GENERAL|English (United States)|
 |[13City](https://13city.org/){#13city}|13City is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[13City (API)](https://13city.org/){#13city-api}|13City is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[1ptbar](https://1ptba.com/){#1ptbar}|1ptbar is a CHINESE Private Torrent Tracker for MOVIES / TV / E-LEARNING|Chinese (China)|
@@ -216,7 +214,6 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[ArabaFenice](https://www.arabafenice.me/){#arabafenice}|Araba Fenice (Phoenix) is an ITALIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Italian (Italy)|
 |[ArabicSource (API)](https://arabicsource.net/){#arabicsource-api}|ArabicSource is an ARABIC Private Torrent Tracker for MOVIES / TV|Arabic (Saudi Arabia)|
 |[ArabP2P](https://www.arabp2p.net/){#arabp2p}|ArabP2P is an ARABIC Private Torrent Tracker for MOVIES / TV / GENERAL|Arabic (U.A.E.)|
-|[ArabScene](https://arabscene.me/){#arabscene}|ArabScene is an ARABIC Private Torrent Tracker for MOVIES / TV / GENERAL|Arabic (U.A.E.)|
 |[ArabTorrents](https://arab-torrents.net/){#arabtorrents}|ArabTorrents is an ARABIC Private Torrent Tracker for MOVIES / TV / GENERAL|Arabic (U.A.E.)|
 |[AsianCinema](https://eiga.moi/){#asiancinema}|AsianCinema is a Private Tracker for ASIAN MOVIES / TV / MUSIC|English (United States)|
 |[AsianDVDClub](https://asiandvdclub.org/){#asiandvdclub}|AsianDVDClub (ADC) is a Private Torrent Tracker for ASIAN DVD and BluRay|English (United States)|
@@ -266,7 +263,6 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[CapybaraBR (API)](https://capybarabr.com/){#capybarabr}|CapybaraBR is a BRAZILIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Portuguese (Brazil)|
 |[Carpathians](https://mycarpathians.net/){#carpathians}|Carpathians is a HUNGARIAN Private Torrent Tracker for 0DAY / GENERAL|Hungarian (Hungary)|
 |[CarPT](https://carpt.net/){#carpt}|CarPT is a CHINESE Private Torrent Tracker for HD MOVIES / TV / MUSIC|Chinese (China)|
-|[Cathode-Ray\.Tube](https://www.cathode-ray.tube/){#cathoderaytube}|Cathode-Ray\.Tube (CRT) is a Private Torrent Tracker for CLASSIC MOVIES / TV|English (United Kingdom)|
 |[CeskeForum](https://t.ceskeforum.com/){#ceskeforum}|CeskeForum is a CZECH Private Torrent Tracker for MOVIES / TV / GENERAL|Czech (Czech Republic)|
 |[CGPeers](https://cgpeers.to/){#cgpeers}|CGPeers is a Private Torrent Tracker for GRAPHICS SOFTWARE / TUTORIALS / ETC|English (United States)|
 |[CHDBits](https://ptchdbits.co/){#chdbits}|CHDBits is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
@@ -359,7 +355,6 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[HD-SpaceCookie](https://hd-space.org/){#hdspacecookie}|HD-Space (HDS) is a Private Torrent Tracker for HD MOVIES / TV\. This uses the cookie method for access|English (United States)|
 |[HD-Torrents](https://hdts.ru/){#hdtorrents}|HD-Torrents (HDT) is a Private Torrent Tracker for HD MOVIES / TV / MUSIC / 3X|English (United States)|
 |[HD-Torrents (2FA)](https://hdts.ru/){#hdtorrents2fa}|HD-Torrents (HDT) is a Private Torrent Tracker for HD MOVIES / TV / MUSIC / 3X\. This indexer uses cookie login for 2FA|English (United States)|
-|[HD-UNiT3D (API)](https://hd-united.vn/){#hd-unit3d-api}|HD-UNiT3D is a Private Torrent Tracker for HD MOVIES / TV|English (United States)|
 |[HDArea](https://hdarea.club/){#hdarea}|HDArea (HDA) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[HDBits](https://hdbits.org/){#hdbits}|Best HD Tracker|English (United States)|
 |[HDChina](https://hdwing.org/){#hdchina}|HDChina (HDWing) is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
@@ -440,7 +435,6 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[March](https://duckboobee.org/){#march}|March is a CHINESE Private Torrent Tracker for MOVIES / TV|Chinese (China)|
 |[Matrix](https://matrixworld.info/){#matrix}|M\.A\.T\.R\.I\.X is a HUNGARIAN Private Tracker for MOVIES / TV / GENERAL|Hungarian (Hungary)|
 |[MDAN](https://bt.mdan.org/){#mdan}|Mansão dos Animes (MDAN) is a BRAZILIAN Private Torrent Tracker for ANIME|Portuguese (Brazil)|
-|[MeseVilág](https://mese-vilag.net/){#mesevilag}|MeseVilág (Fairytale World) is a HUNGARIAN Private Torrent Tracker for ANIMATED MOVIES / TV|Hungarian (Hungary)|
 |[MetalGuru](https://metalguru.me/){#metalguru}|MetalGuru is a Private Torrent Tracker for GENERAL with focus on MUSIC|English (United States)|
 |[MidnightScene](https://midnightscene.cc/){#midnightscene}|MidnightScene is a Private Torrent Tracker for MOVIES / TV / GENERAL|English (United States)|
 |[Milkie](https://milkie.cc/){#milkie}|Milkie\.cc (ME) is Private Torrent Tracker for 0DAY / GENERAL|English (United States)|
@@ -673,8 +667,8 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |[ZmPT (织梦)](https://zmpt.cc/){#zmpt}|ZmPT (织梦) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[ZmPT (织梦) (API)](https://zmpt.cc/){#zmpt-api}|ZmPT (织梦) is a CHINESE Private Torrent Tracker for MOVIES / TV / GENERAL|Chinese (China)|
 |[ZooToons](https://zootoons.org/){#zootoons}|ZooToons (ZT) is a Private Torrent Tracker for cartoons, animations and comics|English (United States)|
-|[ZRPT (自然)](https://naturept.top/){#zrpt}|ZRPT (自然) is a CHINESE Private Torrent Tracker for Documentaries|Chinese (China)|
 |[ZXX CLUB](https://zxxclub.com/){#zxxclub}|ZXX CLUB is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
+
 
 ## Usenet
 
@@ -684,10 +678,12 @@ dateCreated: '2026-12-29T06:00:15.191Z'
 |:--|:--|:--|
 |[NZBIndex](https://nzbindex.com/){#nzbindex}|A Usenet Indexer|English (United States)|
 
+
 ### Semi-Private Indexers
 
 |Indexer|Description|Language|
 |:--|:--|:--|
+
 
 ### Private Indexers
 
