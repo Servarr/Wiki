@@ -312,6 +312,7 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 - Errors occurs while Sonarr tried to use one of your indexers. To limit retries, Sonarr will not use the indexer for an increasing amount of time (up to 24h).
 - This mechanism is triggered if Sonarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or was unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error caused the problem.
+- If the indexer answered with HTTP 429 (Too Many Requests) and a `Retry-After` header, Sonarr disables it for exactly that time and does not raise the back-off level. A 429 without the header, and most other failures, can still raise the level. A failed DNS lookup or a refused connection does not. Changed in Sonarr v5.0.0.3190 (pre-release).
 - You can prevent this warning by disabling the affected indexer.
 - Run a `Test` on the indexer to force Sonarr to recheck the indexer; please note that the Health Check warning will not always disappear immediately and you may need to run the `Check Health` Task
 
@@ -508,4 +509,3 @@ The events tab will show you what has been happening within your Sonarr. This ca
   - Sonarr uses rolling log files limited to 1MB each. The current log file is always sonarr.txt, for the the other files sonarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
   - When Debug log level is enabled, additional sonarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
   - When Trace log level is enabled, additional sonarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
-
