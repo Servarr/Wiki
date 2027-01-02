@@ -44,6 +44,7 @@ dateCreated: '2021-06-05T20:51:53.183Z'
     - [LunaSea](#lunasea)
     - [Radarr \& Sonarr Companion - Android App](#radarr--sonarr-companion---android-app)
     - [nzb360 - Android App](#nzb360---android-app)
+    - [Your Media for Radarr](#your-media-for-radarr)
   - [Lidarr](#lidarr)
     - [AMD](#amd)
     - [AMVD](#amvd)
@@ -287,6 +288,10 @@ Add new movies/shows to your system easily with your phone. App available at [Go
 ### nzb360 - Android App
 
 nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and other services. App available at [Google Play](https://play.google.com/store/apps/details?id=com.kevinforeman.nzb360) Check [official website](https://nzb360.com/) for more info.
+
+### Your Media for Radarr
+
+[Your Media for Radarr](https://streamdeck.sh/plugins/your-media-radarr) is a paid plugin for Elgato Stream Deck that displays queued movies and release information from Radarr on a key.
 
 ## Lidarr
 
