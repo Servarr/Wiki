@@ -115,6 +115,7 @@ Matching files are then filtered against the configured extension list. Files th
 | **Rescan Artist Folder after Refresh** | Always | When to rescan after a metadata refresh. Despite the name, this doesn't scope the rescan to just that artist: refreshing an existing artist rescans every configured root folder, not only the refreshed artist's own folder (a newly-added artist is the one exception, whose first scan is scoped to its own folder). **Always** rescans after a manual refresh, and after a scheduled refresh that changed the artist's information. **After Manual Refresh** only rescans when triggered manually. **Never** disables rescanning. |
 | **Watch Root Folders for file changes** | On | Rescan automatically when files change in a root folder (additions, deletions, renames). Disabling this means Lidarr only discovers changes during scheduled rescans. |
 | **Allow Fingerprinting** | For new imports only | Use audio fingerprinting to match tracks more accurately. **Always** also fingerprints files already on disk, which slows scans. **Never** turns it off. |
+| **(Advanced) AcoustID API Key** | (empty) | Lidarr develop builds after v4.0.0.5292 requires a user key for fingerprint lookups. Select **Show Advanced** and set **Allow Fingerprinting** to an option other than **Never**. Paste your [AcoustID user key](https://acoustid.org/api-key) or select **Connect to AcoustID**. |
 | **Change File Date** | None | Set the file date on import and rescan. **Album Release Date** uses the album's release date. |
 
 ## Permissions
@@ -516,7 +517,7 @@ Host settings live under **Settings → General → Host** and control how the L
 | **(Advanced) Bind Address** | `*` | Network interface to listen on: a specific IP address, `localhost`, or `*` for all interfaces. |
 | **Port** | 8686 | The port Lidarr's web server listens on. |
 | **URL Base** | (empty) | Path prefix for reverse proxy setups, for example `/lidarr`. Leave empty unless your reverse proxy needs one. |
-| **Allowed Hosts** | (empty) | Comma-separated list of hostnames and IP addresses Lidarr will answer to. `*.` works as a subdomain wildcard (for example `*.example.com`). Leave empty to accept any host. See [System → Allowed Hosts Not Configured](/lidarr/system#allowed-hosts-not-configured) for when Lidarr warns about this setting. A bare `*` entry accepts any host and counts as not configured. |
+| **Allowed Hosts** | (empty) | Enter hostnames or IP addresses separated by commas. Use `*.example.com` to allow subdomains. You can leave this blank only when **Authentication Required** is **Enabled**. A blank list or a bare `*` allows any hostname. Lidarr [warns about both](/lidarr/system#allowed-hosts-not-configured) unless **Authentication Required** is **Enabled**. |
 | **(Advanced) Instance Name** | Lidarr | Shown in the browser tab and used as the Syslog application name. |
 | **(Advanced) Application URL** | (empty) | This instance's full external URL, including scheme, port, and URL base. Used to build links back to Lidarr (for example in notifications). |
 | **(Advanced) Enable SSL** | Off | Serve the UI over HTTPS. Requires restarting Lidarr as an administrator to take effect. |
@@ -524,6 +525,9 @@ Host settings live under **Settings → General → Host** and control how the L
 | **(Advanced) SSL Cert Path** | (empty) | Path to a `.pfx` certificate file. Only shown when Enable SSL is on. |
 | **(Advanced) SSL Cert Password** | (empty) | Password for the `.pfx` file. Only shown when Enable SSL is on. |
 | **Open Browser on Start** | On | Windows only, and not shown when running as a service. Opens Lidarr's homepage in a browser on launch. |
+
+> Lidarr v3.2.1.5196 and v4.0.0.5292 (pre-release) reject `0.0.0.0` and `[::]` when you save **Allowed Hosts**. Lidarr ignores these bind addresses in existing settings. If no entries remain, Lidarr accepts any hostname.
+{.is-warning}
 
 # Security
 

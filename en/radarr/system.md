@@ -406,7 +406,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Indexers are unavailable due to failures
 
-- Errors occurs while Radarr tried to use one of your indexers. To limit retries, Radarr will not use the indexer for an increasing amount of time (up to 24h).
+- After repeated failures, Radarr normally waits longer between attempts, up to 24 hours.
+- In Radarr v7.2.0.11156 (pre-release), an HTTP 429 response can override this schedule. If the indexer's `Retry-After` header gives a nonzero delay in seconds or as a date, Radarr uses that exact delay. If the header is missing, invalid, or gives a zero delay, Radarr uses the normal schedule with a minimum wait of one hour.
 - This mechanism is triggered if Radarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error caused the problem.
 - You can prevent the warning by disabling the affected indexer.
 - Run the Test on the indexer to force Radarr to recheck the indexer, please note that the Health Check warning will not always disappear immediately.

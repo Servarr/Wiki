@@ -23,13 +23,13 @@ dateCreated: 2026-12-03T00:00:00.000Z
 
 ## How do I get Sonarr v5
 
-- Native installs: set the update branch to `develop` under Settings => General => Updates (show advanced settings first). See [How do I update Sonarr](/sonarr/faq#how-do-i-update-sonarr).
+- Native installs: set the update branch to `develop` under Settings => General => Updates (show advanced settings first). To upgrade from v4, install the major update manually under System => Updates. See [How do I update Sonarr](/sonarr/faq#how-do-i-update-sonarr).
 - Docker installs: use the tag your image maintainer builds from the `develop` branch. See the tag table in [How do I update Sonarr](/sonarr/faq#how-do-i-update-sonarr).
 - Check which build `develop` currently serves in the `v5-nightly` entry of the [Sonarr release feed](https://services.sonarr.tv/v1/releases).
 
 ## How does authentication work in v5
 
-- Forms (login page) is the default. v5 treats `Basic` and `None` as Forms.
+- Forms (login page) is the default. Sonarr treats `Basic` and `None` in `config.xml` as Forms. The [environment variable](/sonarr/settings#security) also maps `Basic` to Forms but leaves `None` unchanged.
 - On a fresh install with Forms authentication, Sonarr creates the first user. If you leave the password blank, Sonarr generates a 20-character password and writes it to the log. Set `SONARR__AUTH__INITIALUSERNAME` and `SONARR__AUTH__INITIALPASSWORD` to choose the credentials yourself.
 - OpenID Connect (OIDC) is available as an authentication method. It needs an Authority (`https://` only), Client ID, Client Secret, User identifier, and Scopes. See [Settings => General => Security](/sonarr/settings#security) and the [environment variables](/sonarr/environment-variables).
 - Related health checks: [OIDC Not Configured](/sonarr/system#oidc-not-configured), [OIDC Authority Not Secure](/sonarr/system#oidc-authority-not-secure), and [OIDC Configuration Unavailable](/sonarr/system#oidc-configuration-unavailable).

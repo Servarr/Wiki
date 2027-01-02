@@ -23,13 +23,19 @@ dateCreated: '2023-07-03T20:13:25.657Z'
 
 For the Debian / Ubuntu / Raspbian beginners there isn't an Apt Repository or Deb package.
 
-If you want an easy life, use Sonarr's official `Easy Install` script for a base Debian (Raspbian / Raspberry Pi OS) / Ubuntu install.
+The official Easy Install script comes from the `develop` branch but installs stable Sonarr v4 from `main`.
 
 **For the official installation instructions that are 'Hands on' follow the [Debian / Ubuntu Hands on Install](#debian-ubuntu-hands-on-install) steps further below.**
 
 ```shell
 curl -o install-sonarr.sh https://raw.githubusercontent.com/Sonarr/Sonarr/develop/distribution/debian/install.sh
 sudo bash install-sonarr.sh
+```
+
+For an unattended install, replace the second command with the following. The `-u` option requires both `--user` and `--group`. Choose a user and group with read and write access to your library and completed downloads.
+
+```shell
+sudo bash install-sonarr.sh -u --user sonarr --group media
 ```
 
 > Sonarr uses a bundled version of ffprobe for media file analysis and does not require ffprobe or ffmpeg to be installed on the system. If Sonarr says ffprobe is not found this can typically be fixed with a reinstall.

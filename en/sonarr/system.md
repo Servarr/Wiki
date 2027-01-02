@@ -347,7 +347,8 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 #### Indexers are unavailable due to failures
 
-- Errors occurs while Sonarr tried to use one of your indexers. To limit retries, Sonarr will not use the indexer for an increasing amount of time (up to 24h).
+- After repeated failures, Sonarr waits longer between retries, up to 24 hours. In Sonarr v5 (pre-release), if an indexer returns HTTP 429 with a valid, nonzero `Retry-After` delay, Sonarr uses that exact delay. If the header is missing, invalid, or zero, Sonarr uses the usual retry schedule with a minimum wait of one hour.
+- A separate health check looks for blocked indexers whose first failure was more than six hours ago. Sonarr reports a warning if this affects some enabled indexers and an error if it affects all of them.
 - This mechanism is triggered if Sonarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or was unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error caused the problem.
 - You can prevent this warning by disabling the affected indexer.
 - Run a `Test` on the indexer to force Sonarr to recheck the indexer; please note that the Health Check warning will not always disappear immediately and you may need to run the `Check Health` Task
@@ -550,6 +551,7 @@ The events tab will show you what has been happening within your Sonarr. This ca
 - Delete - This will clear all logs allowing you to start from fresh
 - File Name - This will display the file name associated with the log
 - Last Written - This is the local time that this particular log file was written to.
-  - Sonarr uses rolling log files limited to 1MB each by default (Settings => General => Logging => Log Size Limit). The current log file is always sonarr.txt, for the the other files sonarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
-  - When Debug log level is enabled, additional sonarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
-  - When Trace log level is enabled, additional sonarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
+  - By default, Sonarr rotates each log at 1 MB and keeps up to 50 archives plus the active file. Change the size under Settings => General => Logging => Log Size Limit and the archive count with [`SONARR__LOG__ROTATE`](/sonarr/environment-variables).
+  - The active log is `sonarr.txt`. The newest archive is `sonarr.0.txt`. Higher numbers indicate older files. This log contains `fatal`, `error`, `warn`, and `info` entries.
+  - Debug logging adds `sonarr.debug.txt`, which also includes `debug` entries.
+  - Trace logging adds `sonarr.trace.txt`, which also includes `debug` and `trace` entries.

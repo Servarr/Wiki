@@ -24,7 +24,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 
 {#applications}
 
-Prowlarr can automatically sync indexers with various applications
+These are some of the apps that support automatic indexer sync with Prowlarr.
 
 - LazyLibrarian {#lazylibrarian}
   - [Refer to the Settings Page](/prowlarr/settings#applications)

@@ -72,7 +72,7 @@ Before writing, Lidarr reads the file's current tags and compares them against w
 | MusicBrainz Release Track Id | The track on the specific matched release |
 | MusicBrainz Release Country | Two-letter country code for the release |
 | MusicBrainz Release Status | Official, promotion, bootleg, etc. |
-| MusicBrainz Release Type | Album, single, EP, compilation, etc. |
+| MusicBrainz Release Type | The primary type in lowercase, for example `album`, `single`, or `ep`. Lidarr develop builds after v4.0.0.5292 appends lowercase secondary types except Studio, separated by semicolons (for example `album;live`). |
 | MusicBrainz Album Comment | Album disambiguation string, for example "remastered" |
 
 ## Cover art

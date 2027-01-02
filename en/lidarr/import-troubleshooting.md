@@ -90,6 +90,8 @@ Whether Lidarr allows fingerprinting depends on the **Allow Fingerprinting** set
 - `For new imports only` — fingerprint new downloads only (default on most installs).
 - `Always` — fingerprint even on library imports.
 
+In Lidarr develop builds after v4.0.0.5292, fingerprinting stops if your AcoustID user key is missing or rejected. Check **System → Status** for a warning. Add or update the key under [Settings → Media Management → Show Advanced](/lidarr/settings#file-management).
+
 Fingerprinting is slower than tag-based matching and hits an external service. If downloads consistently land in a state where fingerprinting runs but doesn't rescue them, the files likely don't exist in MusicBrainz at all. No fingerprint match is possible for a release that isn't in the database.
 
 ## When to intervene manually

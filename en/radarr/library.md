@@ -24,6 +24,7 @@ dateCreated: '2021-05-25T01:24:18.386Z'
 - Refresh & Scan - Refresh the currently viewed movie's metadata and rescan its folder
 - RSS Sync - Refresh the RSS feed from your Indexers and see if anything new has been posted to be grabbed
 - Search All / Search Filtered / Search Selected - Search all movies or selected movies in the current view
+  - In Radarr develop builds after v7.2.0.11156, these searches skip movies that already have a file unless the quality profile allows upgrades.
 - Manual Import (Movie Index) - Manually import a movie file for a movie you have added to Radarr from any folder that Radarr can access
   - Move Automatically -  Automatically attempt to match a file to a Movie in Radarr and import by moving it.
   - Interactive Import -  Review all files within the path and attempt to match to a Movie in Radarr allowing the user to review the results. Move or Copy/Hardlink is a selectable option in the bottom left corner.

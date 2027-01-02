@@ -50,6 +50,7 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `OidcClientSecret` | `AUTH` | `OIDCCLIENTSECRET` | `RADARR__AUTH__OIDCCLIENTSECRET` |
 | `OidcUserIdentifier` | `AUTH` | `OIDCUSERIDENTIFIER` | `RADARR__AUTH__OIDCUSERIDENTIFIER` |
 | `OidcScopes` | `AUTH` | `OIDCSCOPES` | `RADARR__AUTH__OIDCSCOPES` |
+| `OidcProviderName` | `AUTH` | `OIDCPROVIDERNAME` | `RADARR__AUTH__OIDCPROVIDERNAME` |
 | `LogLevel`               | `LOG`      | `LEVEL`              | `RADARR__LOG__LEVEL`              |
 | `FilterSentryEvents`     | `LOG`      | `FILTERSENTRYEVENTS` | `RADARR__LOG__FILTERSENTRYEVENTS` |
 | `LogRotate`              | `LOG`      | `ROTATE`             | `RADARR__LOG__ROTATE`             |
@@ -86,6 +87,8 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `Branch`                 | `UPDATE`   | `BRANCH`             | `RADARR__UPDATE__BRANCH`          |
 
 > `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, `OIDCSCOPES`, and `SSLKEYPATH` were added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918).
+>
+> Radarr v7.2.0.11156 (pre-release) adds `OIDCPROVIDERNAME` for the login button. It defaults to `OpenID Connect`.
 {.is-info}
 
 ## Usage Examples

@@ -56,6 +56,8 @@ This page is the disambiguation page for all "supported" wiki links (i.e. typica
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - Transmission {#transmission}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
+- Tribler {#triblerdownloadclient}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#download-clients)
 - Usenet Blackhole {#usenetblackhole}
   - [Refer to the Settings Page](/sonarr/settings#download-clients)
 - uTorrent {#utorrent}
@@ -190,6 +192,8 @@ These are no longer available in Sonarr.
 - IMDb Lists {#imdblistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
   - The IMDb import list was removed in Sonarr v5.0.0.2569 (pre-release) because IMDb changed how `ls`-number lists are served and the feature became defunct. Sonarr v4 still shows this option, but it will not function.
+- MDBList List {#mdblistimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
 - MyAnimeList {#myanimelistimport}
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Plex Watchlist {#pleximport}
@@ -201,6 +205,14 @@ These are no longer available in Sonarr.
   - [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Sonarr {#sonarrimport}
   - TRaSH has [a guide](https://trash-guides.info/Sonarr/Tips/Sync-2-radarr-sonarr/) for syncing two instances
+- TMDb Account {#tmdbaccountimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
+- TMDb Discover {#tmdbdiscoverimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
+- TMDb List {#tmdblistimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
+- TMDb Person {#tmdbpersonimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Trakt List {#traktlistimport}
   - Username - Ensure you enter the actual username of the user and not the user's name
   - List - Ensure you use the list name as presented in the list URL
@@ -208,6 +220,8 @@ These are no longer available in Sonarr.
     - Username: `some-user-name`
     - List: `trakt-list-name`
 - Trakt Popular List {#traktpopularimport}
+- Trakt Smart List {#traktsmartlistimport}
+  - Sonarr v5 (pre-release) only. [Refer to the Settings Page](/sonarr/settings#import-lists)
 - Trakt User {#traktuserimport}
 
 > Trakt lists should contain shows, not individual episodes. Sonarr will only match and add shows.

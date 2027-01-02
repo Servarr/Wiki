@@ -36,6 +36,7 @@ dateCreated: '2021-06-14T21:36:28.225Z'
       - [System Time is off by more than 1 day](#system-time-is-off-by-more-than-1-day)
       - [FPcalc is missing](#fpcalc-is-missing)
       - [FPcalc needs updating](#fpcalc-needs-updating)
+      - [AcoustID API key missing or rejected](#acoustid-api-key-missing-or-rejected)
       - [API Key is too short](#api-key-is-too-short)
       - [Package Maintainer Message](#package-maintainer-message)
       - [Plugins failed to load](#plugins-failed-to-load)
@@ -228,6 +229,11 @@ chmod +x /opt/Lidarr/fpcalc
 |   OpenSUSE    |  chromaprint-fpcalc  |
 |   Synology    |     chromaprint      |
 
+#### AcoustID API key missing or rejected
+
+- In Lidarr develop builds after v4.0.0.5292, a missing or rejected AcoustID user key disables fingerprinting. Lidarr skips this check if **Allow Fingerprinting** is **Never**.
+- Open [Settings → Media Management](/lidarr/settings#file-management) and select **Show Advanced**. Add or replace the **AcoustID API Key** with your [user key](https://acoustid.org/api-key), or select **Connect to AcoustID**.
+
 #### API Key is too short
 
 {#invalid-api-key}
@@ -253,8 +259,9 @@ chmod +x /opt/Lidarr/fpcalc
 
 {#allowed-hosts-not-configured}
 
-- Allowed Hosts is not configured, so Lidarr will accept requests for any hostname. Set [Allowed Hosts](/lidarr/settings#host) to a comma-separated list of the hostnames and IP addresses Lidarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Lidarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
-- This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
+- Lidarr warns when **Authentication Required** is set to anything other than **Enabled** and the host list is empty or contains a bare `*`. Either allows requests for any hostname. The check runs at startup and whenever you save the configuration.
+- Set [Allowed Hosts](/lidarr/settings#host) to a comma-separated list of hostnames or IP addresses. Use `*.example.com` for subdomains. You can save a blank list only when **Authentication Required** is **Enabled**.
+- In Lidarr v3.2.1.5196 and v4.0.0.5292 (pre-release), Lidarr ignores `0.0.0.0` and `[::]` in existing lists. If nothing remains, Lidarr accepts any hostname.
 
 ### Download Clients
 

@@ -55,10 +55,7 @@ Some indexers have special settings, but most are standard as shown.
 
 - Name - Select a name for this indexer. When it syncs to your apps, it will add `(Prowlarr)` behind it.
 - Enable - Check the box to enable this indexer.
-- Redirect - Check the box if a redirect is necessary. There are only a couple of indexers where this is required to avoid being banned. If enabled, this will pass the grab link directly to the application rather than proxying it via Prowlarr.
-
-> Redirect is typically only needed for a handful of very specific indexers
-
+- Redirect - Prowlarr always redirects Usenet downloads to the indexer. For torrent indexers that support redirects, check this box to let the app download directly from the indexer.
 - Sync Profile - Select your Sync Profile here. These can be created in [`Settings` => `Apps`](/prowlarr/settings#applications). The Standard default, profile already exists, and looks like this:
 
 > You can have different settings per app by creating multiple instances of the indexer
@@ -116,7 +113,7 @@ When you add an app, you will need to enter values in the pop-up screen:
 > `Full Sync` means Prowlarr will override most settings including user selected categories configurable in Prowlarr. However, non-Prowlarr managed settings will not be touched. However, [just about every other factor of changes](/prowlarr/faq#what-arr-indexer-settings-are-compared-for-app-full-sync) will trigger a sync and overwrite the corresponding settings in \*Arr
 {.is-warning}
 
-- Tags - If you have added a tag to your indexer during setup, only indexers with this tag will be used for this program entry.
+- Tags - Leave this blank to sync both tagged and untagged indexers. If you add tags, only indexers that share at least one tag with this app can sync.
 - Prowlarr Server - Enter the Prowlarr server URL (including http, port, and baseurl if needed) as the app would access it here.
 
 > Note that if you're using a reverse proxy, you need to add the URL Base to this! If you do not, then when the indexers sync they will be broken, and if you've selected Add and Remove Only, it will not get fixed when you edit it!

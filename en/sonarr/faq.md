@@ -148,9 +148,10 @@ chmod -R u=rwX,go=rX *
 
 {#help-i-have-forgotten-my-password}
 
-> Authentication is now mandatory in v4 of Sonarr and the `AuthenticationMethod` type `None` is no longer valid - please see this [v4 FAQ - Forced Authentication](/sonarr/faq-v4#forced-authentication) {.is-info}
+> In Sonarr v5 (pre-release), use the [password reset instructions](/sonarr/faq-v5#i-forgot-my-password-how-do-i-reset-it) for Forms authentication. Removing `AuthenticationMethod` from `config.xml` defaults to Forms and does not reset your password.
+{.is-info}
 
-To disable authentication (to reset your forgotten username or password) you will need need to edit `config.xml` which will be inside the [Sonarr Appdata Directory](/sonarr/appdata-directory)
+**Sonarr v4 only** - To reset your username or password, edit `config.xml` in the [Sonarr Appdata Directory](/sonarr/appdata-directory). See [Forced Authentication](/sonarr/faq-v4#forced-authentication).
 
 1. Stop Sonarr
 1. Open config.xml in a text editor
@@ -285,10 +286,10 @@ If you have adjusted your Series Name format after Sonarr has already created so
 1. Under the Updates section change the branch name to `main` or `develop`
 1. Save
 
-*This will not install the bits from that branch immediately, it will happen during the next update.*
+Changing branches does not install an update immediately. For a major version upgrade on a native install, select the update manually under System => Updates.
 
 - main - ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) - (Default/Stable): This has been tested by users on nightly (`develop`) branch and it's not known to have any major issues. This branch should be used by the majority of users. On GitHub, this is the `main` branch.
-- develop - ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) -  (Beta/Unstable) : This is the bleeding edge. It is released as soon as code is committed and passes all automated tests. This build may have not been used by us or other users yet. There is no guarantee that it will even run in some cases. This branch is only recommended for advanced users. Issues and self investigation are expected in this branch. **Use this branch only if you know what you are doing and are willing to get your hands dirty to recover a failed update.** This version is updated immediately.
+- develop - ![Current v5 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v5-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) - Sonarr v5 (pre-release). These nightly builds can be unstable and are recommended only for advanced users.
 
 > **Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
 {.is-danger}
@@ -301,7 +302,7 @@ If you have adjusted your Series Name format after Sonarr has already created so
 
 - Note: If your install is through Docker append `:release`, `:latest`, `:nightly`, or `:develop` to the end of your container tag depending on who makes your builds.
 
-|                                                                    | `main` (v4 stable) ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) | `develop` (v4 beta) ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) |
+|                                                                    | `main` (v4 stable) ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) | `develop` (v5 pre-release) ![Current v5 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v5-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [hotio](https://hotio.dev/containers/sonarr)                       | `release`                                                                                                                                                                                                   | `nightly`                                                                                                                                                                                                            |
 | [LinuxServer.io](https://docs.linuxserver.io/images/docker-sonarr) | `latest`                                                                                                                                                                                                    | `develop`                                                                                                                                                                                                            |
@@ -400,9 +401,9 @@ Some examples of other shows that commonly have issues, most of which may be res
 There can be multiple reasons why Sonarr is not able to find or import episodes for a particular series, and there are two methods for "correcting" these failures.
 
 - Sonarr tries to search first using TVDBid or IMDBid, if your indexer supports those kinds of searches. If there are no results, or you have no indexers which support ID-based searches, Sonarr falls back to searching text-based titles.
-- Sonarr does not use aliases nor translations (i.e. any foreign language titles) from TVDb.
+- For text searches on indexers, Sonarr uses the series title and applicable scene mappings. It does not search every TVDb translation.
 - The text-based search must match exactly. This includes the year, if a year is required (listed on TVDB with a year after the series title).
-- The text-based search is *only* for the English translation of the series title from TVDB. Other languages are not searched.
+- Sonarr v4 uses the English series title from TVDb. In Sonarr v5 (pre-release), [Preferred Metadata Language](/sonarr/settings#metadata) sets the default language for finding and adding series.
 - The site <https://thexem.info> is used to correct scene/episode mappings, and also to add aliases to be searched for series or season names. Note that this is primarily for Anime only. Please check this site for corrections if you have a mismatch between season/episode results and the ones you expect. There is a #xem channel on Discord to talk about changes to the site. Xem is the *only* way to fix Japanese Anime aliases. Additional information on XEM's usage can be found in the faq entry [How Sonarr Handles scene numbering issues](#how-sonarr-handles-scene-numbering-issues)
 - The Scene Mapping Table is what is primarily to be used for series aliases for non-Anime series only. This table is manual. Please search first to be sure your request has not been made, and provide a release name example with your request. [This](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0) is the current list of previous requests for your review. [This](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform) is the form for requesting new mappings. Requests to this table are added manually by devs, and can take up to 2 weeks to take effect. *Please remember that all aliases must be searched by all Sonarr users for every episode/season search, which can dramatically increase search times and API hits.*
 - We are aware that some series are just plain difficult. You may also wish to review the [FAQ Entry for Problematic Shows and Release Group vs. TVDb numbering issues](#how-does-sonarr-handle-scene-numbering-issues-american-dad-etc).
@@ -416,7 +417,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 - Sonarr's Skyhook has a much smaller few hour cache on top of that.
 - Additionally, Sonarr only runs the Refresh Series task every 12 hours. This task can be manually ran from System => Tasks; "Update All" from the Series Index, or manually ran for a specific series on that series's page.
 - Therefore for a change on TVDb to get into Sonarr automatically it will typically take between 3 and 19 hours (3 + 1 + 3 + 12)
-- Episode titles in English are the only titles synced. If there is no English translation, then the episode title will be TBA.
+- Sonarr v4 syncs English episode titles and shows TBA when the title is missing. Sonarr v5 (pre-release) requests episode titles in the metadata language selected for the series.
 
 {#missing-episodes}
 
@@ -427,7 +428,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 {#why-can-i-not-add-a-new-series}
 
 - In the event that TheTVDb is unavailable Sonarr is unable to get search results and you will be unable to add any new series by searching. You may be able to add a new series by the TVDbID if you know what it is, the UI explains how to add it by an ID.
-- Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title. If no English title exists for that series on TheTVDb it will need to be added and then [one will need to wait for TVDb's cache to clear](#tvdb).
+- In Sonarr v4, check that the series has an English title on TVDb. After adding a title, [wait for TVDb’s cache to clear](#tvdb).
 - The show must be a TV Series, and not a movie. It must also exist on TVDb. If it is on IMDB, TMDB, or anywhere else, but not on TVDb you cannot add the show.
 - The series must exist on TVDb
 - Certain series may actually be considered continuations are and seasons in their primary series.
@@ -438,7 +439,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 
 {#why-cant-i-add-a-new-series-when-i-know-the-tvdb-id}
 
-- Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title then the series will not be found. If no English title exists for that series on TheTVDb it will need to be added (if available).
+- In Sonarr v4, check that the series has an English title on TVDb. Sonarr v5 (pre-release) uses your preferred metadata language even for TVDb ID searches.
 - Check the URL / series - Sonarr does not support movies; use [Radarr](/radarr) for movies
 
 ## Title Slug in Use

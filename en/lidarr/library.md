@@ -118,11 +118,13 @@ When a metadata refresh adds a monitored album to an artist that's already in yo
 
 - The artist is monitored.
 - **Monitor New Items** monitored the album.
-- The album's release date falls within the last 180 days.
+- The album has a release date no more than one day ahead of the current UTC time.
 
-Lidarr doesn't search for a newly found album that's older than 180 days, has no release date, or isn't out yet. An older album stays monitored and missing until you search for it from the album's page or from **Wanted → Missing**. An album that isn't out yet gets picked up from the RSS feed after its release.
+Lidarr v3.1.6.5079 (stable) has no cutoff for older albums. In v3.2.1.5196 and v4.0.0.5292 (pre-release), the search window runs from 180 days ago through one day ahead. You can search for older albums from the album's page or **Wanted → Missing**.
 
-The 180-day limit applies from Lidarr 3.2.1.5196. Earlier versions searched for every newly found album that was already out, so an artist merge in MusicBrainz could start searches for a whole back catalog.
+# Statistics
+
+In Lidarr develop builds after v4.0.0.5292, select **Statistics** in the sidebar to see artist, album, and track counts and disk usage. To retrieve these library statistics as JSON, use `GET /api/v1/statistics`.
 
 # Library Import
 

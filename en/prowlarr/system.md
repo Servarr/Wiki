@@ -188,8 +188,8 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 #### Download clients are unavailable due to failures
 
-- One or more of your download clients is not responding to requests made by Prowlarr. Therefore Prowlarr has decided to temporarily stop querying the download client on its normal cycle. However, Prowlarr will continue to attempt to send downloads to the client, but will in all likelihood fail.
-- You should inspect System=>Logs to see what the reason is for the failures.
+- Prowlarr has temporarily blocked one or more download clients after failures. Automatic selection prefers unblocked clients. If all available clients for the protocol are blocked, Prowlarr retries a blocked client.
+- Check System => Events or System => Log Files for the cause.
 - If you no longer use this download client, disable it in Prowlarr to prevent the errors.
 
 ### Indexers
@@ -226,7 +226,8 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 #### Indexers are unavailable due to failures
 
-- (An) Error(s) occur(s) while Prowlarr tried to use one of your indexers. To limit retries, Prowlarr will not use the indexer for an increasing amount of time (up to 24h).
+- After repeated failures, Prowlarr waits longer between attempts to use the indexer, up to 24 hours.
+- On `develop`, if the indexer returns HTTP 429 with a nonzero `Retry-After` delay, Prowlarr waits exactly that long. This delay can exceed 24 hours.
 - Check Events and filter for Warnings to get a quick idea of what issues have occurred historically
 - This mechanism is triggered if Prowlarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error causes the problem.
 - You can prevent the warning by disabling the affected indexer.
@@ -264,7 +265,7 @@ If Prowlarr is not running on the same machine as your reverse proxy. Replace 12
 
 #### Applications are unavailable due to failures
 
-- (An) Error(s) occur(s) while Prowlarr tried to use one of your applications. To limit retries, Prowlarr will not use the application for an increasing amount of time (up to 24h).
+- After repeated failures, Prowlarr waits longer between attempts to sync with the application, up to one hour.
 - This mechanism is triggered if Prowlarr was unable to get a response from the application (could be dns, connection, authentication, or application issue). Please inspect the logs to determine what kind of error causes the problem.
 - Check Events and filter for Warnings to get a quick idea of what issues have occurred historically
 - Prowlarr will be unable to sync to the application and it is more than likely the application will be unable to use Prowlarr's indexers.
@@ -389,9 +390,10 @@ On the top row there are several options to allow you to control your log files.
 - Delete - This will clear all logs allowing you to start from fresh
 - File Name - This will display the file name associated with the log
 - Last Write Time - This is the local time that this particular log file was written to.
-  - Prowlarr uses rolling log files limited to 1MB each by default (see Log Size Limit). The current log file is always prowlarr.txt, for the the other files prowlarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
-  - When Debug log level is enabled, additional prowlarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
-  - When Trace log level is enabled, additional prowlarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
+  - By default, Prowlarr rotates each log at 1 MB (see Log Size Limit). For each log, it keeps the current file and up to 50 archives. Set `LogRotate` in `config.xml` to change the archive limit.
+  - The current log is `prowlarr.txt`. The newest archive is `prowlarr.0.txt`, and higher numbers indicate older archives. This log contains `fatal`, `error`, `warn`, and `info` entries.
+  - When Debug logging is enabled, `prowlarr.debug.txt` contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
+  - When Trace logging is enabled, `prowlarr.trace.txt` contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
 
 # Health checks not present in current releases
 

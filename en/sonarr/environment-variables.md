@@ -52,6 +52,7 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 | `OidcClientSecret` | `AUTH` | `OIDCCLIENTSECRET` | `SONARR__AUTH__OIDCCLIENTSECRET` |
 | `OidcUserIdentifier` | `AUTH` | `OIDCUSERIDENTIFIER` | `SONARR__AUTH__OIDCUSERIDENTIFIER` |
 | `OidcScopes` | `AUTH` | `OIDCSCOPES` | `SONARR__AUTH__OIDCSCOPES` |
+| `OidcProviderName` | `AUTH` | `OIDCPROVIDERNAME` | `SONARR__AUTH__OIDCPROVIDERNAME` |
 | `InitialUsername` | `AUTH` | `INITIALUSERNAME` | `SONARR__AUTH__INITIALUSERNAME` |
 | `InitialPassword` | `AUTH` | `INITIALPASSWORD` | `SONARR__AUTH__INITIALPASSWORD` |
 | `ResetToken` | `AUTH` | `RESETTOKEN` | `SONARR__AUTH__RESETTOKEN` |
@@ -93,6 +94,7 @@ The config namespaces are shared between all Servarr apps and correspond to the 
 > These variables were added in Sonarr v5.0.0.2569 (pre-release). Sonarr v4 ignores them:
 >
 > - `OIDCAUTHORITY`, `OIDCCLIENTID`, `OIDCCLIENTSECRET`, `OIDCUSERIDENTIFIER`, and `OIDCSCOPES` configure OpenID Connect sign-in.
+> - `OIDCPROVIDERNAME` sets the provider name on the login button. The default is `OpenID Connect`.
 > - `INITIALUSERNAME` and `INITIALPASSWORD` set the first user when Sonarr creates it on a fresh install with Forms authentication. When the password is blank, Sonarr generates one and writes it to the log.
 > - `RESETTOKEN` sets a password reset token. Remove it once you no longer need it; see [Password Reset Token](/sonarr/system#password-reset-token).
 > - `PROFILERENABLED` and `PROFILERPOSITION` control the built-in profiler overlay.

@@ -148,7 +148,7 @@ All programs you can add are listed. You should only add programs you currently 
 > `Full Sync` means Prowlarr will override most settings including user selected categories configurable in Prowlarr. However, non-Prowlarr managed settings will not be touched. However, [just about every other factor of changes](/prowlarr/faq#what-arr-indexer-settings-are-compared-for-app-full-sync) will trigger a sync and overwrite the corresponding settings in \*Arr
 {.is-warning}
 
-- Tags - If you have added a tag to your indexer during setup, only indexers with this tag will be used for this program entry.
+- Tags - Leave this blank to sync both tagged and untagged indexers. If you add tags, only indexers that share at least one tag with this app can sync.
 - Prowlarr Server - Enter the Prowlarr server URL (including http, port, and baseurl if needed) as the app would access it here.
 
 > Note that if you're using a reverse proxy, you need to add the URL Base to this! If you do not, then when the indexers sync they will be broken, and if you've selected Add and Remove Only, it will not get fixed when you edit it!{.is-info}
@@ -302,7 +302,7 @@ Click on `Settings` => `General`.
   - None - Cannot be selected. [Authentication is mandatory](/prowlarr/faq#forced-authentication)
   - Basic (Browser pop-up) - Removed in Prowlarr v2.0.0.5094 (pre-release; stable since v2.0.5.5160). An existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
   - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Prowlarr
-  - External - Not shown in the UI. Set it in the config file. External authentication is handled by a reverse proxy. Prowlarr will trust authentication headers passed by the proxy.
+  - External - Not shown in the UI. Set it in the config file. Prowlarr allows anonymous access to the web UI without checking proxy authentication headers. Configure your reverse proxy to authenticate users and block direct access to the web UI.
 - Authentication Required - Controls which requests require authentication
   - Enabled - All requests require authentication
   - Disabled for Local Addresses - Requests from local network addresses bypass authentication; all remote requests still require authentication

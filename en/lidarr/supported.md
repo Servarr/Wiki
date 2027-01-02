@@ -193,7 +193,7 @@ This page is the disambiguation target for all **More Info** links in the Lidarr
 - Last.fm Tag {#lastfmtag}
   - Import artists via a Last.fm genre or style tag.
 - Last.fm User {#lastfmuser}
-  - Import artists from a Last.fm user's listening history or loved tracks.
+  - Import a Last.fm user's **Top Artists** or **Top Albums**.
 - Lidarr {#lidarrimport}
   - Sync monitored artists from another Lidarr instance.
 - Lidarr Lists {#lidarrlists}

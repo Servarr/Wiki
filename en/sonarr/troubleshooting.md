@@ -719,7 +719,9 @@ Logs will show something similar to
 
 The series/season/episode(s) is(are) not monitored. Check the monitoring status of the Series, Season, and Episode(s).
 
-> Season Packs will only be grabbed if all episodes in the season are monitored and the season pack upgrades all existing episodes or all episodes are missing.
+> For monitored-only searches, every episode in a season pack must be monitored. In Sonarr v4, the pack must upgrade every episode you already have.
+>
+> In Sonarr v5 (pre-release), go to Settings => Media Management => Importing => Allow Season Pack Upgrades. Missing episodes count as upgrades. **All** (default) requires an upgrade for every episode, **Any** requires at least one, and **Threshold** requires at least the percentage you set.
 {.is-info}
 
 ### Query Successful - No Results Returned

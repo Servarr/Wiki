@@ -58,7 +58,7 @@ You can bulk grab results at once by checking the select boxes on the left side 
 
 > Be sure to pass `X-Api-Key` with the API Key as a header {.is-info}
 
-- `http://{prowlarrhost}:{prowlarrport}/{baseurl}/{indexerid}/api?t=search&q={term}&apikey={yourkey}&cat={comma separated list}`
+- `http://{prowlarrhost}:{prowlarrport}/{baseurl}/{indexerid}/api?t=search&q={term}&cat={comma separated list}`
   - e.g. `http://192.168.1.100:9696/{indexerid}/api?t=search&q=mike&cat=5000,2000`
 
 ## Search Feed
@@ -66,18 +66,17 @@ You can bulk grab results at once by checking the select boxes on the left side 
 > The Search Feed needs the API Key, sent in an `X-Api-Key` header or as a query parameter
 {.is-info}
 
-- `http://{prowlarrhost}:{prowlarrport}/{baseurl}/api/v1/search?query={encoded term}&indexerIds={comma separated list}&categories={cat}&categories={other-cat}&type={searchtype}`
+- `http://{prowlarrhost}:{prowlarrport}/{baseurl}/api/v1/search?query={encoded term}&indexerIds={id}&indexerIds={other-id}&categories={cat}&categories={other-cat}&type={searchtype}`
   - e.g. `http://192.168.1.100/prowlarr/api/v1/search?query=black%20hawk%20down&indexerIds=-1&categories=2000&type=search`
   - e.g. `http://192.168.1.100/prowlarr/api/v1/search?query=%7BTvdbId%3A71663%7D%20%7BSeason%3A32%7D&categories=5000&type=tvsearch`
 
 Parameters
 
 - `query` - URL Encoded Search String
-- `indexerIds` - comma separated list of Indexer ID
+- `indexerIds` - Repeat the parameter for each indexer, e.g. `indexerIds=1&indexerIds=2`.
   - Leave parameter off the url for all indexers
   - `-2` is all torrents
   - `-1` is all usenet
-  - Indexer Ids
 - `categories` - add a new parameter-value pair for each category to search
   - leave off parameter for all
 - `type` - the search type to perform
