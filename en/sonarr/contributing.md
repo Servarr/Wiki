@@ -29,7 +29,7 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 
 ## Tools required
 
-- Visual Studio 2022 or higher is recommended (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
+- Visual Studio 2022 or higher is recommended for Sonarr v4, and Visual Studio 2026 (18.0) or higher for Sonarr v5, which targets .NET 10 (<https://www.visualstudio.com/vs/>). The community version is free and works (<https://www.visualstudio.com/downloads/>).
 
 > VS 2022 V17.0 or higher is recommended as it includes the .NET6 SDK (Sonarr v5 needs the .NET10 SDK)
 {.is-info}
@@ -38,6 +38,7 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 - [Git](https://git-scm.com/downloads)
 - The [Node.js](https://nodejs.org/) runtime is required. The following versions are supported:
   - **20** (any minor or patch version within this)
+  - Sonarr v5 uses **24** (pre-release)
 {.grid-list}
 
 > The Application will **NOT** run on older versions such as `18.x`, `16.x` or any version below 20.0! Due to a dependency issue, it will also not run on `21.x` and is untested on other versions.
@@ -200,4 +201,3 @@ import translate from 'Utilities/String/translate';
   {translate('UnableToAddANewIndexerPleaseTryAgain')}
 </div>
 ```
-

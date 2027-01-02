@@ -102,7 +102,9 @@ If you notice this pattern for a specific artist, spot-check their MusicBrainz d
 
 ## An artist or album vanishes with "not found in metadata and is being deleted"
 
-This warning means exactly what it says, and it isn't limited to the database entry. When a scheduled or manual refresh asks the metadata server for an artist or album and gets nothing back, Lidarr deletes that entity from its library, including the track files on disk. Files go to the [Recycle Bin](/lidarr/settings#recycling-bin) if you have one configured; otherwise they're deleted permanently.
+This warning means what it says. When a scheduled or manual refresh asks the metadata server for an artist or album and gets nothing back, Lidarr removes it from the library if it has no track files. An album you added yourself is also kept. When Lidarr removes an artist this way, it deletes the artist folder, including any files in it that Lidarr doesn't track. Those files go to the [Recycle Bin](/lidarr/settings#recycling-bin) if you have one configured; otherwise they're deleted permanently.
+
+An artist or album that has track files stays in the library, and Lidarr logs that it `was not found, it may have been removed from Metadata sources.`
 
 The trigger is upstream, not a Lidarr bug: the artist or release group is no longer resolvable at the metadata server, most commonly because it was merged, split, or deleted on MusicBrainz itself. It can also fire on a transient metadata-server hiccup, which is why keeping the Recycle Bin enabled matters here specifically, it's the only safety net if a temporary lookup failure triggers this on something you didn't actually want removed.
 
@@ -135,11 +137,11 @@ The Servarr metadata server occasionally holds onto stale data past the normal r
 > **Release ID vs. Release Group ID.** MusicBrainz has two IDs that look similar but point to different things. The *release group* is the album (for example, *Kid A*); the *release* is a specific pressing of it (for example, the 2000 UK CD vs. the 2017 remaster). Lidarr treats albums as release groups — so the ID you want for `!refresh album/…` is the one shown on the MusicBrainz **release group** page, not the individual release page.
 {.is-warning}
 
-## About the refresh releases task
+## About the Refresh Artist task
 
 {#refresh-releases-task}
 
-Refresh Releases is the task that keeps Lidarr's local view of metadata in sync with the metadata server. You can't disable it, and you shouldn't try through database edits or other workarounds. Lidarr relies on it to catch upstream corrections (ID changes, alt titles, ratings, summaries, translations) that affect matching and organisation.
+**Refresh Artist** is the task that keeps Lidarr's local view of metadata in sync with the metadata server. You can't disable it, and you shouldn't try through database edits or other workarounds. Lidarr relies on it to catch upstream corrections (ID changes, alt titles, ratings, summaries, translations) that affect matching and organisation.
 
 If the refresh is causing heavy disk I/O, the setting to look at is **Rescan Artist Folder after Refresh**:
 
@@ -181,7 +183,7 @@ All edits go through a review window: allow a few days for the change to become 
 
 [Picard](https://picard.musicbrainz.org/) is a tagging application that reads files, identifies releases, and tags against MusicBrainz IDs. For users already tagging a library, Picard is the right tool to keep files in sync with MusicBrainz once the data there is correct. Clean tags also improve matching on import (see [Importing an Existing Library](/lidarr/importing-existing-library#tagging)).
 
-Lidarr can also write these fields itself once a file is in the library. See the [Audio Tags Reference](/lidarr/audio-tags-reference) for the full field list and the [Write Metadata to Audio Files](/lidarr/settings#write-metadata-to-audio-files) setting to enable it.
+Lidarr can also write these fields itself once a file is in the library. See the [Audio Tags Reference](/lidarr/lidarr-tag-reference) for the full field list and the [Write Metadata to Audio Files](/lidarr/settings#write-metadata-to-audio-files) setting to enable it.
 
 Picard is a *tagging* tool. For adding or editing releases at MusicBrainz, reach for Harmony or the web editor instead.
 
@@ -237,4 +239,3 @@ To add a Spotify relationship on MusicBrainz, open the release and go to **Edit*
 - [Harmony](https://harmony.pulsewidth.org.uk/) — recommended tool for importing releases into MusicBrainz
 - [MusicBrainz Userscripts](https://musicbrainz.org/doc/Guides/Userscripts) — browser userscripts for MusicBrainz editing (watch the album-type caveat above)
 - [Servarr Discord](https://lidarr.audio/discord) — where cache-bust reque
-

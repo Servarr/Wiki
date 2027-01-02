@@ -28,6 +28,7 @@ dateCreated: '2022-05-06T13:45:19.731Z'
 {.is-danger}
 
 - The Servarr Team now creates and maintains Synology Packages
+- The newest package release is [v78 (July 2022)](https://github.com/Servarr/spksrc/releases). It ships Lidarr 1.0.2, Prowlarr 0.4.2, Radarr 4.1.0, Readarr 0.1.1, and Sonarr 3.0.8
 - Installation instructions are noted below for the specific DSM versions
 
 > Generally the existing SynoCommunity versions are not compatible with the Servarr versions without some hoop jumping. This means it would be required to delete the old package after doing a [backup of your database *the link is for a Radarr example, but the instructions/concepts are the same*](/radarr/faq#how-do-i-backuprestore-radarr). Which can be done through the web interface of the \*Arr app.
@@ -99,4 +100,3 @@ sudo chown root:root /volume1/@appstore/bubblewrap/bin/bwrap
 ```bash
 chmod u+s /volume1/@appstore/bubblewrap/bin/bwrap
 ```
-

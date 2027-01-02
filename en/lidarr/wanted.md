@@ -22,7 +22,7 @@ The Wanted section has two tabs, **Missing** and **Cutoff Unmet**, covering albu
 
 # Missing
 
-The Missing tab lists every monitored album that has no files on disk. Albums appear here once their release date has passed and Lidarr hasn't been able to find or import them.
+The Missing tab lists every monitored album that's missing at least one track file. Albums appear here once their release date has passed.
 
 ## Toolbar actions
 
@@ -78,4 +78,3 @@ Each row has two action icons on the right:
 | Columns | (see below) | Choose which columns are visible and their display order. |
 
 Available columns: Artist Name, Album Title, Album Type, Release Date, Last Searched, Actions.
-

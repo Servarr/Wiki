@@ -34,7 +34,7 @@ The toolbar's **View** toggle switches between four display modes:
 
 The toolbar above the artist list contains the following actions:
 
-- **Update All** / **Update Filtered** / **Update Selected**: refreshes metadata for all artists, the current filtered view, or only the selected artists from the Servarr metadata server and rescans their folders.
+- **Update All** / **Update Filtered** / **Update Selected**: refreshes metadata for all artists, the current filtered view, or only the selected artists from the Servarr metadata server. It also rescans files, unless **Rescan Artist Folder after Refresh** is set to **Never**.
 - **RSS Sync**: polls your configured indexers' RSS feeds immediately, rather than waiting for the next scheduled sync.
 - **Select Artists**: enters select mode, showing a footer with bulk-action buttons (Edit, Rename Files, Write Metadata Tags, Set App Tags, Update Monitoring, Delete) that apply to the artists you select.
 - **Options**: shows or hides columns in Table view and adjusts poster/banner/overview size in the grid views.
@@ -83,14 +83,14 @@ When adding an artist you will set:
 | Option | Sets monitored to true for |
 |---|---|
 | **All Albums** | Every album. |
-| **Future Albums** | Albums with no file that have a release date in the future. Already-released albums, with or without a file, are unmonitored. |
-| **Missing Albums** | Albums with no file, whether already released or upcoming. |
+| **Future Albums** | No albums. Albums with a file and released albums are unmonitored. Unreleased albums with no file keep their current setting. |
+| **Missing Albums** | Released albums with no file. Albums with a file are unmonitored. Upcoming albums keep their current setting. |
 | **Existing Albums** | Albums that already have a file. |
 | **First Album** | Only the album with the earliest release date. |
 | **Latest Album** | Only the album with the most recent release date. |
 | **None** | Nothing. |
 
-> The in-app tooltip for **Existing Albums** currently reads "Monitor albums that have files or have not released yet," which duplicates the **Missing Albums** wording and doesn't match what the option does. Based on `AlbumMonitoredService.cs`, **Existing Albums** monitors only albums that already have a file.
+> The in-app tooltip for **Existing Albums** reads "Monitor albums that have files or have not released yet." The option monitors albums that have a file and unmonitors released albums that have none. Upcoming albums keep their current setting.
 {.is-warning}
 
 ## Monitor New Items
@@ -118,17 +118,19 @@ When a metadata refresh adds a monitored album to an artist that's already in yo
 
 - The artist is monitored.
 - **Monitor New Items** monitored the album.
-- The album's release date falls within the last 180 days.
+- The album has a release date no more than one day ahead of the current UTC time.
 
-Lidarr doesn't search for a newly found album that's older than 180 days, has no release date, or isn't out yet. An older album stays monitored and missing until you search for it from the album's page or from **Wanted → Missing**. An album that isn't out yet gets picked up from the RSS feed after its release.
+Lidarr v3.1.6.5079 (stable) has no cutoff for older albums. In v3.2.1.5196 and v4.0.0.5292 (pre-release), the search window runs from 180 days ago through one day ahead. You can search for older albums from the album's page or **Wanted → Missing**.
 
-The 180-day limit applies from Lidarr 3.2.1.5196. Earlier versions searched for every newly found album that was already out, so an artist merge in MusicBrainz could start searches for a whole back catalog.
+# Statistics
+
+In Lidarr develop builds after v4.0.0.5292, select **Statistics** in the sidebar to see artist, album, and track counts and disk usage. To retrieve these library statistics as JSON, use `GET /api/v1/statistics`.
 
 # Library Import
 
-Library Import is for bringing an existing organised music collection into Lidarr. It scans a root folder, matches what it finds to MusicBrainz release groups, and imports matched files into Lidarr's library without moving or copying them.
+Lidarr has no separate Library Import page. To bring in an existing organised music collection, add its folder as a root folder under **Settings → Media Management**. Lidarr scans it, matches what it finds to MusicBrainz release groups, and imports matched files into Lidarr's library without moving or copying them.
 
 See [Importing an Existing Library](/lidarr/importing-existing-library) for the full walkthrough, including how to prepare your files, what the matching thresholds are, and what to do when files don't match automatically.
 
-> Library Import is for an already-organised library. To import files from a download folder, use **Manual Import** from the toolbar instead.
+> Adding a root folder is for an already-organised library. To import files from a download folder, use **Manual Import** on **Wanted → Missing** instead.
 {.is-info}

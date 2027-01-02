@@ -31,7 +31,7 @@ Lidarr writes script output to the log files:
 |---|---|---|
 | `stdout` | `Debug` | `config/logs/Lidarr.debug.txt` |
 | `stderr` | `Error` | `config/logs/Lidarr.txt` |
-| Script trigger | `Trace` | `config/logs/Lidarr.trace.txt` |
+| Script trigger | `Debug` | `config/logs/Lidarr.debug.txt` |
 
 Enable **Debug** or **Trace** logging in **Settings → General → Logging** to see script output in the log files.
 
@@ -49,7 +49,7 @@ Lidarr passes data to your script through environment variables. The variables a
 > **Variable names are lowercase.** The Lidarr source code defines these variables in Title_Case (for example, `Lidarr_EventType`), but Lidarr builds the environment variable list with .NET's `StringDictionary`, which lowercases every key before passing it to your script. The actual names your script receives are all lowercase, as shown in the tables below. Environment variable names are case-sensitive on Linux and macOS, so scripts on those platforms must use the lowercase form. Windows treats environment variable names as case-insensitive, but using the lowercase form keeps scripts portable across platforms.
 {.is-warning}
 
-> **On Download Failure and On Import Failure never fire for Custom Script.** Both checkboxes appear in **Settings → Connect** for every notification type, including Custom Script, but they're permanently disabled there. Custom Script is one of the few notification types that doesn't implement these two events at all, unlike Discord, Slack, Webhook, and most others. If you need a script to run on a failed download or a failed import, there's no event hook for it today; route those through a notification type that does support it (for example, a Webhook or Discord connection) instead.
+> **On Download Failure and On Import Failure never fire for Custom Script.** Both checkboxes appear in **Settings → Connect** for every notification type, including Custom Script, but they're permanently disabled there. Custom Script doesn't implement these two events at all, unlike Discord, Slack, Webhook, and most others. If you need a script to run on a failed download or a failed import, there's no event hook for it today; route those through a notification type that does support it (for example, a Webhook or Discord connection) instead.
 {.is-warning}
 
 ### Common variables (all events)
@@ -120,7 +120,7 @@ Fired after Lidarr has successfully imported a downloaded album into the library
 | `lidarr_deletedpaths` | Pipe-separated list of file paths deleted/replaced during upgrade |
 | `lidarr_deleteddateadded` | Pipe-separated list of date-added values for deleted files |
 
-> **Manual Import only fires this event when "Replace Existing Files" is checked.** The dialog's Replace Existing Files toggle is passed straight through as the flag that gates this event, so a Manual Import with that box unchecked (the common case for a first-time import with nothing to replace) completes successfully but never fires On Release Import or On Upgrade. If a script needs to react to every import including plain Manual Imports, use [On Track Retag](#track-retag) instead, provided **Write Tags** is enabled, since it fires for any tag write regardless of how the file arrived.
+> **Manual Import only fires this event when "Replace Existing Files" is selected.** The dialog's Replace Existing Files option is passed straight through as the flag that gates this event, so a Manual Import set to Combine With Existing Files (the common case for a first-time import with nothing to replace) completes successfully but never fires On Release Import or On Upgrade. If a script needs to react to every import including plain Manual Imports, use [On Track Retag](#track-retag) instead, provided **Tag Audio Files with Metadata** is set to one of the **All files** options, since it fires whenever Lidarr rewrites a file's tags.
 {.is-warning}
 
 ### Rename
@@ -329,7 +329,7 @@ fi
 
 WEBHOOK_URL="https://discord.com/api/webhooks/YOUR_WEBHOOK_URL"
 
-MESSAGE="**$lidarr_artist_name** - $lidarr_album_title imported ($lidarr_release_quality)"
+MESSAGE="**$lidarr_artist_name** - $lidarr_album_title imported"
 
 curl -s -X POST "$WEBHOOK_URL" \
     -H "Content-Type: application/json" \
@@ -348,7 +348,7 @@ if ($env:lidarr_eventtype -eq "Test") { exit 0 }
 if ($env:lidarr_eventtype -ne "AlbumDownload") { exit 0 }
 
 $webhookUrl = "https://discord.com/api/webhooks/YOUR_WEBHOOK_URL"
-$message    = "**$env:lidarr_artist_name** - $env:lidarr_album_title imported ($env:lidarr_release_quality)"
+$message    = "**$env:lidarr_artist_name** - $env:lidarr_album_title imported"
 
 $body = @{ content = $message } | ConvertTo-Json
 Invoke-RestMethod -Uri $webhookUrl -Method Post -ContentType "application/json" -Body $body
@@ -422,7 +422,7 @@ DIR=$(dirname "$lidarr_trackfile_path")
 beet --config="$BEETS_CONFIG" import --quiet "$DIR"
 ```
 
-> This registers on **On Track Retag** only, which requires **Write Tags** to stay enabled in Settings → Metadata. That's the opposite of [Beets Integration](/lidarr/beets-integration)'s import-script pattern, which assumes Lidarr's own tag writing is disabled.
+> This registers on **On Track Retag** only, which requires **Tag Audio Files with Metadata** to be set to something other than **Never** in Settings → Metadata. That's the opposite of [Beets Integration](/lidarr/beets-integration)'s import-script pattern, which assumes Lidarr's own tag writing is disabled.
 {.is-warning}
 
 ## External resources
@@ -433,4 +433,3 @@ beet --config="$BEETS_CONFIG" import --quiet "$DIR"
 
 - [Settings: Connect](/lidarr/settings#connections): where you register scripts in the Lidarr UI
 - [Beets Integration](/lidarr/beets-integration): using a custom script to invoke beets for tag enrichment, on import or on Lidarr's own retag schedule
-

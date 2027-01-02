@@ -21,7 +21,7 @@ dateCreated: '2021-06-20T19:13:01.108Z'
 Do you need help? That's okay, everyone needs help sometimes. You can get help on
 
 - [<i class="fab fa-discord"></i>&emsp;Discord *Official Sonarr Discord*](https://discord.sonarr.tv/)
-- [<i class="fab fa-reddit"></i>&emsp;Reddit *Official Sonarr Forums*](https://forums.sonarr.tv/)
+- [<i class="fab fa-wpforms"></i>&emsp;Forums *Official Sonarr Forums*](https://forums.sonarr.tv/)
 {.links-list}
 
 But before you go there and post, be sure your request for help is the best it can be. Clearly describe the problem and briefly describe your setup, including things like your OS/distribution, version of .NET, version of Sonarr, download client and its version. **If you are using [Docker](https://www.docker.com/) please run through [Docker Guide](/docker-guide) first as that will solve common and frequent path/permissions issues. Otherwise please have a [docker compose](/docker-guide#docker-compose) handy. [How to Generate a Docker Compose](https://trash-guides.info/compose)** Tell us about what you've tried already, what you've looked at. Use the [Logging and Log Files section](#logging-and-log-files) to turn your logging up to trace, recreate the issue, pastebin the relevant context and include a link to it in your post. Maybe even include some screen shots to highlight the issue.
@@ -50,7 +50,7 @@ To provide good and useful logs for sharing:
 {.is-warning}
 
 1. [Turn Logging up to Trace (Settings => General => Log Level or Edit The Config File)](#tracedebug-logs)
-2. [Clear Logs (System => Logs => Clear Logs or Delete all the Logs in the Log Folder)](#clearing-logs)
+2. [Clear Logs (System => Log Files => Clear or Delete all the Logs in the Log Folder)](#clearing-logs)
 3. Reproduce the Issue (Redo what is breaking things)
 4. [Open the trace log file (sonarr.trace.txt) via the UI or the log file](#standard-logs-location) on the filesystem and find the relevant context
 5. Copy a big chunk before the issue, the issue itself, and a big chunk after the issue.
@@ -71,7 +71,7 @@ To provide good and useful logs for sharing:
 - When using [0bin](https://0bin.net/), be sure to disable colorization and do not burn after reading.
 
 - Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use N++. You can use the Notepad++ "Find in Files" function to search old log files as needed.
-- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](/sonarr/appdata-directory) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/logs/*.trace*.txt`
+- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](/sonarr/appdata-directory) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/Sonarr/logs/*.trace*.txt`
 
 ```none
 
@@ -86,7 +86,7 @@ To provide good and useful logs for sharing:
 
 ## Standard Logs Location
 
-The log files are located in Sonarr's [Appdata Directory](/sonarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Logs => Files.
+The log files are located in Sonarr's [Appdata Directory](/sonarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
 > Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
 {.is-info}
@@ -115,11 +115,11 @@ If you're unable to access the UI to set the logging level you can do so by edit
 
 ## Clearing Logs
 
-You can clear log files and the logs database directly from the UI, under System => Logs => Files and System => Logs => Delete (Trash Can Icon)
+You can clear log files and the logs database directly from the UI, with the `Clear` button under System => Log Files and System => Events
 
 # Multiple Log Files
 
- Sonarr uses rolling log files limited to 1MB each. The current log file is always ,`sonarr.txt`, for the the other files `sonarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
+ Sonarr uses rolling log files limited to 1MB each by default. The current log file is always ,`sonarr.txt`, for the the other files `sonarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
 
 When Debug log level is enabled, additional `sonarr.debug.txt` rolling log files will be present. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a 40h period.
 
@@ -251,7 +251,7 @@ Thus `/volume3/data` does not exist within Sonarr's container or is not accessib
 - Generally, a remote path map is only required if your download client is on Linux when \*Arr is on Windows or vice versa. A remote path map is also possibly needed if mixing Docker and Native clients or if using a remote server.
 - A remote path map is a DUMB search/replace (where it finds the REMOTE value, replace it with LOCAL value for the specified Host).
 - If the error message about a bad path does not contain the REPLACED value, then the path mapping is not working as you expect.  The typical solution is to add and remove the mapping.
-- [See TRaSH's Tutorial for additional information regarding remote path mapping](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/)
+- [See TRaSH's Tutorial for additional information regarding remote path mapping](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/)
 
 > If both \*Arr and your Download Client are Docker Containers it is rare a remote path map is needed. It is suggested you [review the Docker Guide](/docker-guide) and/or [follow TRaSH's Tutorial](https://trash-guides.info/hardlinks)
 {.is-info}
@@ -352,7 +352,7 @@ This may also be due to the fact that the download never actually imports and th
 
 ### Usenet download misses import
 
-Sonarr only looks at the 60 most recent downloads in SABnzbd and NZBGet, so if you *keep* your history this means that during large queues with import issues, downloads can be silently missed and not imported. The best way to avoid that is to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling Remove under Completed and Failed Download Handler. In NZBGet, this will move items to the *hidden* history which is great. Unfortunately, SABnzbd does not have a similar feature. The best you can achieve there is to use the nzb backup folder.
+Sonarr only looks at the 60 most recent downloads in SABnzbd and NZBGet, so if you *keep* your history this means that during large queues with import issues, downloads can be silently missed and not imported. The best way to avoid that is to keep your history clear, so that any items that still appear need investigating. You can achieve this by enabling Remove Completed in the download client's settings in Sonarr. In NZBGet, this will move items to the *hidden* history which is great. Unfortunately, SABnzbd does not have a similar feature. The best you can achieve there is to use the nzb backup folder.
 
 ### Download client clearing items
 
@@ -362,7 +362,7 @@ For SABnzbd, this is handled with the History Retention setting.
 
 ### Download cannot be matched to a library item
 
-For various reasons, releases cannot be parsed once grabbed and sent to the download client. Activity => Options => Show Unknown (this is now enabled by default in recent builds) will display all items not otherwise ignored / already imported within \*Arr's download client category. These will typically need to be manually mapped and imported.
+For various reasons, releases cannot be parsed once grabbed and sent to the download client. Activity => Options => Show Unknown Series Items (this is now enabled by default in recent builds) will display all items not otherwise ignored / already imported within \*Arr's download client category. These will typically need to be manually mapped and imported.
 
 This can also occur if you have a release in your download client but that media item (movie/episode/book/song) does not exist in the application.
 
@@ -631,7 +631,7 @@ Most likely you're using a reverse proxy and you reverse proxy timeout is set to
   - [Health Checks (System => Status)](/sonarr/system#health)
     - [No indexers available with automatic search enabled, Sonarr will not provide any automatic search results](/sonarr/system#no-indexers-available-with-automatic-search-enabled-sonarr-will-not-provide-any-automatic-search-results)
     - [No indexers are enabled](/sonarr/system#no-indexers-are-enabled)
-    - [Enabled indexers do not support searching](/sonarr/system#enabled-indexers-do-not-support-searching)
+    - [All search-capable indexers are temporarily unavailable due to recent indexer errors](/sonarr/system#all-search-capable-indexers-are-temporarily-unavailable-due-to-recent-indexer-errors)
     - [No indexers available with Interactive Search Enabled](/sonarr/system#no-indexers-available-with-interactive-search-enabled)
     - [Indexers are unavailable due to failures](/sonarr/system#indexers-are-unavailable-due-to-failures)
   - Searching a Series Type of Anime and no anime categories are configured for your tracker(s). Indexers have [two different configurable category types](/sonarr/settings#indexers).
@@ -719,12 +719,14 @@ Logs will show something similar to
 
 The series/season/episode(s) is(are) not monitored. Check the monitoring status of the Series, Season, and Episode(s).
 
-> Season Packs will only be grabbed if all episodes in the season are monitored and the season pack upgrades all existing episodes or all episodes are missing.
+> For monitored-only searches, every episode in a season pack must be monitored. In Sonarr v4, the pack must upgrade every episode you already have.
+>
+> In Sonarr v5 (pre-release), go to Settings => Media Management => Importing => Allow Season Pack Upgrades. Missing episodes count as upgrades. **All** (default) requires an upgrade for every episode, **Any** requires at least one, and **Threshold** requires at least the percentage you set.
 {.is-info}
 
 ### Query Successful - No Results Returned
 
-You receive a message similar to `Query successful, but no results were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
+You receive a message similar to `Query successful, but no results in the configured categories were returned from your indexer. This may be an issue with the indexer or your indexer category settings.`
 
 This is caused by your Indexer failing to return any results that are within the categories you configured for the Indexer.
 

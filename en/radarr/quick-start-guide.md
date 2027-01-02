@@ -82,7 +82,7 @@ First we’re going to take a look at the `Media Management` settings where we c
 
 ![Radarr-settings-mm-importing.png](/assets/radarr/Radarr-settings-mm-importing.png)
 
-1. *(Advanced Option) Enable `Use Hard links instead of Copy` more info how and why with examples [TRaSH's Hard links Guide](https://trash-guides.info/hardlinks).*
+1. *(Advanced Option) Enable `Use Hardlinks instead of Copy` more info how and why with examples [TRaSH's Hard links Guide](https://trash-guides.info/hardlinks).*
 1. *(Advanced Option) Import matching extra files (subtitles, nfo, etc) after importing a file.*
 
 ## File Management
@@ -185,7 +185,7 @@ Downloading and importing is where most people experience issues. From a high le
 - When the download is completed, Radarr will know the final file location as reported by your download client. This file location can be almost anywhere, as long as it is somewhere separate from your media folder and accessible by Radarr
 - Radarr will scan that completed file location for files that Radarr can use. It will parse the file name to match it against the requested media. If it can do that, it will rename the file according to your specifications, and move it to the specified media location.
 - Atomic Moves (instant moves) are enabled by default. The file system and mounts must be the same for your completed download directory and your media library. If the the atomic move fails or your setup does not support hard links and atomic moves then Radarr will fall back and copy the file then delete from the source which is IO intensive.
-- If the ["Completed Download Handling - Remove"](/radarr/settings#completed-download-handling) option is enabled in Radarr's settings leftover files from the download will be sent to your trash or recycling via a request to your client to delete/remove the release.
+- If the ["Remove Completed"](/radarr/settings#completed-download-handling) option is enabled in the download client's settings in Radarr leftover files from the download will be sent to your trash or recycling via a request to your client to delete/remove the release.
 
 ### BitTorrent
 
@@ -196,7 +196,7 @@ Downloading and importing is where most people experience issues. From a high le
 - Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
 - Completed downloads that are still seeding will have their files left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Radarr under the specific download client). When files are imported to your media folder Radarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.  Torrents that are paused and completed seeding will be atomic moved if hard links are supported or copy+delete if they are not.
 - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
-- If the ["Completed Download Handling - Remove"](/radarr/settings#completed-download-handling) option is enabled in Radarr's settings, Radarr will delete the torrent from your client and ask the client to remove the torrent data, but only if the client reports that seeding is complete and torrent is stopped (paused on completion).
+- If the ["Remove Completed"](/radarr/settings#completed-download-handling) option is enabled in the download client's settings in Radarr, Radarr will delete the torrent from your client and ask the client to remove the torrent data, but only if the client reports that seeding is complete and torrent is stopped (paused on completion).
 
 # How to import your existing organized media library
 
@@ -209,7 +209,7 @@ After setting up your profiles/quality sizes and added your indexers and downloa
 
 ![Radarr-movies.png](/assets/radarr/Radarr-movies.png)
 
-Select `Import Existing Movies` or select `Import` from the sidebar.
+Select `Import Existing Movies` or select `Library Import` from the sidebar.
 
 ## Import movies
 
@@ -228,7 +228,7 @@ Depending how well you got your existing movie folders named Radarr will try to 
 
     - None - Do not monitor the movie nor collection for new releases
     - Movie Only - Only Monitor the movie for new releases
-    - Movie & Collection - Monitor both the movie for new releases & add and monitor any movies in the movie's collection (if exists)
+    - Movie and Collection - Monitor both the movie for new releases & add and monitor any movies in the movie's collection (if exists)
 
 1. Availability - When will Radarr consider a movie is available.
 
@@ -279,7 +279,7 @@ Go to you movie overview
 
 `Movies`
 
-On the top click on `Movie Editor`
+On the top click on `Edit Movies`
 
 ![Radarr-movie-editor.png](/assets/radarr/Radarr-movie-editor.png)
 
@@ -289,7 +289,7 @@ After activating it you select the movie(s) from where you want to have the fold
 
 1. If you want all your movie folders renamed to your folder naming scheme you set earlier [movie naming section](#movie-naming).
 2. Select the movie(s) from where you want to have the folder(s) to be renamed.
-3. Choose the same `Root Folder`
+3. Click `Edit`, choose the same `Root Folder`, then click `Apply Changes`
 
 A new popup will be shown
 
@@ -325,7 +325,7 @@ When you see the movie you want click on it.
 1. Monitor - How you want the movie to be added to Radarr.
 
     - Movie Only  = Radarr will monitor the RSS feed for the movie in your library that you do not have (yet) or upgrade the existing movie to a better quality.
-    - Movie & Collection = Radarr will monitor the RSS feed for the movie in your library that you do not have (yet) or upgrade the existing movie to a better quality. It will also add all movies in this movie's collection (if any) with your selected settings.
+    - Movie and Collection = Radarr will monitor the RSS feed for the movie in your library that you do not have (yet) or upgrade the existing movie to a better quality. It will also add all movies in this movie's collection (if any) with your selected settings.
     - None = Radarr will not monitor the RSS feed, any upgrades or new movies will be ignored and have to be manually done.  All searches for unmonitored movies must be manually triggered searches or interactive searches.
 
 1. Availability - When Radarr shall consider a movie is available.
@@ -340,8 +340,7 @@ When you see the movie you want click on it.
 
 1. Quality Profile - Select your profile to use for this movie
 1. Tags - Here you can add certain tags for advanced usage.
-1. Search on Add - Make sure you enable this if you want Radarr search for the missing movie when added to Radarr [more info](/radarr/faq#how-does-radarr-find-movies)
+1. Start search for missing movie - Make sure you enable this if you want Radarr search for the missing movie when added to Radarr [more info](/radarr/faq#how-does-radarr-find-movies)
 1. Click on `Add Movie` to add the movie to Radarr.
 
     - If you get an error of "path is already configured" [see this FAQ entry](/radarr/faq#path-is-already-configured-for-an-existing-movie)
-

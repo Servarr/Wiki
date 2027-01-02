@@ -29,14 +29,14 @@ If you don't find your question here, the most common landing spots are [Metadat
 
 Lidarr doesn't search for files that are missing or haven't met quality goals on a schedule. Instead, it queries your indexers and trackers at a steady cadence for *all* newly posted releases, compares that feed with your monitored albums, and downloads matches. At an RSS interval of 15–60 minutes, this amounts to 24–100 queries per day and covers a library of any size. It only catches releases going forward from when you added them, though.
 
-For albums released in the past, use **Wanted → Missing** or **Wanted → Cutoff Unmet**, or click the search button on the album's page. Adding an album with the *Start search for missing album* checkbox ticked does the same thing at add-time.
+For albums released in the past, use **Wanted → Missing** or **Wanted → Cutoff Unmet**, or click the search button on the album's page. Adding an album with the **Start search for new album** checkbox ticked does the same thing at add-time.
 
 If Lidarr has been offline for a while, it pages back through each indexer to find the last release it processed. This only works if the indexer supports paging and the outage wasn't too long.
 
 **When Lidarr searches actively** (rather than watching the RSS feed passively):
 
 - User- or API-triggered search from the album/artist page, or from Wanted → Missing / Cutoff Unmet.
-- Adding an artist or album with *Add and Search*.
+- Adding an artist or album with **Start search for missing albums** or **Start search for new album** ticked.
 - Albums discovered during an artist metadata refresh, if Lidarr monitors them and they came out in the last 180 days. See [Automatic search for newly found albums](/lidarr/library#search-newly-found-albums).
 
 ### How do I update Lidarr
@@ -44,7 +44,7 @@ If Lidarr has been offline for a while, it pages back through each indexer to fi
 Lidarr runs on one of three release branches. Pick one under **Settings → General → Updates** (show advanced):
 
 - `master` — default, stable. Updates about monthly after testing in `develop` and `nightly`.
-- `develop` — beta. New features and fixes land here after `nightly`. Updates weekly or biweekly, tagged `pre-release` on GitHub. Plugin support is available on this branch and above (see [Plugins](/lidarr/plugins)).
+- `develop` — beta. New features and fixes land here after `nightly`. Updates weekly or biweekly, tagged `pre-release` on GitHub.
 - `nightly` — alpha. Builds on every commit that passes CI. Expect occasional breakage and plan to recover a failed update yourself.
 
 > **Switching from `nightly` or `develop` back to `master` may not be possible without restoring an older database backup.** Database schema migrations are one-way. If a newer branch introduced columns `master` doesn't know about, the older version will refuse to start with errors like *Error parsing column N*. If you already switched and need to go back, restore from a pre-switch backup.
@@ -52,7 +52,7 @@ Lidarr runs on one of three release branches. Pick one under **Settings → Gene
 
 **Installing the update:**
 
-- **Native installs** — System → Updates. Any available update has an Install button.
+- **Native installs** — System → Updates. An available update has an **Install Latest** button.
 - **Docker** — repull your image tag and recreate the container. Don't run the in-app updater inside a Docker container. That's a primary Docker anti-pattern and can put the image and the mounted data out of sync.
 
 Docker tag-to-branch mapping:
@@ -98,7 +98,7 @@ Lidarr filters what to track per artist through a **Metadata Profile** (Settings
 
 Adjust the profile rather than per-artist settings for a library-wide change:
 
-- **Album Types** — pick which MusicBrainz release-group types (Album, Single, EP, Live, Compilation, Remix, Soundtrack, Other) to include.
+- **Primary Album Types** and **Secondary Album Types** — pick which MusicBrainz release-group types (for example Album, Single, EP, Live, Compilation, Remix, Soundtrack) to include.
 - **Release Statuses** — Lidarr includes Official by default; Promotion, Bootleg, and Pseudo-Release are opt-in. If nothing shows up for an artist and you know they've released music, check whether the MB releases have an `unknown` status and fix that upstream.
 
 > **A single isn't a "short album."** Singles are their own release-group type in MusicBrainz. Enabling "Single" in your Metadata Profile adds single-type release groups (typically one track each) to your library. It doesn't show short albums.
@@ -148,7 +148,7 @@ Lidarr owns its root folder. It is the only thing that should be placing files t
 To import files you obtained outside of Lidarr (a Bandcamp download, for example):
 
 1. Place the files in a folder Lidarr has read access to that is not the root folder -- your download client's completed folder works well.
-2. In Lidarr, go to **Wanted -> Manual Import**, point it at that folder, and work through the match dialog.
+2. In Lidarr, go to **Wanted → Missing**, press **Manual Import**, point it at that folder, and work through the match dialog.
 
 Lidarr then moves the files into the root folder itself, registers them in its database, and tracks them normally from that point on.
 
@@ -164,15 +164,15 @@ For a handful of artists:
 1. Open the artist page.
 2. Click the Edit button in the top nav.
 3. Change the path (or the root folder, which moves the folder under a different root).
-4. Select *Yes, move the files* if prompted.
+4. Select **Yes, Move the Files** if prompted.
 
 For a bulk rename:
 
 1. Library → **Select Artists**.
 2. Tick the artists that need their folders renamed.
 3. Click **Edit**.
-4. Set the **Root Folder** to the same root folder those artists already use. This prompts Lidarr to check each artist's folder name against the current naming settings.
-5. Select *Yes, move the files*.
+4. Set the **Root Folder** to the same root folder those artists already use. This prompts Lidarr to check each artist's folder name against the current naming settings. Press **Apply Changes**.
+5. Select **Yes, Move the Files**.
 
 If a rename appears to have happened in Lidarr but the folder name on disk hasn't changed, see [Why does Lidarr keep trying to rename the same folders?](#why-does-lidarr-keep-trying-to-rename-the-same-folders) below. That's almost always a case-only rename on Windows, which is a filesystem-level no-op.
 
@@ -193,7 +193,7 @@ Lidarr recognises the following file extensions:
 
 Files with any other extension are invisible to Lidarr. It won't import, rename, or manage them.
 
-A subset of these formats have named quality definitions that quality profiles and upgrade rules can target: **FLAC**, **APE**, **WavPack** (`.wv`), **WAV**, and **WMA**. The remaining formats (`mp3`, `m4a`, `ogg`, `opus`, etc.) fall under `Unknown` quality, so quality-based upgrade rules treat them as interchangeable. To distinguish between, say, MP3 and AAC for upgrade purposes, use Custom Formats rather than quality thresholds.
+By file extension alone, only **FLAC**, **APE**, **WavPack** (`.wv`), **WAV**, and **WMA** map to a named quality. For the other formats, Lidarr reads the codec and bitrate from the file, or the release name, to pick a quality such as MP3-320, AAC-256, or ALAC. A file it can't identify gets `Unknown` quality.
 
 If a file with a supported extension still isn't importing, the issue is typically match quality rather than format. See [Import Troubleshooting](/lidarr/import-troubleshooting).
 
@@ -223,7 +223,7 @@ List sync is intentionally slow. Lists are an *"add eventually"* tool, not an *"
 
 If you need faster feedback for a specific list:
 
-- Trigger a list refresh manually (Settings → Import Lists → the list → **Refresh**).
+- Trigger a list refresh manually (System → Tasks → **Import List Sync**).
 - Script the refresh via the API: `POST /api/v1/command` with body `{"name": "ImportListSync", "definitionId": <list-id>}` using your Lidarr API key. See [API Docs](https://lidarr.audio/docs/api) for the full command reference. A typical pattern is a cron job that polls the source (Spotify playlist, Last.fm top-tracks, etc.) and pokes Lidarr when something changes.
 - Add releases directly in Lidarr rather than going through a list.
 
@@ -232,7 +232,7 @@ If you need faster feedback for a specific list:
 
 ### Does Lidarr download lyrics, liner notes, or other extras
 
-No, by design. Lidarr fetches the release audio files and tags/organises them. It doesn't bundle lyrics, liner notes, or other secondary files.
+Lidarr doesn't search for or download lyrics, liner notes, or other extras. It can import matching files that arrive with a download, such as `.lrc` lyrics, if you enable [Import Extra Files](/lidarr/settings#how-import-extra-files-works).
 
 For lyrics, use a tag-aware companion tool:
 
@@ -246,7 +246,7 @@ These can run alongside Lidarr against the same library. Run them after Lidarr i
 Lidarr supports two distinct extension points:
 
 - **Custom Scripts** — hook scripts that fire on Lidarr events (on-grab, on-import, on-rename, etc.). Useful for external notifications, custom file copies, or integration with a local library manager. See [Custom Scripts](/lidarr/custom-scripts) for setup and the list of events.
-- **Custom Formats** — rules for scoring and filtering releases based on release-name patterns, indexer flags, source, language, etc. Used to prefer (or reject) specific sources, encoders, or quality profiles beyond what the base quality definitions allow. See [Settings → Custom Formats](/lidarr/settings#custom-formats-2).
+- **Custom Formats** — rules for scoring and filtering releases based on the release title, release group, indexer flags, and size. Used to prefer (or reject) specific sources, encoders, or quality profiles beyond what the base quality definitions allow. See [Settings → Custom Formats](/lidarr/settings#custom-formats-2).
 
 Custom Formats score releases. Custom Scripts respond to events. They don't overlap in scope.
 
@@ -256,11 +256,11 @@ Custom Formats score releases. Custom Scripts respond to events. They don't over
 
 Deemix and slskd are third-party tools. Deemix is a Deezer downloader. slskd is a Soulseek daemon. Historically there was no built-in way to integrate them with Lidarr, and users cobbled together import scripts.
 
-**This changed with the plugin architecture.** As of the `develop` branch, Lidarr supports third-party plugins that add indexers and download clients for streaming services, peer-to-peer networks, and other sources. This is the fully supported way to extend Lidarr's source coverage. See [Plugins](/lidarr/plugins) for install instructions and the current compatibility notes.
+**This changed with the plugin architecture.** From Lidarr 3.1.6, the stable `master` branch supports third-party plugins that add indexers and download clients for streaming services, peer-to-peer networks, and other sources. This is the fully supported way to extend Lidarr's source coverage. See [Plugins](/lidarr/plugins) for install instructions and the current compatibility notes.
 
 Common community plugins cover exactly this ground: Soulseek, Deezer, Tidal, and similar. Plugin names and availability shift faster than this FAQ can track, so the Plugins page is the current reference.
 
-Running plugins requires `develop` or `nightly` (see [How do I update Lidarr?](#how-do-i-update-lidarr)). Database schema migrations mean switching back to `master` afterward requires restoring a pre-switch backup.
+An individual plugin can require a newer build or the `nightly` branch, so check its README first. Switching back from `nightly` may require restoring a pre-switch backup (see [How do I update Lidarr?](#how-do-i-update-lidarr)).
 
 ### Which download clients does Lidarr support
 
@@ -268,7 +268,7 @@ Usenet (NZB): SABnzbd, NZBGet, NZBVortex, Pneumatic, Download Station (Synology)
 
 Torrent: qBittorrent, Transmission, Deluge, rTorrent / ruTorrent, uTorrent, Vuze, Flood, Hadouken, Aria2, Download Station (Synology), Freebox Download, torrent blackhole.
 
-More clients are available via [Plugins](/lidarr/plugins) on the `develop` or `nightly` branch, primarily streaming-service and P2P-network clients not covered by the built-in list.
+More clients are available via [Plugins](/lidarr/plugins) (Lidarr 3.1.6 or newer), primarily streaming-service and P2P-network clients not covered by the built-in list.
 
 For setup recipes, the [TRaSH Guides — Downloaders](https://trash-guides.info/Downloaders/) section covers the common clients in more depth than the Lidarr wiki does.
 
@@ -296,7 +296,7 @@ As of Lidarr v2, **authentication is mandatory.** The config file must include `
 
 #### Authentication Method
 
-- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0; an existing `Basic` config is converted to `Forms` on load.
+- `Basic` - browser-native username/password pop-up. Removed in Lidarr v3.0.0.4855 (pre-release; stable since v3.0.1.4866); an existing `Basic` config is converted to `Forms` on load.
 - `Forms` — login page. Recommended for all UI-exposed installs.
 - `External` — disables app authentication entirely. Only use this for installs behind an external authentication layer (Authelia, Authentik, nginx auth). Configurable via the config file only. Don't use this unless the external auth is actually enforced on the request path.
 
@@ -320,7 +320,7 @@ The UI will open without a password and prompt you to set a new password and aut
 
 ### I am getting an error: Database disk image is malformed
 
-- **Error says *Error creating log database*** — the corruption is in `logs.db`. Rename or delete that file. It only contains command history and log entries, none of which are load-bearing. Lidarr recreates it on next start.
+- **Error says *Error creating log database*** — the corruption is in `logs.db`. Rename or delete that file. It only contains log entries and update history, none of which are load-bearing. Lidarr recreates it on next start.
 - **Error says *Error creating main database* or just *database disk image is malformed*** — the corruption is in `lidarr.db`, which is the real database. Do *not* delete it. Follow the recovery steps below.
 
 Your options, in order of increasing effort:
@@ -336,6 +336,8 @@ Common causes:
 - **mergerFS with `direct_io` enabled.** SQLite uses mmap, which mergerFS `direct_io` doesn't support. See [mergerFS docs](https://github.com/trapexit/mergerfs#plex-doesnt-work-with-mergerfs). Remove `direct_io` from the mergerFS options.
 
 ### I use Lidarr on a Mac and it stopped working. What happened
+
+{#i-use-lidarr-on-a-mac-and-it-suddenly-stopped-working-what-happened}
 
 Most likely one of the databases is corrupt — a known macOS issue when the system sleeps or crashes during a database write. See [I am getting an error: Database disk image is malformed](#i-am-getting-an-error-database-disk-image-is-malformed) above for recovery.
 

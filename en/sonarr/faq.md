@@ -11,11 +11,14 @@ dateCreated: '2025-10-31T12:02:16.100Z'
 > For Sonarr v4 specific FAQ entries - Please see the [Sonarr v4 FAQ](/sonarr/faq-v4)
 {.is-info}
 
+> Sonarr v5 is a pre-release (first build v5.0.0.2569). For v5 specific FAQ entries - Please see the [Sonarr v5 FAQ](/sonarr/faq-v5)
+{.is-info}
+
 # Sonarr Basics
 
 ## How does Sonarr find episodes
 
-- Sonarr does *not* regularly search for episode files that are missing or have not met their quality goals. Instead, it fairly frequently queries your indexers and trackers for *all* the newly posted episodes/newly uploaded releases, then compares that with its list of episodes that are missing or need to be upgraded. Any matches are downloaded. This lets Sonarr cover a library of *any size* with just 10-144 queries per day (RSS interval of 10-120 minutes). If you understand this, you will realize that it only covers the *future* though.
+- Sonarr does *not* regularly search for episode files that are missing or have not met their quality goals. Instead, it fairly frequently queries your indexers and trackers for *all* the newly posted episodes/newly uploaded releases, then compares that with its list of episodes that are missing or need to be upgraded. Any matches are downloaded. This lets Sonarr cover a library of *any size* with just 12-144 queries per day (RSS interval of 10-120 minutes). If you understand this, you will realize that it only covers the *future* though.
 - So how do you deal with the present and past? When you're adding a show, you will need to set the correct path, profile and monitoring status then use the Start search for missing checkbox. If the show has had no episodes and hasn't been released yet, you do not need to initiate a search.
 - Put another way, Sonarr will only find releases that are newly uploaded to your indexers. It will not actively try to find releases uploaded in the past.
 - If you've already added the show, but now you want to search for it, you have a few choices. You can go to the show's page and use the search button, which will do a search and then automatically pick episode(s). You can search individual episodes or seasons automatically or manually. Or you can go to the [Wanted](/sonarr/wanted) tab and search from there.
@@ -52,7 +55,7 @@ Active searching (via the indexer's API) is only done in the below situations. N
 1. Age (If Usenet)
 1. Size
 
-> REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Download Proper & Repacks` to "Do Not Prefer"](/sonarr/settings#file-management) and use [TRaSH's Repack/Proper Custom Format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#repackproper) with a positive score as suggested by [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/)
+> REPACKS and PROPERs are v2 of Qualities and thus rank above a non-repack of the same quality. [Set Media Management => File Management `Propers and Repacks` to "Do not Prefer"](/sonarr/settings#file-management) and use [TRaSH's Repack/Proper Custom Format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#repackproper) with a positive score as suggested by [TRaSH's Guides](https://trash-guides.info/Sonarr/sonarr-setup-quality-profiles/)
 {.is-warning}
 
 > \* Use Custom Formats and TRaSH Guide's [season pack custom format](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/#season-pack) with a score greater than zero to prefer season packs.
@@ -72,13 +75,13 @@ Active searching (via the indexer's API) is only done in the below situations. N
 #### Using built-in backup
 
 - Go to System => Backup in the Sonarr UI
-- Click the Backup button
+- Click the `Backup Now` button
 - Download the zip after the backup is created for safekeeping
 
 #### Using file system directly
 
 - Find the location of the AppData directory for Sonarr
-  - Via the Sonarr UI go to System => About
+  - Via the Sonarr UI go to System => Status
   - [Sonarr Appdata Directory](/sonarr/appdata-directory)
 - Stop Sonarr - This will prevent the database from being corrupted
 - Copy the contents to a safe location
@@ -102,7 +105,7 @@ Active searching (via the indexer's API) is only done in the below situations. N
 
 - Re-install Sonarr (if applicable / not already installed)
 - Find the location of the AppData directory for Sonarr
-  - Running Sonarr once and via the UI go to System => About
+  - Running Sonarr once and via the UI go to System => Status
   - [Sonarr Appdata Directory](/sonarr/appdata-directory)
 - Stop Sonarr
 - Delete the contents of the AppData directory **(Including the .db-wal/.db-journal files if they exist)**
@@ -117,26 +120,26 @@ Active searching (via the indexer's API) is only done in the below situations. N
 
 - Re-install Sonarr (if applicable / not already installed)
 - Find the location of the AppData directory for Sonarr
-  - Running Sonarr once and via the UI go to System => About
+  - Running Sonarr once and via the UI go to System => Status
   - [Sonarr Appdata Directory](/sonarr/appdata-directory)
 - Stop Sonarr
 - Connect to the Synology NAS through SSH and log in as root
 
-> On some installations, the user is different than the below commands: `chown -R sc-Sonarr:Sonarr *` {.is-info}
+> These commands are for the SynoCommunity package on DSM 7 and volume 1. On DSM 6 the folder is `/usr/local/sonarr/var/.config/Sonarr` and the owner is `sc-sonarr:sc-download`. If yours differs, use the folder shown in Sonarr and the owner of the existing files (`ls -l`). {.is-info}
 
 - Execute the following commands:
 
 ```shell
-rm -r /usr/local/Sonarr/var/.config/Sonarr/Sonarr.db
-cp -f /tmp/Sonarr_backup/* /usr/local/Sonarr/var/.config/Sonarr/
+rm -r /volume1/@appdata/sonarr/.config/Sonarr/sonarr.db
+cp -f /tmp/Sonarr_backup/* /volume1/@appdata/sonarr/.config/Sonarr/
 ```
 
 - Update permissions on the files:
 
  ```shell
-cd /usr/local/Sonarr/var/.config/Sonarr/
-chown -R Sonarr:users *
-chmod -R 0644 *
+cd /volume1/@appdata/sonarr/.config/Sonarr/
+chown -R sc-sonarr:synocommunity *
+chmod -R u=rwX,go=rX *
 ```
 
 - Start Sonarr
@@ -145,9 +148,10 @@ chmod -R 0644 *
 
 {#help-i-have-forgotten-my-password}
 
-> Authentication is now mandatory in v4 of Sonarr and the `AuthenticationMethod` type `None` is no longer valid - please see this [v4 FAQ - Forced Authentication](/sonarr/faq-v4#forced-authentication) {.is-info}
+> In Sonarr v5 (pre-release), use the [password reset instructions](/sonarr/faq-v5#i-forgot-my-password-how-do-i-reset-it) for Forms authentication. Removing `AuthenticationMethod` from `config.xml` defaults to Forms and does not reset your password.
+{.is-info}
 
-To disable authentication (to reset your forgotten username or password) you will need need to edit `config.xml` which will be inside the [Sonarr Appdata Directory](/sonarr/appdata-directory)
+**Sonarr v4 only** - To reset your username or password, edit `config.xml` in the [Sonarr Appdata Directory](/sonarr/appdata-directory). See [Forced Authentication](/sonarr/faq-v4#forced-authentication).
 
 1. Stop Sonarr
 1. Open config.xml in a text editor
@@ -165,7 +169,7 @@ This is expected. With a setup that supports [hardlinks](https://trash-guides.in
 1. Sonarr will send a download request to your client, and associate it with a label or category name that you have configured in the download client settings. Examples: movies, tv, series, music, etc.
 1. Sonarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
 1. Completed files are left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within under the specific download client). When files are imported to your media folder will hardlinkthe file if supported by your setup or copy if not hard links are not supported.
-1. If the "Completed Download Handling - Remove Completed" option is enabled in Sonarr's settings, Sonarr will delete the original file and torrent from your download client, but only if the download client reports that seeding is complete and torrent is stopped (i.e. paused). See [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for how to configure your download client optimally.
+1. If the "Remove Completed" option is enabled in the download client's settings in Sonarr, Sonarr will delete the original file and torrent from your download client, but only if the download client reports that seeding is complete and torrent is stopped (i.e. paused). See [TRaSH's Download Client Guides](https://trash-guides.info/Downloaders/) for how to configure your download client optimally.
 
 > Hard links are enabled by default. [A hard link will not use any additional disk space](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/). The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then it will fall back and copy the file.{.is-info}
 
@@ -187,18 +191,18 @@ Sonarr consists of two main branches of code, `main` and `develop`.
 
 ## How do I access Sonarr from another computer
 
-- By default Sonarr doesn't listen to requests from all systems (when not run as administrator), it will only listen on localhost, this is due to how the Web Server Sonarr uses integrates with Windows (this also applies for current alternatives). If Sonarr is run as an administrator it will correctly register itself with Windows as well as open the Firewall port so it can be accessed from other systems on your network. Running as admin only needs to happen once (if you change the port it will need to be re-run).
+- By default Sonarr listens on all network interfaces (Bind Address `*`). On Windows the firewall can still block other systems. If Sonarr is run as an administrator it will open the Firewall port so it can be accessed from other systems on your network. Running as admin only needs to happen once (if you change the port it will need to be re-run).
 
 ## Why does Sonarr refresh series information so frequently
 
 - Sonarr refreshes series and episode information in addition to rescanning the disk for files every 12 hours. This might seem aggressive, but is a very important process. The data refresh from our TVDb proxy is important, because new episode information is synced down, air dates, number of episodes, status (continuing/ended). Even shows that aren't airing are being updated with new information.
 - The disk scan is less important, but is used to check for new files that weren't sorted by Sonarr and detect deleted files.
 - The most time consuming portion is the information refresh (assuming reasonable disk access speed), larger shows take longer due to the number of episodes to process.
-- No you cannot disable the task nor should you through any SQL hackery. The refresh series task queries the upstream Skyhook proxy and checks to see if the metadata for each series (ids, episodes, summaries, etc.) has updated compared to what is currently in Sonarr. If necessary, it will then update the applicable movies.
+- No you cannot disable the task nor should you through any SQL hackery. The refresh series task queries the upstream Skyhook proxy and checks to see if the metadata for each series (ids, episodes, summaries, etc.) has updated compared to what is currently in Sonarr. If necessary, it will then update the applicable series.
 - A common complaint is the Refresh task causes heavy I/O usage.
-- The main setting is "Rescan Series Folder after Refresh". If your disk I/O usage spikes during a Refresh then you may want to change the Rescan setting to `Manual`.
-  - Do not change this to `Never` unless all changes to your library (new movies, upgrades, deletions etc) are done through Sonarr.
-  - If you delete movie files manually or via Plex or another third party program, do not set this to `Never`.
+- The main setting is "Rescan Series Folder after Refresh". If your disk I/O usage spikes during a Refresh then you may want to change the Rescan setting to `After Manual Refresh`.
+  - Do not change this to `Never` unless all changes to your library (new episodes, upgrades, deletions etc) are done through Sonarr.
+  - If you delete episode files manually or via Plex or another third party program, do not set this to `Never`.
 - The other setting that can be changed is "Analyze video files" which is advised to be enabled if you use tdarr or otherwise externally modify your files. If you do not you can safely disable "Analyze video files" to reduce some I/O.
 
 > It is not possible to disable this task. If this task is running for long enough that you feel it's the problem, something else is going on that needs to be solved instead of stopping this task.
@@ -214,9 +218,9 @@ Sonarr consists of two main branches of code, `main` and `develop`.
 - Series Type impacts how Sonarr searches for series. A series type is based on how the series is released on one's indexers and is not necessarily the true 'type' of the series.
 - Most shows should be `Standard`. For daily shows which are typically released with a date, `Daily` should be used. Finally, there is anime where using `Anime` is *usually* right, but sometimes `Standard` can work better, so try the *other* one if you're having issues.
 - Please note that if the series type is set to anime and if none of your enabled indexers have any anime categories configured then it effectively skips the indexer and may appear that it is not searching.
-- Please note that the Anime type does not have any concept of Season Packs or Seasons and will cause each episode individually to be searched.
+- Please note that the Anime type searches for each episode individually. A season search also looks for season packs. Newznab, Torznab, Nyaa, and Fanzub indexers do this only with `Anime Standard Format Search` enabled.
 - Please note that not all indexers support season/episode (standard) searches.
-- Series types can be modified from Mass Editor or from `Edit` when viewing a series. Note that the series type is selectable at import.
+- Series types can be modified with `Select Series` on the Series page or from `Edit` when viewing a series. Note that the series type is selectable at import.
 
 - If **Anime** Series Type is used - it is [possible to also have your indexer searched with the standard type as well.](/sonarr/settings#indexers)
 
@@ -282,20 +286,23 @@ If you have adjusted your Series Name format after Sonarr has already created so
 1. Under the Updates section change the branch name to `main` or `develop`
 1. Save
 
-*This will not install the bits from that branch immediately, it will happen during the next update.*
+Changing branches does not install an update immediately. For a major version upgrade on a native install, select the update manually under System => Updates.
 
 - main - ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) - (Default/Stable): This has been tested by users on nightly (`develop`) branch and it's not known to have any major issues. This branch should be used by the majority of users. On GitHub, this is the `main` branch.
-- develop - ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) -  (Beta/Unstable) : This is the bleeding edge. It is released as soon as code is committed and passes all automated tests. This build may have not been used by us or other users yet. There is no guarantee that it will even run in some cases. This branch is only recommended for advanced users. Issues and self investigation are expected in this branch. **Use this branch only if you know what you are doing and are willing to get your hands dirty to recover a failed update.** This version is updated immediately.
+- develop - ![Current v5 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v5-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) - Sonarr v5 (pre-release). These nightly builds can be unstable and are recommended only for advanced users.
 
 > **Warning: You may not be able to go back to `main` after switching to this branch.** On GitHub, this is the `develop` branch.
 {.is-danger}
+
+> Sonarr v5 pre-release builds are published from the `develop` branch. See the [Sonarr v5 FAQ](/sonarr/faq-v5).
+{.is-info}
 
 > v3 **non-docker** installs **cannot** be upgraded directly to v4 and require installing Sonarr v4
 {.is-info}
 
 - Note: If your install is through Docker append `:release`, `:latest`, `:nightly`, or `:develop` to the end of your container tag depending on who makes your builds.
 
-|                                                                    | `main` (v4 stable) ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) | `develop` (v4 beta) ![Current v4 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v4-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) |
+|                                                                    | `main` (v4 stable) ![Current v4 Main/Latest](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Main&query=%24%5B%27v4-stable%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) | `develop` (v5 pre-release) ![Current v5 Develop/Nightly](https://img.shields.io/badge/dynamic/json?color=f5f5f5&label=Develop&query=%24%5B%27v5-nightly%27%5D.version&url=https%3A%2F%2Fservices.sonarr.tv%2Fv1%2Freleases) |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [hotio](https://hotio.dev/containers/sonarr)                       | `release`                                                                                                                                                                                                   | `nightly`                                                                                                                                                                                                            |
 | [LinuxServer.io](https://docs.linuxserver.io/images/docker-sonarr) | `latest`                                                                                                                                                                                                    | `develop`                                                                                                                                                                                                            |
@@ -394,9 +401,9 @@ Some examples of other shows that commonly have issues, most of which may be res
 There can be multiple reasons why Sonarr is not able to find or import episodes for a particular series, and there are two methods for "correcting" these failures.
 
 - Sonarr tries to search first using TVDBid or IMDBid, if your indexer supports those kinds of searches. If there are no results, or you have no indexers which support ID-based searches, Sonarr falls back to searching text-based titles.
-- Sonarr does not use aliases nor translations (i.e. any foreign language titles) from TVDb.
+- For text searches on indexers, Sonarr uses the series title and applicable scene mappings. It does not search every TVDb translation.
 - The text-based search must match exactly. This includes the year, if a year is required (listed on TVDB with a year after the series title).
-- The text-based search is *only* for the English translation of the series title from TVDB. Other languages are not searched.
+- Sonarr v4 uses the English series title from TVDb. In Sonarr v5 (pre-release), [Preferred Metadata Language](/sonarr/settings#metadata) sets the default language for finding and adding series.
 - The site <https://thexem.info> is used to correct scene/episode mappings, and also to add aliases to be searched for series or season names. Note that this is primarily for Anime only. Please check this site for corrections if you have a mismatch between season/episode results and the ones you expect. There is a #xem channel on Discord to talk about changes to the site. Xem is the *only* way to fix Japanese Anime aliases. Additional information on XEM's usage can be found in the faq entry [How Sonarr Handles scene numbering issues](#how-sonarr-handles-scene-numbering-issues)
 - The Scene Mapping Table is what is primarily to be used for series aliases for non-Anime series only. This table is manual. Please search first to be sure your request has not been made, and provide a release name example with your request. [This](https://docs.google.com/spreadsheet/ccc?key=0Atcf2VZ47O8tdGdQN1ZTbjFRanhFSTBlU0xhbzhuMGc#gid=0) is the current list of previous requests for your review. [This](https://docs.google.com/forms/d/15S6FKZf5dDXOThH4Gkp3QCNtS9Q-AmxIiOpEBJJxi-o/viewform) is the form for requesting new mappings. Requests to this table are added manually by devs, and can take up to 2 weeks to take effect. *Please remember that all aliases must be searched by all Sonarr users for every episode/season search, which can dramatically increase search times and API hits.*
 - We are aware that some series are just plain difficult. You may also wish to review the [FAQ Entry for Problematic Shows and Release Group vs. TVDb numbering issues](#how-does-sonarr-handle-scene-numbering-issues-american-dad-etc).
@@ -410,7 +417,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 - Sonarr's Skyhook has a much smaller few hour cache on top of that.
 - Additionally, Sonarr only runs the Refresh Series task every 12 hours. This task can be manually ran from System => Tasks; "Update All" from the Series Index, or manually ran for a specific series on that series's page.
 - Therefore for a change on TVDb to get into Sonarr automatically it will typically take between 3 and 19 hours (3 + 1 + 3 + 12)
-- Episode titles in English are the only titles synced. If there is no English translation, then the episode title will be TBA.
+- Sonarr v4 syncs English episode titles and shows TBA when the title is missing. Sonarr v5 (pre-release) requests episode titles in the metadata language selected for the series.
 
 {#missing-episodes}
 
@@ -421,7 +428,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 {#why-can-i-not-add-a-new-series}
 
 - In the event that TheTVDb is unavailable Sonarr is unable to get search results and you will be unable to add any new series by searching. You may be able to add a new series by the TVDbID if you know what it is, the UI explains how to add it by an ID.
-- Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title. If no English title exists for that series on TheTVDb it will need to be added and then [one will need to wait for TVDb's cache to clear](#tvdb).
+- In Sonarr v4, check that the series has an English title on TVDb. After adding a title, [wait for TVDb’s cache to clear](#tvdb).
 - The show must be a TV Series, and not a movie. It must also exist on TVDb. If it is on IMDB, TMDB, or anywhere else, but not on TVDb you cannot add the show.
 - The series must exist on TVDb
 - Certain series may actually be considered continuations are and seasons in their primary series.
@@ -432,7 +439,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 
 {#why-cant-i-add-a-new-series-when-i-know-the-tvdb-id}
 
-- Sonarr cannot add any series that does not have an English language title. If you try to add a series via TVDb ID that does not have an English title then the series will not be found. If no English title exists for that series on TheTVDb it will need to be added (if available).
+- In Sonarr v4, check that the series has an English title on TVDb. Sonarr v5 (pre-release) uses your preferred metadata language even for TVDb ID searches.
 - Check the URL / series - Sonarr does not support movies; use [Radarr](/radarr) for movies
 
 ## Title Slug in Use
@@ -471,11 +478,11 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 - Library Import shows "Existing" or you get an error of "Path is configured for an existing series"
 - This occurs when trying to add a series or edit an existing series's path that already is assigned to a different series.
 - Likely this was caused by not correcting a mismatched series when the user imported their library.
-- Locate and correct the movie that is already assigned to that series's path.
+- Locate and correct the series that is already assigned to that series's path.
   - Series Index
   - Table View
   - Options => Add path as a column
-  - Sort and find the movie at the noted problematic path.
+  - Sort and find the series at the noted problematic path.
 - Alternatively, delete the series using the existing path from Sonarr
 
 ## System & Logs loads forever
@@ -492,7 +499,7 @@ There can be multiple reasons why Sonarr is not able to find or import episodes 
 
 ## I got a pop-up that said config.xml was corrupt, what now
 
-- Sonarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Sonarr back online, you will need to delete `.xml` in your [AppData Folder](/sonarr/appdata-directory) once deleted start Sonarr and it will start on the default port (8989), you should now re-configure any settings you configured on the General Settings page.
+- Sonarr was unable to read your config file on start-up as it became corrupted somehow. In order to get Sonarr back online, you will need to delete `config.xml` in your [AppData Folder](/sonarr/appdata-directory) once deleted start Sonarr and it will start on the default port (8989), you should now re-configure any settings you configured on the General Settings page.
 
 ## Invalid Certificate and other HTTPS or SSL issues
 
@@ -539,7 +546,7 @@ Depending on your OS, there are multiple possible ways.
 ## Seeding torrents aren't deleted automatically
 
 - When a torrent that is still seeding is imported, it is copied or hard linked (if enabled and *possible*) so that the torrent client can continue seeding. In an ideal setup, the torrent download folder and the library folder will be on the same file system and *look like it* (Docker and network shares make this easy to get wrong), which makes hard links possible and minimizes wasted space.
-- In addition, you can configure your seed time/ratio goals in Sonarr or your download client, setup your download client to *pause* or *stop* when they're met and enable Remove under Completed and Failed Download Handler. That way, torrents that finish seeding will be removed from the download client by Sonarr.
+- In addition, you can configure your seed time/ratio goals in Sonarr or your download client, setup your download client to *pause* or *stop* when they're met and enable Remove Completed in the download client's settings in Sonarr. That way, torrents that finish seeding will be removed from the download client by Sonarr.
 
 ## Help, my Mac says Sonarr cannot be opened because the developer cannot be verified
 
@@ -574,6 +581,8 @@ Depending on your OS, there are multiple possible ways.
 - Then attempt to launch Sonarr and see if it works. If it does not work, you will need further support. Post in our [reddit](http://reddit.com/r/Sonarr) or hop on [discord](https://discord.sonarr.tv/) for help.
 
 ## Why can Sonarr not see my files on a remote server
+
+{#why-cant-sonarr-see-my-files-on-a-remote-server}
 
 - For all OSes ensure the user/group you're running \*Arr as has read and write access to the mounted drive.
 - For Linux ensure:

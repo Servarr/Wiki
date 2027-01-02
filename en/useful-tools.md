@@ -41,14 +41,7 @@ dateCreated: '2021-06-05T20:51:53.183Z'
 - [Other Projects and Programs - \*Arr Related](#other-projects-and-programs---arr-related)
   - [Remote Control](#remote-control)
     - [Managarr](#managarr)
-    - [LunaSea](#lunasea)
-    - [Radarr \& Sonarr Companion - Android App](#radarr--sonarr-companion---android-app)
     - [nzb360 - Android App](#nzb360---android-app)
-  - [Lidarr](#lidarr)
-    - [AMD](#amd)
-    - [AMVD](#amvd)
-  - [Radarr](#radarr)
-  - [AMTD](#amtd)
   - [Subtitles](#subtitles)
   - [Bazarr](#bazarr)
 - [Other Projects and Programs - Torrents/Downloading](#other-projects-and-programs---torrentsdownloading)
@@ -91,6 +84,7 @@ Note that the application's database can be found in the Application Data Direct
 ## Recovering a Corrupt DB (UI) (Windows)
 
 {#windows}
+
 {#recovering-a-corrupt-db-ui}
 
 > Note this effectively does the same as `.recover` which requires Sqlite v3.29 | [Please refer to the Sqlite docs for more details on the `.recover` command](https://www.sqlite.org/cli.html#recover_data_from_a_corrupted_database). The steps to do so are linked below {.is-info}
@@ -227,7 +221,7 @@ For detailed environment variable documentation for each app, see:
 
 The app name that should be used is simply the app name that the environment variable is passed to: `RADARR`, `SONARR`, `PROWLARR`, etc.
 
-The config namespaces are currently predictable and shared between all apps. It is simply the option types for the options files in the project, located in the `src/NzbDrone.Common/Options` directory. The namespaces are currently:
+The config namespaces are currently predictable and shared between all apps. It is simply the option types for the options files in the project, located in the `src/NzbDrone.Common/Options` directory (`PostgresOptions` is in `src/NzbDrone.Core/Datastore`). The namespaces are currently:
 
 - APP
 - AUTH
@@ -276,33 +270,9 @@ The app is built to appear instantly familiar and intuitive to even the most tec
 
 [Managarr](https://github.com/Dark-Alex-17/managarr) is a TUI (Text-based User Interface) and CLI (Command Line Interface) for managing *arr servers from the terminal, built in Rust. It supports Radarr, Sonarr, and Lidarr with an interactive terminal UI and a scriptable CLI for automation. Available on Linux, macOS, and Windows.
 
-### LunaSea
-
-[LunaSea](https://www.lunasea.app/) is a fully featured, open source self-hosted controller! Focused on giving you a seamless experience between all of your self-hosted media software. Manage new media content fetched via Lidarr, Radarr, and Sonarr.
-
-### Radarr & Sonarr Companion - Android App
-
-Add new movies/shows to your system easily with your phone. App available at [Google Play](https://play.google.com/store/apps/details?id=easy.radarr)
-
 ### nzb360 - Android App
 
 nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and other services. App available at [Google Play](https://play.google.com/store/apps/details?id=com.kevinforeman.nzb360) Check [official website](https://nzb360.com/) for more info.
-
-## Lidarr
-
-### AMD
-
-[Automated Music Downloader](https://github.com/RandomNinjaAtk/docker-amd) RandomNinjaAtk/amd is a Lidarr companion script to automatically download music for Lidarr
-
-### AMVD
-
-[Automated Music Video Downloader](https://github.com/RandomNinjaAtk/docker-amvd) RandomNinjaAtk/amvd is a Lidarr companion script to automatically download and tag Music Videos for use in other video applications (plex/kodi/jellyfin/emby)
-
-## Radarr
-
-## AMTD
-
-[Automated Movie Trailer Downloader](https://github.com/RandomNinjaAtk/docker-amtd) RandomNinjaAtk/amtd is a Radarr companion script to automatically download movie trailers and extras for use in other video applications (plex/kodi/jellyfin/emby)
 
 ## Subtitles
 
@@ -314,7 +284,7 @@ nzb360 provides management of Sonarr, Radarr, Lidarr, torrents, usenet, and othe
 
 ## Cross-Seed
 
-[Cross-Seed](https://cross-seed.org) is an app designed to help you download torrents that you can cross seed based on your existing torrents. It is designed to match conservatively to minimize manual intervention. It supports Jackett and Qbittorrent/rTorrent at this time.
+[Cross-Seed](https://cross-seed.org) is an app designed to help you download torrents that you can cross seed based on your existing torrents. It is designed to match conservatively to minimize manual intervention. It supports Torznab indexers (through Prowlarr or Jackett) and qBittorrent, rTorrent, Deluge, or Transmission.
 
 ## Toolbarr
 
@@ -394,7 +364,7 @@ Kometa (formerly known as Plex Meta Manager) is a powerful tool designed to give
 
 ## Prunerr
 
-[Prunerr](https://github.com/helliott20/prunerr) is a media library cleanup tool for [Plex](/plex)/[Sonarr](/sonarr)/[Radarr](/radarr) that reclaims disk space by flagging and removing unwanted content based on customisable rules covering watch status, age, file size and resolution. It features a review-and-approve deletion queue, configurable grace periods, a disk-pressure reactive mode that automatically reclaims space when free space drops below a target you set, and outbound webhooks with Home Assistant integration. All service connections are configured through the web UI.
+[Prunerr](https://github.com/helliott20/prunerr) is a media library cleanup tool for Plex/[Sonarr](/sonarr)/[Radarr](/radarr) that reclaims disk space by flagging and removing unwanted content based on customisable rules covering watch status, age, file size and resolution. It features a review-and-approve deletion queue, configurable grace periods, a disk-pressure reactive mode that automatically reclaims space when free space drops below a target you set, and outbound webhooks with Home Assistant integration. All service connections are configured through the web UI.
 
 ## Twitter Connect
 

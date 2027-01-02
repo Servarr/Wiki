@@ -33,6 +33,7 @@ dateCreated: '2021-05-16T23:39:16.456Z'
 # User Guide
 
 - [<i class="fas fa-play"></i>&emsp;Library](/lidarr/library)
+- [<i class="fas fa-chart-bar"></i>&emsp;Statistics *Develop only, after v4.0.0.5292*](/lidarr/library#statistics)
 - [<i class="fas fa-calendar-alt"></i>&emsp;Calendar](/lidarr/calendar)
 - [<i class="fas fa-clock"></i>&emsp;Activity](/lidarr/activity)
 - [<i class="fas fa-search-minus"></i>&emsp;Wanted](/lidarr/wanted)

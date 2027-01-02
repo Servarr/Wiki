@@ -167,7 +167,7 @@ This can prevent updates from being applied and can result in the following erro
 ################################################################################################
 ### Keeps multiple Radarr Instances up by checking the port                                  ###
 ### Please use Radarr´s Discord or Reddit for support!                                       ###
-### https://wiki.servarr.com/radarr/installation#windows-multi                               ###
+### https://wiki.servarr.com/radarr/installation/multiple-instances#windows-multi            ###
 ################################################################################################
 ### Version: 1.1                                                                             ###
 ### Updated: 2020-10-22                                                                      ###
@@ -322,4 +322,3 @@ sudo systemctl enable --now -q radarr4k
 {#docker-multi}
 
 - Simply spin up a second Docker container with a different name, ensuring the [above requirements](#prerequisites)are met.
-

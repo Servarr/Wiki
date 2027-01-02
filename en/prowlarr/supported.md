@@ -24,7 +24,7 @@ This page is the disambiguation page for all `supported` wiki links (i.e. typica
 
 {#applications}
 
-Prowlarr can automatically sync indexers with various applications
+These are some of the apps that support automatic indexer sync with Prowlarr.
 
 - LazyLibrarian {#lazylibrarian}
   - [Refer to the Settings Page](/prowlarr/settings#applications)
@@ -106,7 +106,7 @@ Prowlarr can automatically sync indexers with various applications
 - Discord {#discord}
   - By far one of the most common ways to push notifications of actions happening on your Prowlarr
 - Email {#email}
-  - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, you need to enable less secure apps. If you're using Gmail and have 2-factor authentication enabled you need to use an App Specific password.
+  - Simply send yourself or somebody you want to annoy with email. If you're using Gmail, turn on 2-Step Verification and use an App Password.
   - > You can use a "pretty address" like `SomePrettyName <email@example.org>` {.is-info}
 - Gotify {#gotify}
 - Join {#join}
@@ -124,4 +124,3 @@ Prowlarr can automatically sync indexers with various applications
 - Telegram {#telegram}
 - Twitter {#twitter}
 - Webhook {#webhook}
-

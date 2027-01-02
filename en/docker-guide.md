@@ -114,7 +114,7 @@ Ideally, each software runs as its own user and they are all part of a shared gr
 
 ## UMASK
 
-Many Docker images accept `-e UMASK=002` as an environment variable and some software can be configured with a user, group and umask (NZBGet) or folder/file permission (Sonarr/Radarr), inside the container. This will ensure that files and folders created by *one* can be read and written by the others. If you are using existing folders and files, you will need to fix their current ownership and permissions too, but going forward they will be correct because you set each software up right.
+Many Docker images accept `-e UMASK=002` as an environment variable and some software can be configured with a user, group and umask (NZBGet) or folder permissions and group (Sonarr/Radarr), inside the container. This will ensure that files and folders created by *one* can be read and written by the others. If you are using existing folders and files, you will need to fix their current ownership and permissions too, but going forward they will be correct because you set each software up right.
 
 ## PUID and PGID
 
@@ -122,7 +122,7 @@ Many Docker images also take a `-e PUID=123` and `-e PGID=321` that lets you cha
 
 ## Example
 
-You run [Sonarr](https://github.com/Sonarr/Sonarr/releases) using [hotio/sonarr](https://github.com/hotio/docker-sonarr), you’ve created a `sonarr` user with uid `123` and a shared group `media` with gid `321` which the `sonarr` user is a member of. You configure the Docker image to run with `-e PUID=123 -e PGID=321 -e UMASK=002`. Sonarr also lets you configure the user, group as well as folder and file permissions. The previous settings should negate these, but you could configure them if you wanted. An UMASK of `002` results in `775` (`drwxrwxr-x`) for folders and `664` (`-rw-rw-r--`) for files. and the user/group are a little tricky because *inside* the container, they have a different name. Typically they are `abc` or `nobody`.
+You run [Sonarr](https://github.com/Sonarr/Sonarr/releases) using [hotio/sonarr](https://github.com/hotio/docker-sonarr), you’ve created a `sonarr` user with uid `123` and a shared group `media` with gid `321` which the `sonarr` user is a member of. You configure the Docker image to run with `-e PUID=123 -e PGID=321 -e UMASK=002`. Sonarr also lets you configure the folder permissions (`chmod Folder`) and group (`chown Group`). The previous settings should negate these, but you could configure them if you wanted. An UMASK of `002` results in `775` (`drwxrwxr-x`) for folders and `664` (`-rw-rw-r--`) for files. and the user/group are a little tricky because *inside* the container, they have a different name. Typically they are `abc` or `nobody`.
 
 # Single user and optional shared group
 
@@ -264,7 +264,7 @@ This is the best option for most users, it lets you control and configure many c
 
     # deluge
     Deluge:
-        image: binhex/arch-delugevpn
+        image: binhex/arch-deluge
         volumes:
             - /path/to/config/deluge:/config
             - /host/data/torrents:/data/torrents
@@ -300,15 +300,15 @@ This is the best option for most users, it lets you control and configure many c
 ### Update all images and containers
 
 ```shell
-    docker-compose pull
-    docker-compose up -d
+    docker compose pull
+    docker compose up -d
 ```
 
 ### Update individual image and container
 
 ```shell
-    docker-compose pull NAME
-    docker-compose up -d NAME
+    docker compose pull NAME
+    docker compose up -d NAME
 ```
 
 ## docker run
@@ -327,7 +327,7 @@ This is the best option for most users, it lets you control and configure many c
     docker run -v /path/to/config/deluge:/config \
                -v /host/data/torrents:/data/torrents \
                -e PUID=222 -e PGID=321 -e UMASK=002 \
-               binhex/arch-delugevpn
+               binhex/arch-deluge
 
     # SABnzbd
     docker run -v /path/to/config/sabnzbd:/config \
@@ -357,7 +357,7 @@ For maintaining a few Docker containers just using systemd is an option. It stan
     ExecStart=/usr/bin/docker run --rm \
                               --name=thing \
                               -v /path/to/config/thing:/config \
-                              -v /host/data:/data
+                              -v /host/data:/data \
                               -e PUID=111 -e PGID=321 -e UMASK=002 \
                               nobody/thing
 
@@ -417,7 +417,7 @@ For more information, see the [docker exec](https://docs.docker.com/engine/refer
     docker system prune --all --volumes
 ```
 
-> Remove unused containers, networks, volumes, images and build cache. As the WARNING this command gives says, this will remove all of the previously mentioned items for anything not in use by a running container. In a correctly configured environment, this is fine. But be aware and proceed cautiously the first time. See the [Docker system prune](https://docs.docker.com/engine/reference/commandline/system_prune/) documentation for more details.
+> Remove unused containers, networks, volumes, images and build cache. As the WARNING this command gives says, this will remove all of the previously mentioned items for anything not in use by a running container. On Docker 23.0 and later, `--volumes` removes only anonymous volumes. In a correctly configured environment, this is fine. But be aware and proceed cautiously the first time. See the [Docker system prune](https://docs.docker.com/engine/reference/commandline/system_prune/) documentation for more details.
 {.is-warning}
 
 ## Get docker run command
@@ -433,7 +433,7 @@ Getting the `docker run` command from GUI managers can be hard, this Docker imag
 > Additionally, you may check out [TRaSH's Guide for docker-compose](https://trash-guides.info/compose/)
 {.is-info}
 
-Getting a `docker-compose.yml` from running instances is possible with [docker-autocompose](https://github.com/Red5d/docker-autocompose), in case you’ve already started your containers with `docker run` or `docker create` and want to change to `docker-compose` style. It is also great for sharing your settings with others, since it doesn’t matter what management software you’re using. The last argument(s) are your container names and you can pass in as many as needed at the same time. The first container name is required, more are optional. You can see container names in the **NAMES** column of `docker ps`, they're usually set by you or might be generated based on the image like `binhex-qbittorrent`. It is *not* the image name, like `binhex/arch-qbittorrentvpn`.
+Getting a `docker-compose.yml` from running instances is possible with [docker-autocompose](https://github.com/Red5d/docker-autocompose), in case you’ve already started your containers with `docker run` or `docker create` and want to change to `docker-compose` style. It is also great for sharing your settings with others, since it doesn’t matter what management software you’re using. The last argument(s) are your container names and you can pass in as many as needed at the same time. The first container name is required, more are optional. You can see container names in the **NAMES** column of `docker ps`, they're usually set by you or might be generated based on the image like `binhex-qbittorrent`. It is *not* the image name, like `binhex/arch-qbittorrent`.
 
 ```shell
     docker run --rm -v /var/run/docker.sock:/var/run/docker.sock ghcr.io/red5d/docker-autocompose $CONTAINER_NAME $ANOTHER_CONTAINER_NAME ... $ONE_MORE_CONTAINER_NAME
@@ -506,12 +506,11 @@ Most Docker images don’t have many useful tools in them for troubleshooting, b
   - [qbittorrent](https://hotio.dev/containers/qbittorrent/)
   - [NZBGet](https://hotio.dev/containers/nzbget/)
   - [SABnzbd](https://hotio.dev/containers/sabnzbd/)
-  - [qflood](https://hotio.dev/containers/qflood/)
-  - [overseerr](https://hotio.dev/containers/overseerr/) for requesting media
+  - [seerr](https://hotio.dev/containers/seerr/) for requesting media
   - [jackett](https://hotio.dev/containers/jackett) for torrent tracker searching
   - [nzbhydra2](https://hotio.dev/containers/nzbhydra2) for usenet indexer searching
   - [bazarr](https://hotio.dev/containers/bazarr) for subtitles
-  - [pullio](https://hotio.dev/pullio/) for auto updating containers
+  - [pullio](https://hotio.dev/scripts/pullio/) for auto updating containers
   - [unpackerr](https://hotio.dev/containers/unpackerr) is useful for packed torrent extraction across a variety of torrent clients where unpacking is lacking or missing entirely.
 {.links-list}
 - [linuxserver.io](https://hub.docker.com/u/linuxserver) images have images for a *lot* of software and they’re well maintained. However, avoid their 'suggested (optional)' paths.
@@ -524,10 +523,9 @@ Most Docker images don’t have many useful tools in them for troubleshooting, b
   - [sonarr](https://hub.docker.com/r/linuxserver/sonarr/)
   - [radarr](https://hub.docker.com/r/linuxserver/radarr/)
   - [lidarr](https://hub.docker.com/r/linuxserver/lidarr/)
-- [binhex](https://hub.docker.com/u/binhex) another popular maintainer
-  - [qbittorrent](https://hub.docker.com/r/binhex/arch-qbittorrentvpn/)
-  - [deluge](https://hub.docker.com/r/binhex/arch-delugevpn/)
-  - [rtorrent](https://hub.docker.com/r/binhex/arch-rtorrentvpn/)
+- [binhex](https://hub.docker.com/u/binhex) another popular maintainer. The binhex VPN images are [retired and will be removed on 1 March 2027](https://github.com/binhex/documentation/blob/master/docker/various/ARCHIVE.md).
+  - [qbittorrent](https://hub.docker.com/r/binhex/arch-qbittorrent/)
+  - [deluge](https://hub.docker.com/r/binhex/arch-deluge/)
   - [SABnzbd](https://hub.docker.com/r/binhex/arch-sabnzbd/)
   - [NZBGet](https://hub.docker.com/r/binhex/arch-nzbget/)
   - [sonarr](https://hub.docker.com/r/binhex/arch-sonarr/)
@@ -541,13 +539,13 @@ Most Docker images don’t have many useful tools in them for troubleshooting, b
 
 # Custom Docker Network and DNS
 
-One interesting feature of a [custom Docker network](https://docs.docker.com/network/network-tutorial-standalone/#use-user-defined-bridge-networks) is that it gets its own DNS server. If you create a bridge network for your containers, you can use their hostnames in your configuration. For example, if you `docker run --network=isolated --hostname=deluge binhex/arch-deluge` and `docker run --network=isolated --hostname=radarr binhex/arch-radarr`, you can then configure the Download Client in Radarr to point at just `deluge` and it'll work *and* communicate on its own private network. Which means if you wanted to be even more secure, you could *stop* forwarding that port too. If you put your reverse proxy container on the same network, you can even stop forwarding the web interface ports and make them even more secure.
+One interesting feature of a [custom Docker network](https://docs.docker.com/engine/network/tutorials/standalone/#use-user-defined-bridge-networks) is that it gets its own DNS server. If you create a bridge network for your containers, you can use their hostnames in your configuration. For example, if you `docker run --network=isolated --hostname=deluge binhex/arch-deluge` and `docker run --network=isolated --hostname=radarr binhex/arch-radarr`, you can then configure the Download Client in Radarr to point at just `deluge` and it'll work *and* communicate on its own private network. Which means if you wanted to be even more secure, you could *stop* forwarding that port too. If you put your reverse proxy container on the same network, you can even stop forwarding the web interface ports and make them even more secure.
 
 ## Using .internal Domain for Container Communication
 
 **For more reliable container-to-container communication, especially when using VPN containers, it's recommended to use the `.internal` domain suffix.**
 
-Docker's built-in DNS automatically resolves container names with the `.internal` suffix to their internal IP addresses. This is particularly useful when:
+Docker does not add a `.internal` suffix to container names. Set each container's hostname to `container-name.internal` (`--hostname` or `hostname:`), and Docker's built-in DNS resolves that name for other containers on the same network. This is particularly useful when:
 
 - Using VPN containers (like Hotio's VPN feature) where network routing can be complex
 - Containers need to communicate across different network configurations
@@ -569,7 +567,7 @@ Use the `.internal` suffix:
 QBITTORRENT_HOST=qbittorrent.internal
 ```
 
-This works with any container name in your Docker setup. If your qBittorrent container is named `qbittorrent`, other containers can reach it at `qbittorrent.internal` without any additional configuration.
+This works with any container in your Docker setup. If your qBittorrent container has `hostname: qbittorrent.internal`, other containers can reach it at `qbittorrent.internal`.
 
 > **Note**: This is especially important when using [Hotio's VPN feature](https://hotio.dev/containers/qbittorrent/) or any VPN container setup, as it ensures reliable DNS resolution even when routing traffic through VPN tunnels.
 {.is-info}
@@ -609,4 +607,3 @@ If you find yourself setting a UMASK of `000` (which is 777 for folders and 666 
 - [/r/sonarr](http://reddit.com/r/sonarr)
 - [/r/radarr](http://reddit.com/r/radarr)
 {.links-list}
-

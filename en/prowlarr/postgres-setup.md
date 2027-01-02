@@ -51,13 +51,13 @@ Prowlarr needs two databases, the default names of these are:
 
 Create the databases mentioned above using your favorite method - for example [pgAdmin](https://www.pgadmin.org/) or [Adminer](https://www.adminer.org/).
 
-> In order for the `Housekeeping` task to run, this user has to be a superuser, as it performs the vacuum task{.is-info}
+> In order for the `Housekeeping` task to run, this user must own both databases, as it performs the vacuum task{.is-info}
 
 You can give the databases any name you want but make sure `config.xml` file has the correct names. For further information see [schema creation](/prowlarr/postgres-setup#schema-creation).
 
 ### Schema creation
 
- We need to tell Prowlarr to use Postgres. The `config.xml` should already be populated with the entries we need:
+ We need to tell Prowlarr to use Postgres. Prowlarr does not write these entries to `config.xml`, so add them yourself:
 
 ```xml
 <PostgresUser>qstick</PostgresUser>
@@ -134,4 +134,3 @@ Before starting a migration please ensure that you have run Prowlarr against the
     ```
 
 1. Start Prowlarr
-

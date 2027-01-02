@@ -39,9 +39,9 @@ The installation instructions specify `/var/lib/lidarr`
 
 # Synology
 
-`/usr/local/Lidarr/var/.config/Lidarr`
+DSM 7: `/volume1/@appdata/lidarr/.config/Lidarr`
 
-`/volume1/@appstore/Lidarr/var/.config/Lidarr`
+DSM 6: `/volume1/@appstore/lidarr/var/.config/Lidarr`
 
 # QNAP
 
@@ -60,4 +60,3 @@ The installation instructions specify `/var/lib/lidarr`
 The `-data=` argument forces the location of the AppData folder, so your startup command may be forcing a specific location. This is required when running more than one instance. On Windows this would be `/data=`
 
 The `-nobrowser` argument refrains from launching/opening the browser on startup. On Windows this would be `/nobrowser`
-

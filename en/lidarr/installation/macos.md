@@ -15,7 +15,7 @@ dateCreated: '2023-07-03T20:10:53.957Z'
 
 {#OSX}
 
-> Lidarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.
+> Lidarr v3.1.6.5079 (stable) uses [.NET 8](https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md). Lidarr v4.0.0.5292 (pre-release) uses [.NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md). Check the linked lists for the macOS versions each one supports.
 {.is-warning}
 
 1. Download the [MacOS App](https://lidarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=x64&installer=true) or  the [MacOS M1 App](https://lidarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=arm64&installer=true) depending on your system architecture.

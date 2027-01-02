@@ -16,7 +16,7 @@ dateCreated: '2021-05-25T01:29:31.158Z'
 
 # Calendar
 
-The calendar tab allows you to see any upcoming films (or recently released) that is presently monitored in your library.
+The calendar tab allows you to see any upcoming films (or recently released) in your library. By default only monitored movies are shown; choose the `All` filter to include unmonitored movies.
 
 ## Views
 
@@ -68,4 +68,3 @@ The feed link can be generated in the calendar via the iCal feed button, where y
 
 > Google Calendar has internal issues that result in it no longer updating. This is a Google issue and not a Radarr issue. It can often be resolved by removing and re-adding the calendar.
 {.is-warning}
-

@@ -17,5 +17,5 @@ dateCreated: '2022-10-13T01:19:22.871Z'
 - [Lidarr](/lidarr/troubleshooting#logging-and-log-files)
 - [Prowlarr](/prowlarr/troubleshooting#logging-and-log-files)
 - [Radarr](/radarr/troubleshooting#logging-and-log-files)
+- [Sonarr](/sonarr/troubleshooting#logging-and-log-files)
 {.links-list}
-

@@ -110,11 +110,11 @@ Both are expected with the default Lidarr workflow, and both are answered by und
 
 ### The torrent download flow
 
-1. Lidarr sends a download request to the torrent client, tagged with a category (default: `lidarr-music` or similar, configurable per download client).
+1. Lidarr sends a download request to the torrent client, tagged with a category (for example `lidarr`, or `music` for SABnzbd; configurable per download client).
 2. Lidarr watches the download client's queue via its API for items in that category.
 3. When a download finishes, Lidarr imports the files into the library folder. Whether that import copies or hardlinks is determined by filesystem support. See below.
 4. The torrent client keeps the files in the download folder so it can seed. That's why the file "is left in downloads" after import.
-5. Optionally, if **Completed Download Handling → Remove Completed** is enabled, Lidarr tells the torrent client to remove the torrent and its files *after* seeding is complete. If you don't want the file to persist in the download folder at all, this is the setting to turn on.
+5. Optionally, if **Remove Completed** is enabled in that download client's settings, Lidarr tells the torrent client to remove the torrent and its files *after* seeding is complete. If you don't want the file to persist in the download folder at all, this is the setting to turn on.
 
 ### Hardlinks
 
@@ -159,4 +159,3 @@ Using these in tandem with Lidarr is beyond the scope of this page, but they're 
 - [Metadata Troubleshooting](/lidarr/metadata-troubleshooting): fixing missing or incorrect MusicBrainz data.
 - [FAQ](/lidarr/faq): common questions and troubleshooting.
 - [Settings](/lidarr/settings): detailed reference for every configuration option.
-

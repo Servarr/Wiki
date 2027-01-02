@@ -44,7 +44,7 @@ You'll need to install the binaries using the below commands.
 - Ensure you have the required prerequisite packages:
 
 ```shell
-sudo apt install curl sqlite3
+sudo apt install curl sqlite3 wget
 ```
 
 > **Installation Prerequisites**

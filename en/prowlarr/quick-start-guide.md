@@ -55,10 +55,7 @@ Some indexers have special settings, but most are standard as shown.
 
 - Name - Select a name for this indexer. When it syncs to your apps, it will add `(Prowlarr)` behind it.
 - Enable - Check the box to enable this indexer.
-- Redirect - Check the box if a redirect is necessary. There are only a couple of indexers where this is required to avoid being banned. If enabled, this will pass the grab link directly to the application rather than proxying it via Prowlarr.
-
-> Redirect is typically only needed for a handful of very specific indexers
-
+- Redirect - Prowlarr always redirects Usenet downloads to the indexer. For torrent indexers that support redirects, check this box to let the app download directly from the indexer.
 - Sync Profile - Select your Sync Profile here. These can be created in [`Settings` => `Apps`](/prowlarr/settings#applications). The Standard default, profile already exists, and looks like this:
 
 > You can have different settings per app by creating multiple instances of the indexer
@@ -77,11 +74,12 @@ Some indexers have special settings, but most are standard as shown.
   - etc.
 - (Advanced Option) Additional Parameters - Additional parameters to add to the requests for this indexer.
 - VIP Expiration - Enter the date in ISO format (yyyy-MM-DD) to be notified 1 week prior to expiration; otherwise leave blank
-- Tags - Use tags to specify default download clients, specify Indexer Proxies, specify indexers to applications or just to organize your indexers.
-- (Advanced Option) Query Limit - If your indexer limits your API hits per day, you can enter that number here to avoid exceeding the limit.
-- (Advanced Option) Grab Limit - If your indexer limits your Grabs per day, you can enter that number here to avoid exceeding the limit. Once the grab limit is reached further queries will trigger an unhandled exception in \*Arr Apps. Other apps may very.
-- (Advanced Option) Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty is app's default
-- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty is app's default
+- Download Client - Specify which download client is used for grabs made within Prowlarr from this indexer.
+- Tags - Use tags to specify Indexer Proxies, specify indexers to applications or just to organize your indexers.
+- (Advanced Option) Query Limit - If your indexer limits your API hits, you can enter that number here to avoid exceeding the limit. The Limits Unit setting selects whether it counts per day or per hour.
+- (Advanced Option) Grab Limit - If your indexer limits your Grabs, you can enter that number here to avoid exceeding the limit. The Limits Unit setting also applies here. Once the grab limit is reached, Prowlarr rejects further grabs with an HTTP 429 error.
+- Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty uses the download client's default
+- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty uses the download client's default
 - (Advanced Option) Indexer Priority - Select the indexer priority here from 1-50 (1 being highest). These priorities will sync to your apps.
 
 Test your entry. If a green check-mark appears, you can save your entry, and repeat as necessary for each indexer you'd like Prowlarr to use. If it fails, you will need to check your log for the error (URL, API Key, etc.).
@@ -115,7 +113,7 @@ When you add an app, you will need to enter values in the pop-up screen:
 > `Full Sync` means Prowlarr will override most settings including user selected categories configurable in Prowlarr. However, non-Prowlarr managed settings will not be touched. However, [just about every other factor of changes](/prowlarr/faq#what-arr-indexer-settings-are-compared-for-app-full-sync) will trigger a sync and overwrite the corresponding settings in \*Arr
 {.is-warning}
 
-- Tags - If you have added a tag to your indexer during setup, only indexers with this tag will be used for this program entry.
+- Tags - Leave this blank to sync both tagged and untagged indexers. If you add tags, only indexers that share at least one tag with this app can sync.
 - Prowlarr Server - Enter the Prowlarr server URL (including http, port, and baseurl if needed) as the app would access it here.
 
 > Note that if you're using a reverse proxy, you need to add the URL Base to this! If you do not, then when the indexers sync they will be broken, and if you've selected Add and Remove Only, it will not get fixed when you edit it!
@@ -173,7 +171,7 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - API Key - the API key to authenticate to your client
 - Username - the username to authenticate to your client (typically not needed)
 - Password- the password to authenticate to your client (typically not needed)
-- Category - the category within your download client that Prowlarr will use
+- Default Category - the category within your download client that Prowlarr will use
 - Priority - download client priority for added items
 - Client Priority - Priority of the download client within Prowlarr. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority.
 
@@ -185,9 +183,10 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Port - The port of your download client
 - Use SSL - Use a secure connection with your download client. Please be aware of this common mistake.
 - URL Base - Add a prefix to the url; this is commonly needed for reverse proxies.
+- API Key - the API key to authenticate to your client (qBittorrent)
 - Username - the username to authenticate to your client
 - Password- the password to authenticate to your client
-- Category - the category within your download client that Prowlarr will use
+- Default Category - the category within your download client that Prowlarr will use
 - Priority - download client priority for added items
 - Initial State - Initial state for torrents (Qbittorrent Only: Forced bypasses all seed thresholds)
 - Client Priority - Priority of the download client within Prowlarr. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority.
@@ -199,4 +198,3 @@ Test your entry. If a green check-mark appears, you can save your entry, and rep
 # Setup Complete
 
 That's it for the basics! You can then add notifications and other more advanced setup options as needed. Those are documented in the full Settings page.
-

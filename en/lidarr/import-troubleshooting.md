@@ -66,11 +66,10 @@ The distance score is a weighted combination of how well each field matches. Lid
 | `track_artist` | 2.0 | Per-track artist (matters for compilations). |
 | `track_length` | 2.0 | Duration in seconds. |
 | `tracks` | 2.0 | Track-count agreement. |
-| `source` | 2.0 | Source medium (digital / CD / vinyl / etc). |
 | `media_count`, `media_format`, `year`, `track_index` | 1.0 each | |
 | `unmatched_tracks` | 0.9 | Penalty for files that don't map to any MB track. |
 | `missing_tracks` | 0.6 | Penalty for MB tracks with no corresponding file. |
-| `country`, `label`, `catalog_number`, `album_disambiguation` | 0.5 each | Tiebreakers, not primary signals. |
+| `country`, `label`, `album_disambiguation` | 0.5 each | Tiebreakers, not primary signals. |
 
 The practical takeaway: **MusicBrainz Recording IDs and Release IDs are the dominant signals**. Files tagged with correct MBIDs (by MusicBrainz Picard, for example) almost always import. Files without MBIDs rely on artist/album/title matching and are far more sensitive to tag quality.
 
@@ -90,6 +89,8 @@ Whether Lidarr allows fingerprinting depends on the **Allow Fingerprinting** set
 - `Never` — Lidarr never fingerprints.
 - `For new imports only` — fingerprint new downloads only (default on most installs).
 - `Always` — fingerprint even on library imports.
+
+In Lidarr develop builds after v4.0.0.5292, fingerprinting stops if your AcoustID user key is missing or rejected. Check **System → Status** for a warning. Add or update the key under [Settings → Media Management → Show Advanced](/lidarr/settings#file-management).
 
 Fingerprinting is slower than tag-based matching and hits an external service. If downloads consistently land in a state where fingerprinting runs but doesn't rescue them, the files likely don't exist in MusicBrainz at all. No fingerprint match is possible for a release that isn't in the database.
 
@@ -114,7 +115,7 @@ Without tags, Lidarr matches on the filename and duration only. This works for w
 
 ### Plugin-added content types
 
-The nightly branch supports third-party plugins for indexers and download clients — streaming services, peer-to-peer networks, and other sources. See [Plugins](/lidarr/plugins) for the install path and current compatibility notes.
+Lidarr supports third-party plugins for indexers and download clients — streaming services, peer-to-peer networks, and other sources. See [Plugins](/lidarr/plugins) for the install path and current compatibility notes.
 
 Content pulled through plugins sometimes doesn't fit Lidarr's core import model cleanly. Single tracks, partial releases, streaming-service rips, and per-track purchases are common plugin outputs that the core matcher wasn't designed to handle. The tag data may be correct for the source but incomplete against a MusicBrainz release group, and the automatic matcher won't resolve it. Manual import is the expected path for these cases until the plugin-specific import flows mature — it isn't a workaround, it's the intended workflow.
 
@@ -153,7 +154,7 @@ Manual import **bypasses the specification pipeline entirely**. When you click I
 
 The only checks still enforced at manual-import time are at the filesystem and database level:
 
-- The target artist's folder must sit under a configured root folder. If Lidarr can't find the destination path inside any root folder, Lidarr rejects the file with *Destination artist folder X isn't in a Root Folder*.
+- The target artist's folder must sit under a configured root folder. If Lidarr can't find the destination path inside any root folder, Lidarr rejects the file with *Destination artist folder X is not in a Root Folder*.
 - The track must not already exist in the import batch (per-run dedup).
 - The destination path must not already exist on disk (otherwise: *Failed to import track, Destination already exists*).
 - Filesystem permissions must allow the move or copy.
@@ -204,4 +205,3 @@ For advanced readers who want to verify the rules or trace a specific rejection,
 - [Metadata Troubleshooting](/lidarr/metadata-troubleshooting) — for problems where the release is missing or wrong at MusicBrainz
 - [FAQ](/lidarr/faq) — shorter answers that didn't fit this page
 - [MusicBrainz Picard](https://picard.musicbrainz.org/) — tag files with MBIDs before importing for a dramatically higher success rate
-

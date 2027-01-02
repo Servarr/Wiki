@@ -86,17 +86,18 @@ Once you've selected your indexer, there will be a pop-up containing further inf
   - etc.
 - (Advanced Option) Additional Parameters - Additional parameters to add to the requests for this indexer.
 - VIP Expiration - Enter the date in ISO format (yyyy-MM-DD) to be notified 1 week prior to expiration; otherwise leave blank
-- Tags - Use tags to specify default download clients, specify Indexer Proxies, specify indexers to applications or just to organize your indexers.
+- Tags - Use tags to specify Indexer Proxies, specify indexers to applications, limit On Release Grab notifications, or just to organize your indexers.
 - (Advanced Option) Query Limit - If your indexer limits your API hits per the configured unit, you can enter that number here to avoid exceeding the limit.
-- (Advanced Option) Grab Limit - If your indexer limits your Grabs per the configured unit, you can enter that number here to avoid exceeding the limit. Once the grab limit is reached further queries will trigger an unhandled exception in \*Arr Apps. Other apps may vary.
+- (Advanced Option) Grab Limit - If your indexer limits your Grabs per the configured unit, you can enter that number here to avoid exceeding the limit. Once the grab limit is reached, Prowlarr rejects further grabs from this indexer with HTTP error 429.
 - (Advanced Option) Limits Unit - The unit of time for counting Query and Grab Limits per indexer. Options are `Day` (default) or `Hour`.
-- (Advanced Option) Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty is app's default
-- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty is app's default. Values are in minutes.
+- (Advanced Option) Query Timeout - How long in seconds to wait for a response from this indexer. Must be between 10 and 300. Leave empty to use the default of 100.
+- Seed Ratio - For Torrent Indexers Only: The ratio a torrent should reach before stopping, empty uses the download client's default
+- (Advanced Option) Seed Time - For Torrent Indexers Only: The time a torrent should be seeded before stopping, empty uses the download client's default. Values are in minutes.
 - (Advanced Option) Pack Seed Time - For Torrent Indexers Only: The time a pack (season or discography) torrent should be seeded before stopping, empty is app's default. Values are in minutes.
 - (Advanced Option) Apps Minimum Seeders - For Torrent Indexers Only: The minimum number of seeders required by the connected apps for this indexer to grab a release. Empty uses the Sync Profile's default.
 - (Advanced Option) Prefer Magnet URL - For Torrent Indexers Only: When enabled, this indexer will prefer magnet URLs over torrent file links for grabs.
 - (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority, with 25 as the default. These priorities will sync to the \*Arr apps.
-- Download Client - Specify which download client is used for grabs made within Prowlarr from this indexer. Leave blank to use any available download client.
+- (Advanced Option) Download Client - Specify which download client is used for grabs made within Prowlarr from this indexer. Leave blank to use any available download client.
 
 - Test your indexer, and if a green checkmark appears, you're okay to save it. When you save it, depending on your sync settings, it will be added to your apps automatically.
 
@@ -119,4 +120,3 @@ Once you've selected your indexer, there will be a pop-up containing further inf
 # Supported Indexers
 
 - [See this wiki page for a list of supported indexers as of the latest nightly.](/prowlarr/supported-indexers/)
-

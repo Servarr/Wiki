@@ -36,6 +36,7 @@ dateCreated: '2021-06-14T21:36:28.225Z'
       - [System Time is off by more than 1 day](#system-time-is-off-by-more-than-1-day)
       - [FPcalc is missing](#fpcalc-is-missing)
       - [FPcalc needs updating](#fpcalc-needs-updating)
+      - [AcoustID API key missing or rejected](#acoustid-api-key-missing-or-rejected)
       - [API Key is too short](#api-key-is-too-short)
       - [Package Maintainer Message](#package-maintainer-message)
       - [Plugins failed to load](#plugins-failed-to-load)
@@ -97,7 +98,7 @@ This page lists health check results. Lidarr runs these checks periodically and 
 
 #### New update is available
 
-- A new version of Lidarr is available. If autoupdating is enabled, Lidarr will install it automatically. Otherwise, go to `System => Updates` and press Install.
+- A new version of Lidarr is available. If autoupdating is enabled, Lidarr will install it automatically. Otherwise, go to `System => Updates` and press Install Latest.
 
 > This warning won't appear if your current version is less than 14 days old.
 {.is-info}
@@ -126,7 +127,7 @@ This page lists health check results. Lidarr runs these checks periodically and 
 
 - Lidarr detected that the AppData folder sits inside the directory that contains the Lidarr binaries. Normally it would be `C:\ProgramData` for Windows and `~/.config` for Linux.
 
-- Please look at `System => Info` to see the current AppData & Startup directories.
+- Please look at `System => Status` to see the current AppData & Startup directories.
 - This means Lidarr will be unable to update itself without risking data loss.
 - If you’re on linux, you’ll probably have to change the home directory for the user that's running Lidarr and copy the current contents of the `~/.config/Lidarr` directory to preserve your database.
 
@@ -150,7 +151,7 @@ This page lists health check results. Lidarr runs these checks periodically and 
 ```
 
 > Make sure you don't include `proxy_set_header Connection "Upgrade";` as suggested by the nginx documentation. THIS WON'T WORK
-> See <https://github.com/aspnet/AspNetCore/issues/17081>
+> See <https://github.com/dotnet/aspnetcore/issues/17081>
 {.is-warning}
 
 ##### Apache
@@ -228,6 +229,11 @@ chmod +x /opt/Lidarr/fpcalc
 |   OpenSUSE    |  chromaprint-fpcalc  |
 |   Synology    |     chromaprint      |
 
+#### AcoustID API key missing or rejected
+
+- In Lidarr develop builds after v4.0.0.5292, a missing or rejected AcoustID user key disables fingerprinting. Lidarr skips this check if **Allow Fingerprinting** is **Never**.
+- Open [Settings → Media Management](/lidarr/settings#file-management) and select **Show Advanced**. Add or replace the **AcoustID API Key** with your [user key](https://acoustid.org/api-key), or select **Connect to AcoustID**.
+
 #### API Key is too short
 
 {#invalid-api-key}
@@ -246,21 +252,22 @@ chmod +x /opt/Lidarr/fpcalc
 
 - One or more Lidarr plugins failed to load. Check the Lidarr log for details on which plugins failed and why.
 
-> Plugins are only available on the develop (pre-release) branch and are not included in stable releases.
+> See [Plugins](/lidarr/plugins) for how to install and remove them.
 {.is-info}
 
 #### Allowed Hosts Not Configured
 
 {#allowed-hosts-not-configured}
 
-- Allowed Hosts is not configured, so Lidarr will accept requests for any hostname. Set [Allowed Hosts](/lidarr/settings#host) to a comma-separated list of the hostnames and IP addresses Lidarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Lidarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
-- This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
+- Lidarr warns when **Authentication Required** is set to anything other than **Enabled** and the host list is empty or contains a bare `*`. Either allows requests for any hostname. The check runs at startup and whenever you save the configuration.
+- Set [Allowed Hosts](/lidarr/settings#host) to a comma-separated list of hostnames or IP addresses. Use `*.example.com` for subdomains. You can save a blank list only when **Authentication Required** is **Enabled**.
+- In Lidarr v3.2.1.5196 and v4.0.0.5292 (pre-release), Lidarr ignores `0.0.0.0` and `[::]` in existing lists. If nothing remains, Lidarr accepts any hostname.
 
 ### Download Clients
 
 #### No download client is available
 
-- Lidarr needs a configured and enabled download client to download media. Since Lidarr supports different download clients, you should determine which best matches your requirements. If you already have a download client installed, you should configure Lidarr to use it and create a category. See `Settings=>Download Client`.
+- Lidarr needs a configured and enabled download client to download media. Since Lidarr supports different download clients, you should determine which best matches your requirements. If you already have a download client installed, you should configure Lidarr to use it and create a category. See `Settings => Download Clients`.
 
 #### Unable to communicate with download client
 
@@ -275,7 +282,7 @@ chmod +x /opt/Lidarr/fpcalc
 {#download-clients-are-unavailable-due-to-failures}
 
 - One or more of your download clients isn't responding to requests made by Lidarr. Lidarr has temporarily stopped querying the download client on its normal 1-minute cycle, which is normally used to track active downloads and import finished ones. Lidarr will still attempt to send downloads to the client, but will likely fail.
-- You should inspect `System=>Logs` to see what the reason is for the failures.
+- You should inspect `System => Events` to see what the reason is for the failures.
 - If you no longer use this download client, disable it in Lidarr to prevent the errors.
 
 #### Enable Completed Download Handling
@@ -297,9 +304,9 @@ chmod +x /opt/Lidarr/fpcalc
   - Download client: `/mnt/user/data/downloads:/data/downloads`
   - Lidarr: `/mnt/user/data:/data`
 
-- Within the download client, specify where in `/data` to place downloads. This varies by client, but you should be able to tell it "Yeah, download client, place my files into `/data/downloads/movies`" and since you used `/data` in Lidarr when the download client tells Lidarr it's done Lidarr will come along and say "Sweet, I have a `/data` and I also can see `/data/downloads/movies`, all is right in the world."
+- Within the download client, specify where in `/data` to place downloads. This varies by client, but you should be able to tell it "Yeah, download client, place my files into `/data/downloads/music`" and since you used `/data` in Lidarr when the download client tells Lidarr it's done Lidarr will come along and say "Sweet, I have a `/data` and I also can see `/data/downloads/music`, all is right in the world."
 - For more detail, see the [Docker Guide](/docker-guide) and TRaSH's [Hard links and Instant Moves (Atomic-Moves)](https://trash-guides.info/hardlinks/) guide.
-- If you're crossing operating systems or native and docker then you need a remote path map. See [TRaSH's Remote Path Guide for Radarr](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) and [Sonarr](https://trash-guides.info/Sonarr/sonarr-remote-path-mapping/) for more information.
+- If you're crossing operating systems or native and docker then you need a remote path map. See [TRaSH's Remote Path Guide for Radarr](https://trash-guides.info/Radarr/Radarr-remote-path-mapping/) and [Sonarr](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/) for more information.
 
 #### Downloading into Root Folder
 
@@ -419,6 +426,8 @@ chmod +x /opt/Lidarr/fpcalc
 
 #### Redacted Configured as Gazelle Indexer
 
+{#you-have-set-up-redacted-as-a-gazelle-indexer-please-reconfigure-using-the-redacted-indexer-setting}
+
 - You have configured the Redacted indexer using the generic Gazelle indexer type. Use the dedicated Redacted indexer type instead (`Settings => Indexers`). Using the correct indexer type ensures better compatibility and support.
 
 ### Artist Folders
@@ -433,8 +442,8 @@ chmod +x /opt/Lidarr/fpcalc
 
   - Go to the Artist (Library) Tab
   - Create a custom filter with the old root folder path
-  - Select mass edit on the top bar and from the Root Paths drop down select the new root path that you want to move these artists to.
-  - Next you will receive a pop-up that states Would you like to move the Artist folders to 'root path' ? This will also state This will also rename the Artist folder per the Artist folder format in settings. Simply select No if you don't want Lidarr to move your files
+  - Press **Select Artists** on the top bar, select the artists, press **Edit**, choose the new path under **Root Folder**, and press **Apply Changes**.
+  - Next a **Move Files** pop-up appears. Choose **No, I'll Move the Files Myself** if you don't want Lidarr to move your files. **Yes, Move the Files** moves them, and also renames the artist folders per the Artist Folder Format in settings.
   - Run the Check Health Task in System => Tasks
 
 #### Artist Mount is Read Only
@@ -456,8 +465,6 @@ chmod +x /opt/Lidarr/fpcalc
 #### Lists are unavailable due to failures
 
 - Typically this simply means that Lidarr is no longer able to communicate via API or via logging in to your chosen list provider. Your best bet if the problem persists is to contact them to rule them out, as their systems may be overloaded from time to time.
-- Review System => Events filtered for Warning (Warning & Errors) to see the historical failures or check logs for details.
-
 - Review System => Events filtered for Warning (Warning & Errors) to see the historical failures or check logs for details.
 
 ### Notifications
@@ -499,20 +506,20 @@ chmod +x /opt/Lidarr/fpcalc
 
 - This page lists all scheduled tasks that Lidarr runs
 
-  - Application Check Update - This runs on the displayed schedule in the UI, checking whether Lidarr is on the most current version and triggering the update script if needed. Settings=> Update
+  - Application Update Check - This runs on the displayed schedule in the UI, checking whether Lidarr is on the most current version. It installs the update only if automatic updates are on or you start the task yourself. Settings => General => Updates
 
   > Note: If on Docker this won't update your container as you'll need to pull a new image.
 {.is-warning}
 
-  - Backup - This will run a backup of your Lidarr's database on a set schedule; find more details here. More information about backups is at System => Backups.
+  - Backup - This will run a backup of your Lidarr's database on a set schedule; find more details here. More information about backups is at System => Backup.
   - Check Health - Check Health will run on the displayed schedule in the UI checking the health of your Lidarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
   - Housekeeping - On the displayed schedule, Lidarr optimizes the database, removes orphaned records, and performs other routine maintenance tasks.
-  - Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new artists. Find more info about lists at Settings => Lists.
+  - Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new artists. Find more info about lists at Settings => Import Lists.
   - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Lidarr
   - Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
   - Refresh Artist - This goes through and refreshes all the metadata for all monitored and unmonitored artists
   - Rescan Folders - This rescans all root folders for changes to the library on the displayed schedule.
-  - Rss Sync - This will run the RSS Sync. Change this in Settings => Options. Find more information on the RSS function in the FAQ.
+  - Rss Sync - This will run the RSS Sync. Change this in Settings => Indexers => Options. Find more information on the RSS function in the FAQ.
 
 > You can run all these tasks manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
 {.is-info}
@@ -571,11 +578,11 @@ The top row has options to control your log files.
 {.is-info}
 
 - Refresh - This will refresh the current page and display any newly created logs
-- Delete - This will clear all logs allowing you to start from fresh
-- File Name - This will display the file name associated with the log
-- Last Written - The local time Lidarr last wrote to this log file.
-  - Lidarr uses rolling log files limited to 1MB each. The current log file is always lidarr.txt, for the other files lidarr.0.txt is the next newest (higher numbers are older) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
-  - With Debug log level enabled, lidarr.debug.txt rolling log files appear, up to 51 files. This log file contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It covers a ~40-hour window.
+- Clear - This will clear all logs allowing you to start from fresh
+- Filename - This will display the file name associated with the log
+- Last Write Time - The local time Lidarr last wrote to this log file.
+  - Lidarr uses rolling log files limited to 1 MB each by default (see **Log Size Limit** in [Logging](/lidarr/settings#logging)). The current log file is always lidarr.txt, for the other files lidarr.0.txt is the next newest (higher numbers are older) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
+  - With Debug log level enabled (the default), lidarr.debug.txt rolling log files appear, up to 51 files. This log file contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It covers a ~40-hour window.
   - With Trace log level enabled, lidarr.trace.txt rolling log files appear, up to 51 files. This log file contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
 
 # Unsupported legacy build health checks
@@ -599,4 +606,3 @@ Unsupported legacy mono build. [Update to a supported release](/lidarr/faq#how-d
 ## Mono and x86 builds are ending
 
 Unsupported legacy mono or x86 build. [Update to a supported release](/lidarr/faq#how-do-i-update-lidarr).
-

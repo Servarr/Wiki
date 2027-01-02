@@ -77,7 +77,7 @@ Most of these tools will rename folders and restructure files at the same time a
 > Detailed use of Picard, Beets, and similar tools is beyond the scope of this wiki. See those projects' own documentation.
 {.is-info}
 
-Once files are imported, Lidarr can take over rewriting these same fields going forward. See the [Audio Tags Reference](/lidarr/audio-tags-reference) for the fields it writes and [Write Metadata to Audio Files](/lidarr/settings#write-metadata-to-audio-files) to turn it on.
+Once files are imported, Lidarr can take over rewriting these same fields going forward. See the [Audio Tags Reference](/lidarr/lidarr-tag-reference) for the fields it writes and [Write Metadata to Audio Files](/lidarr/settings#write-metadata-to-audio-files) to turn it on.
 
 ## Pre-import considerations
 
@@ -146,4 +146,3 @@ If a `Release` or `Release Artist` you expect is genuinely missing from MusicBra
 - [Quick Start](/lidarr/quick-start-guide) — install and first download, if you don't already have a library
 - [FAQ](/lidarr/faq) — common import and metadata issues
 - [Settings](/lidarr/settings) — detailed reference for every option referenced on this page
-

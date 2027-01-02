@@ -21,12 +21,15 @@ The FreeBSD community also maintains installation instructions, and anyone with 
 
 ## Jail Setup Using TrueNAS GUI
 
+> FreeBSD 13 reached end of life on April 30, 2026, and `pkg.freebsd.org` no longer hosts its packages. TrueNAS CORE 13.3 runs FreeBSD 13.3, and a jail can't run a newer FreeBSD release than its host. So `pkg install` can't get packages from the official repository in a jail there. TrueNAS also [calls jails obsolete and provides them without support](https://www.truenas.com/docs/core/13.3/coretutorials/jailspluginsvms/) as of 13.3.
+{.is-warning}
+
 1. From the main screen select Jails
 1. Click ADD
 1. Click Advanced Jail Creation
 1. Name (any name will work): Lidarr
 1. Jail Type: Default (Clone Jail)
-1. Release: 12.2-Release (or newer)
+1. Release: the newest one listed that isn't newer than the FreeBSD version of your TrueNAS system
 1. Configure Basic Properties to your liking
 1. Configure Jail Properties to your liking but add:
    - [x] allow_mlock
@@ -113,4 +116,3 @@ You can now close the shell.
 
 > The service script works around the lack of VNET and/or IP6, so VNET or ip6=inherit isn't required.
 {.is-info}
-

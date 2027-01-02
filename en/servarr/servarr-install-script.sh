@@ -35,8 +35,8 @@ red='\033[0;31m'
 brown='\033[0;33m'
 reset='\033[0m' # No Color
 
-scriptversion="3.1.19"
-scriptdate="2026-06-30"
+scriptversion="3.1.20"
+scriptdate="2026-12-28"
 
 set -euo pipefail
 
@@ -185,7 +185,7 @@ if ! getent group "$app_guid" | grep -qw "$app_uid"; then
 fi
 
 # Stop the App if running
-if service --status-all | grep -Fq "$app"; then
+if systemctl cat "$app".service >/dev/null 2>&1; then
     systemctl stop "$app"
     systemctl disable "$app".service
     echo "Stopped existing $app."
@@ -270,7 +270,7 @@ touch "$datadir"/update_required
 chown "$app_uid":"$app_guid" "$datadir"/update_required
 echo ""
 echo -e "Successfully installed ${brown}[${app^}]${reset}!!"
-rm -rf "${app^}.*.tar.gz"
+rm -f "${app^}".*.tar.gz
 sleep 2
 
 # Check GLIBC version and create symlink to system SQLite if needed

@@ -28,7 +28,7 @@ This page lists every metadata field Lidarr can write into an audio file, and th
 Lidarr only writes tags to a file in these situations:
 
 - **On import**, when the applicable **Tag Audio Files with Metadata** option covers the import type (new download vs. library scan).
-- **On retag**, triggered manually from the artist or album context menu, or automatically whenever MusicBrainz data changes, if **All files, keep in sync with MusicBrainz** is selected.
+- **On retag**, triggered manually with **Preview Retag** on an artist or album page, or **Write Metadata Tags** after selecting artists, or automatically whenever MusicBrainz data changes, if **All files, keep in sync with MusicBrainz** is selected.
 - **Never**, if the file is linked to more than one track. Lidarr can't safely tag a single file that represents multiple tracks, so it skips it entirely and leaves existing tags untouched.
 
 Before writing, Lidarr reads the file's current tags and compares them against what it's about to write. If nothing differs, it skips the file rather than rewriting it unnecessarily. If **Scrub Existing Tags** is on, Lidarr removes all existing tags first, so the result contains only the fields listed below, nothing else that was in the file before.
@@ -72,7 +72,7 @@ Before writing, Lidarr reads the file's current tags and compares them against w
 | MusicBrainz Release Track Id | The track on the specific matched release |
 | MusicBrainz Release Country | Two-letter country code for the release |
 | MusicBrainz Release Status | Official, promotion, bootleg, etc. |
-| MusicBrainz Release Type | Album, single, EP, compilation, etc. |
+| MusicBrainz Release Type | The primary type in lowercase, for example `album`, `single`, or `ep`. Lidarr develop builds after v4.0.0.5292 appends lowercase secondary types except Studio, separated by semicolons (for example `album;live`). |
 | MusicBrainz Album Comment | Album disambiguation string, for example "remastered" |
 
 ## Cover art
@@ -106,4 +106,3 @@ Lidarr also handles APEv2 (Monkey's Audio, WavPack), ASF (WMA), and MP4/M4A cont
 - [Importing an Existing Library: Tagging](/lidarr/importing-existing-library#tagging): how existing tags affect import matching, the reverse direction of what this page covers
 - [Metadata Troubleshooting](/lidarr/metadata-troubleshooting): diagnosing MusicBrainz data problems that show up in these fields
 - [File Naming Guide](/lidarr/naming-guide): the companion reference for how Lidarr names and organizes files on import
-

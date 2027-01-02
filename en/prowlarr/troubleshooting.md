@@ -76,7 +76,7 @@ To provide good and useful logs for sharing:
 {.is-warning}
 
 1. [Turn Logging up to Trace (Settings => General => Log Level or Edit The Config File)](#tracedebug-logs)
-2. [Clear Logs (System => Logs => Clear Logs or Delete all the Logs in the Log Folder)](#clearing-logs)
+2. [Clear Logs (System => Log Files => Delete or Delete all the Logs in the Log Folder)](#clearing-logs)
 3. Reproduce the Issue (Redo what is breaking things)
 4. [Open the trace log file (prowlarr.trace.txt) via the UI or the log file](#standard-logs-location) on the filesystem and find the relevant context
 5. Copy a big chunk before the issue, the issue itself, and a big chunk after the issue.
@@ -97,7 +97,7 @@ To provide good and useful logs for sharing:
 - When using [0bin](https://0bin.net/), be sure to disable colorization and do not burn after reading.
 
 - Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use N++. You can use the Notepad++ "Find in Files" function to search old log files as needed.
-- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](/prowlarr/appdata-directory) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/logs/*.trace*.txt`
+- **Unix Only:** Alternatively If you're looking for a specific entry in an old log file but aren't sure which one you can use grep. For example if you want to find information about the movie/show/book/song/indexer "Shooter" you can run the following command `grep -inr -C 100 -e 'Shooter' /path/to/logs/*.trace*.txt` If your [Appdata Directory](/prowlarr/appdata-directory) is in your home folder then you'd run: `grep -inr -C 100 -e 'Shooter' /home/$User/.config/Prowlarr/logs/*.trace*.txt`
 
 ```none
 
@@ -112,7 +112,7 @@ To provide good and useful logs for sharing:
 
 ## Standard Logs Location
 
-The log files are located in Prowlarr's [Appdata Directory](/prowlarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Logs => Files.
+The log files are located in Prowlarr's [Appdata Directory](/prowlarr/appdata-directory), inside the logs/ folder. You can also access the log files from the UI at System => Log Files.
 
 > Note: The Logs ("Events") Table in the UI is not the same as the log files and isn't as useful. If you're asked for logs, please copy/paste from the log files and not the table.
 {.is-info}
@@ -141,11 +141,11 @@ If you're unable to access the UI to set the logging level you can do so by edit
 
 ## Clearing Logs
 
-You can clear log files and the logs database directly from the UI, under `System` => `Logs` => `Files` and `System` => `Logs` => `Delete` (Trash Can Icon).
+You can clear log files and the logs database directly from the UI, under `System` => `Log Files` => `Delete` (Trash Can Icon) and `System` => `Events` => `Clear`.
 
 # Multiple Log Files
 
-Prowlarr uses rolling log files limited to 1MB each. The current log file is always `prowlarr.txt`, for the the other files `prowlarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
+Prowlarr uses rolling log files limited to 1MB each by default. The current log file is always `prowlarr.txt`, for the the other files `prowlarr.0.txt` is the next newest (the higher the number the older it is). This log file contains `fatal`, `error`, `warn`, and `info` entries.
 
 When Debug log level is enabled, additional `prowlarr.debug.txt` rolling log files will be present. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a 40h period.
 
@@ -319,7 +319,7 @@ This is typically caused by:
 
 - This is typically due to running an end of life (EOL) version of Sonarr which does not have the v3 API endpoints
 - Prowlarr does not support Sonarr v2
-- Prowlarr only supports Sonarr v3 and v4
+- Prowlarr only supports Sonarr v3.0.5 or newer
   - Note that Sonarr v3 is end of life and support may be dropped at any time.
 
 ## \*Arr HTTP 400 Errors
@@ -346,4 +346,3 @@ This is typically caused by:
 - [Radarr Searching & Indexers](/radarr/troubleshooting#searches-indexers-and-trackers)
 - [Sonarr Searching & Indexers](/sonarr/troubleshooting#searches-indexers-and-trackers)
 {.links-list}
-

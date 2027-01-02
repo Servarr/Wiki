@@ -256,6 +256,9 @@ Standard Episode Format - Set the naming convention for your Standard Series Typ
 > `MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, HDR10, HDR10Plus, HLG, PQ, and HDR
 {.is-info}
 
+> Series title, episode title, and release group tokens accept a maximum length in bytes, including the ellipsis (`...`). `{Series Title:30}` truncates from the end and `{Series Title:-30}` truncates from the beginning.
+{.is-info}
+
 ### Other
 
 - `{Release Group}` = Rls Grp
@@ -361,17 +364,20 @@ Name for the `Specials` (Season) folder
 
 ## Folders
 
-- Create Empty Media Folders - Create missing series folders during disk scan
+- Create Empty Series Folders - Create missing series folders during disk scan
 - Delete Empty Folders - Delete empty series and season folders during disk scan and when episode files are deleted
 
 ## Importing
 
 - Episode Title Required - Prevent importing for up to 48 hours from the episodes [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) airdate time if the episode title is in the naming format and the episode title is TBA. After 48 hours the release will be imported even if the title is still TBA.
   - Always - Always wait up to 48 hours for a title prior to importing if the episode is TBA
-  - Only for Bulk Season Releases - Only if a season pack or bulk release is found wait up to 48 hours for a title prior to importing if the episode is TBA. <- This is recommended.
+  - Only for Bulk Season Releases - Only wait up to 48 hours for a title when 4 or more episodes of the season air at the same time, such as a full season release. <- This is recommended.
   - Never - Do not delay importing if the episode is TBA.
-- Skip Free Space Check - Use when Sonarr is unable to detect free space from your series root folder
-- Minimum Free Space - Toggling this will prevent import if it would leave less than this amount of disk space available
+- Skip Free Space Check - In Sonarr v4, skip the free space check before importing if Sonarr cannot detect free space in the root folder.
+- In Sonarr v5 (pre-release), two advanced options control these checks separately.
+  - Skip Free Space Check When Grabbing - Skip checking the root folder against the reported release size before grabbing.
+  - Skip Free Space Check When Importing - Skip checking the root folder against the downloaded file sizes before importing.
+- Minimum Free Space - Enter the amount of disk space in MB to leave free after import. The default is 100 MB.
 - Use Hard links instead of Copy - Use Hard links when trying to copy files from torrents that are still being seeded
   - For more information on this click [TRaSH Guides hardlinks documentation](https://trash-guides.info/hardlinks)
 
@@ -381,12 +387,14 @@ Name for the `Specials` (Season) folder
 - Import Using Script - Execute a custom script to import rather than the native import functionality.
   - Import Script Path - Path to executable script.
 - Import Extra Files - Import matching extra files (subtitles, nfo, etc) after importing a file.
-  If a subtitle filename contains additional tags such as `cc` or `forced`, they will be preserved as long as they are recognized (currently in develop version).
+  If a subtitle filename contains additional tags such as `cc` or `forced`, they will be preserved as long as they are recognized.
+  - (Advanced Option) Extension list - Comma separated list of extra file extensions to import. The default is `srt`. A `.nfo` file is imported as `.nfo-orig`.
+- Additional Rejected File Extensions - In Sonarr v5 (pre-release), enter a comma-separated list such as `ext,xyz` or `.ext,.xyz`. Select User Defined Extensions under Fail Downloads for each indexer that should fail matching downloads.
 
 ## File Management
 
 - Unmonitor Deleted Episodes - Episodes deleted from disk are automatically unmonitored in Sonarr
-- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
+- Propers and Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by custom format score over propers/repacks
   - Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.
   - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
   - Do Not Prefer - Effectively this ignores repacks and propers. You'll need to manage any preference for those with Custom Formats
@@ -400,18 +408,18 @@ Name for the `Specials` (Season) folder
 
 - Analyse video files - Extract file information such as resolution, runtime and codec information from files. This requires Sonarr to read parts of the file which may cause high disk or network activity during scans.
 - Rescan Series Folder after Refresh - Rescan the series folder after refreshing the series
-  - Always - This will rescan series folder based upon Tasks Schedule
-  - After Manual Refresh - You will have to manually rescan the disk
+  - Always - Rescan the series folder after every refresh, including scheduled refreshes
+  - After Manual Refresh - Rescan only after a refresh that you start manually
   - Never - Just as it says, never rescan the series folder.
-    - Do not change this to `Never` unless all changes to your library (new movies, upgrades, deletions etc) are done through Sonarr.
+    - Do not change this to `Never` unless all changes to your library (new episodes, upgrades, deletions etc) are done through Sonarr.
     - If you delete episode files manually or via Plex or another third party program, do not set this to `Never`.
   {.is-warning}
 - Change File Date - Change file date on import/rescan
   - None - Sonarr will not change the date that shows in your given file browser
-  - Local Release - The date the video was aired locally
-  - UTC Release Date - The date the video was released based upon the UTC
+  - Local Air Date - The date the video was aired locally
+  - UTC Air Date - The date the video was released based upon the UTC
 - Recycling Bin - Episode files will go here when deleted instead of being permanently deleted
-- Recycling Bin Cleanup - This is how old a given file can be before it is deleted permanently
+- Recycling Bin Cleanup - This is how old a given file can be before it is deleted permanently. The default is 7 days. Set to 0 to disable automatic cleanup.
 
 > Files in the recycle bin older than the selected number of days will be cleaned up automatically {.is-warning}
 
@@ -462,6 +470,9 @@ Name for the `Specials` (Season) folder
 - Name - Select a **UNIQUE** name for the quality profile you are creating
 - Upgrades Allowed - When this option is checked and you tell Sonarr to download a`WEB 1080p` as it is the first release of a specific episode then later somebody is able to upload a `Bluray-1080p` Sonarr will automatically upgrade to the better quality ***if*** `Upgrade Until` has that quality selected
 - Upgrade Until - Once this quality is reached Sonarr will no longer download episodes
+- Minimum Custom Format Score - Minimum custom format score a release needs to be downloaded
+- Upgrade Until Custom Format Score - Once this custom format score is reached Sonarr will no longer grab episode releases
+- Minimum Custom Format Score Increment - Minimum improvement in custom format score before Sonarr considers a new release an upgrade
 
 > Note: This is only applicable if you have `Bluray-1080`p higher than `WEB 1080p` within the `Qualities` section
 {.is-warning}
@@ -544,7 +555,7 @@ Profiles is where Custom Format Scores are configured.
 ## Delay Profiles
 
 - Delay profiles allow you to reduce the number of releases that will be downloaded for an episode by adding a delay while Sonarr continues to watch for releases that better match your preferences.
-- Preferred Protocol - This will either be `Usenet` or `Torrent` depending on which download protocol you prefer
+- Preferred Protocol - Choose `Prefer Usenet` or `Prefer Torrent` depending on which download protocol you prefer. `Only Usenet` and `Only Torrent` use one protocol only
 - Usenet Delay - Set by the number of minutes you will want to wait before the download to start
 - Torrent Delay - Set by the number of minutes you will want to wait before the download to start
 - Bypass if Highest Quality - Bypass delay when release has the highest enabled quality in the quality profile with the preferred protocol
@@ -583,12 +594,12 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - In this simple example, the profile is set with a 120 minute (two hour) delay for both Usenet and Torrent.
 - At 11:00pm the first release for an Episode is detected by Sonarr and it was uploaded at 10:50pm and the 120 minute clock begins. At 12:50am, Sonarr will evaluate any releases it has found in the past two hours, and download the best one, which is WebDL 720p.
 - At 3:00am another release is found, which is WebDL 720p that was added to your indexer at 2:46am. Another 120 minute clock begins. At 4:46am the best-available release is downloaded. Since the quality cutoff is now reached, the Episode no longer is upgradeable and Sonarr will stop looking for new releases.
-- At any point, if a WebDL 1080p release is found, it will be downloaded immediately because it is the highest-ranking quality. If there is a delay timer currently active it will be canceled.
+- At any point, if Bypass if Highest Quality is enabled and a WebDL 1080p release is found with the preferred protocol, it will be downloaded immediately because it is the highest-ranking quality. If there is a delay timer currently active it will be canceled.
 
 ##### Example 2
 
 - This example has different timers for Usenet and Torrents. Assume a 120 minute timer for Usenet and a 180 minute timer for BitTorrent.
-- At 11:00pm the first release for an Episode is detected by Sonarr and both timers begin. The release was added to the indexer at 10:15pm At 12:15am, Sonarr will evaluate any releases, and if there are any acceptable Usenet releases, the best one will be downloaded and both timers will end. If not, Sonarr will wait until 12:15am and download the best release, regardless of which source it came from.
+- At 11:00pm the first release for an Episode is detected by Sonarr and both timers begin. The release was added to the indexer at 10:15pm At 12:15am, Sonarr will evaluate any releases, and if there are any acceptable Usenet releases, the best one will be downloaded and both timers will end. If not, Sonarr will wait until 1:15am and download the best release, regardless of which source it came from.
 
 ##### Example 3
 
@@ -604,14 +615,14 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 > You can use regex (default case sensitive) in the `Must Contain` or `Must Not Contain` words values. Regex needs to be like `/regex-here/i`
 {.is-info}
 
-- Name - Select a **UNIQUE** name for the release profile you are creating
+- Name - Optional name for the release profile
 - Enable Profile - Toggling this given profile on or off
 - Must Contain - The release must contain at least one of these terms (case insensitive)
 - Must Not Contain - The release will be rejected if it contains one or more of terms (case insensitive)
 - Indexer - Specify what indexer the profile applies to.
-- Reject Unaired Releases - Sonarr v5 only. Rejects releases for episodes that have not aired yet. A release is rejected when its publish date is before the episode air date plus the grace period
-  - Air Date Grace Period - Sonarr v5 only. Shown when Reject Unaired Releases is on. Measured in hours, and negative values allow grabbing before the air date
-- Allow Season Pack Before All Episodes Have Aired - Sonarr v5 only. Allows season pack releases that match this profile even if not all episodes in the season have aired, or an episode has no air date. If another release profile for the series leaves this off, the more restrictive setting wins
+- Reject Unaired Releases - Added in Sonarr v5.0.0.2569 (pre-release). Rejects releases for episodes that have not aired yet. A release is rejected when its publish date is before the episode air date plus the grace period
+  - Air Date Grace Period - Added in Sonarr v5.0.0.2569 (pre-release). Shown when Reject Unaired Releases is on. Measured in hours, and negative values allow grabbing before the air date
+- Allow Season Pack Before All Episodes Have Aired - Added in Sonarr v5.0.0.2569 (pre-release). Allows season pack releases that match this profile even if not all episodes in the season have aired, or an episode has no air date. If another release profile for the series leaves this off, the more restrictive setting wins
 
 > This is useful if you only want specific releases from a given indexer/tracker
 {.is-info}
@@ -627,12 +638,13 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - Quality - The scene quality name (hardcoded)
 - Title - The name of the Quality in the GUI (configurable)
-- Megabytes Per Hour - Self Explanatory
+- Megabytes Per Minute - Self Explanatory
 - Size Limit - Self Explanatory
 - Min - The minimum Megabytes per Minute (MB/min) a quality can have.
 - Max - The maximum Megabytes per Minute (MB/min) a quality can have.
+- Preferred - The size in Megabytes per Minute (MB/min) that Sonarr prefers for a quality.
 
-> In Sonarr v5 the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
+> Since Sonarr v5.0.0.2569 (pre-release), the size limits (Minimum, Preferred, and Maximum, in MiB per minute) are set per quality inside each Quality Profile instead of on this page. Only the Title remains here.
 {.is-info}
 
 ## Qualities Defined
@@ -686,17 +698,20 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add
 - Enable Interactive Search - If enabled, use this indexer for manual interactive searches.
 - URL - The indexer provided URL of the indexer such as `https://api.nzbgeek.info`.
-- API Path - The indexer provided path to the api. This is typically `/api`
+- (Advanced Option) API Path - The indexer provided path to the api. This is typically `/api`
 - API Key - The indexer provided key to access the API.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Sonarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - Anime Categories - The categories that Sonarr will use for Anime searches No categories will be used unless edited. Upon editing this setting, Sonarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - Anime Standard Format Search - Also search for anime using the standard numbering (Only Applies for Anime Series Types) [More Information on Series Types here](/sonarr/faq#whats-the-different-series-types)
 - (Advanced Option) Additional Parameters - Additional Newznab parameters to add to the query link
-- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority.
+- (Advanced Option) Multi Languages - The languages normally in a multi release on this indexer
+- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority. The default is 25.
+- (Advanced Option) Maximum Single Episode Age - During a full season search, only season packs are allowed when the season's last episode is older than this many days. Standard series only. Use 0 to disable.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
-- (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
+- (Advanced Option) Fail Downloads - Mark downloads as failed if they contain files with the selected extensions.
   {#indexer-fail-extension-details-usenet}
-  - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of 2024-12-07 they are: `.lnk`,`.ps1`,`.vbs`, and `.zipx`
+  - In Sonarr v5 (pre-release), select User Defined Extensions to use [Additional Rejected File Extensions](#importing).
+  - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
   - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
 > Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
@@ -708,7 +723,7 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - As with Usenet there are an assortment of prefilled out Torrent tracker information. If you are not a member of any of these these specific trackers they will not do you any good.
 - One of the best and simplest ways to utilize Torrent trackers that are not natively supported with Sonarr is to utilize a second program such as [Prowlarr](/prowlarr) or [Jackett](https://github.com/Jackett/Jackett). These software pair well with Sonarr as a search indexer that houses all your information and sends it to Sonarr.
-- Torznab - This option will set you up with a Jackett preset, if you utilize multiple trackers you will need to have each entry have a unique name
+- Torznab - Add a custom Torznab indexer, such as a tracker from Jackett. Give each tracker a unique name. The AnimeTosho Torrents preset is available in Sonarr v4 only.
 - Torznab Indexer
 - Choose from the presets or add a custom indexer (such as Jackett or Prowlarr)
 - Name - The name of the indexer in Sonarr
@@ -716,21 +731,26 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 - Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add
 - Enable Interactive Search - If enabled, use this indexer for manual interactive searches.
 - URL - The indexer provided URL such as `http://localhost:9117/jackett/api/v2.0/indexers/torrentdb/results/torznab/`.
-- API Path - The indexer provided path to the api. This is typically `/api`
+- (Advanced Option) API Path - The indexer provided path to the api. This is typically `/api`
 - API Key - The indexer provided key to access the API.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Sonarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - Anime Categories - The categories that Sonarr will use for Anime searches. No categories will be used unless edited. Upon editing this setting, Sonarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - Anime Standard Format Search - Also search for anime using the standard numbering (Only Applies for Anime Series Types) [More Information on Series Types here](/sonarr/faq#whats-the-different-series-types)
 - (Advanced Option) Additional Parameters - Additional Torznab parameters to add to the query link
+- (Advanced Option) Multi Languages - The languages normally in a multi release on this indexer
+- (Advanced Option) Reject Blocklisted Torrent Hashes While Grabbing - Reject a torrent that is blocklisted by hash after it is grabbed, but before it is sent to the download client
 - (Advanced Option) Minimum Seeders - The minimum number of seeders required for a release from this tracker to be grabbed.
-- (Advanced Option) Seed Ratio - If empty, use the download client default. Otherwise, the minimum seed ratio required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Sonarr (Requires Completed Download Handling - Remove enabled)
+- Seed Ratio - If empty, use the download client default. Otherwise, the minimum seed ratio required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Sonarr (Requires Completed Download Handling - Remove enabled)
 - (Advanced Option) Seed Time - If empty, use the download client default. Otherwise, the minimum seed time in minutes required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Sonarr (Requires Completed Download Handling - Remove enabled)
 - (Advanced Option) Season-Pack Seed Time - If empty, use the Seed Time value above. Otherwise, the minimum seed time in minutes required for season-pack torrents from this indexer, applied instead of the regular Seed Time for those releases.
-- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority.
+  - In Sonarr v5 (pre-release), qBittorrent’s Seed Time Type controls how it applies these time limits. See [Torrent Client Remove Download Compatibility](#torrent-client-remove-download-compatibility).
+- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority. The default is 25.
+- (Advanced Option) Maximum Single Episode Age - During a full season search, only season packs are allowed when the season's last episode is older than this many days. Standard series only. Use 0 to disable.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
-- (Advanced Option) Fail Downloads - Mark the download are failed if the specified file extensions are encountered.
+- (Advanced Option) Fail Downloads - Mark downloads as failed if they contain files with the selected extensions.
   {#indexer-fail-extension-details-torrent}
-  - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of 2024-12-07 they are: `.lnk`,`.ps1`,`.vbs`, and `.zipx`
+  - In Sonarr v5 (pre-release), select User Defined Extensions to use [Additional Rejected File Extensions](#importing).
+  - Dangerous Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_dangerousExtensions&type=code). As of v4.0.20 they are: `.arj`,`.lnk`,`.lzh`,`.ps1`,`.scr`,`.vbs`, and `.zipx`
   - Executable Extensions can be found by searching the [source code](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_executableExtensions&type=code). As of 2024-12-07 they are: `.bat`,`.cmd`,`.exe`, and `.sh`
 
 > Sonarr also detects [**archived extensions**](https://github.com/search?q=repo%3ASonarr%2FSonarr%20_archiveExtensions&type=code). As of 2024-12-07 they are: `.7z` `.bz2` `.gz` `.r00` `.rar` `.tar.bz2` `.tar.gz` `.tar` `.tb2` `.tbz2` `.tgz` `.zip`  These are not Failureable and Unpackerr ([website](https://unpackerr.zip/)|[Github](https://github.com/Unpackerr/unpackerr)) can be used to handle these.
@@ -834,9 +854,10 @@ Select the download client you wish to add, and there will be a pop-up box to en
 
 |      Client       |       Ratio        |                                   Time                                   |
 | :---------------: | :----------------: | :----------------------------------------------------------------------: |
-|       Aria2       | :white_check_mark: |                                   :x:                                    |
+|       Aria2       |        :x:         |                                   :x:                                    |
 |      Deluge       | :white_check_mark: |                                   :x:                                    |
 | Download Station  |        :x:         |                                   :x:                                    |
+| Freebox Download  | :white_check_mark: |                                   :x:                                    |
 |       Flood       | :white_check_mark: |                            :white_check_mark:                            |
 |     Hadouken      |        :x:         |                                   :x:                                    |
 |    qBittorrent    | :white_check_mark: |                            :white_check_mark:                            |
@@ -845,6 +866,8 @@ Select the download client you wish to add, and there will be a pop-up box to en
 |   Transmission    | :white_check_mark: | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) |
 |     uTorrent      | :white_check_mark: |                            :white_check_mark:                            |
 |       Vuze        | :white_check_mark: |                            :white_check_mark:                            |
+
+In Sonarr v5 (pre-release), set Seed Time Type in the qBittorrent download client settings. **Total** limits total seeding time. **Inactive** limits inactive seeding time and requires qBittorrent 4.6.0 or later. Sonarr sends a total time limit to older versions.
 
 > ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue) - Transmission internally has an Idle Time check, but Sonarr compares it with the seeding time if the idle limit is set on a per-torrent basis. This is done as workaround to Transmission’s api limitations.{.is-info}
 
@@ -872,7 +895,7 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ### Failed Download Handling
 
-- Failed Download Handling is only compatible with SABnzbd and NZBGet by default.
+- Failed Download Handling works with clients that report failed downloads: SABnzbd, NZBGet, NZBVortex, Download Station, and Aria2.
 
 - There are several components that make up the failed download handling process:
 
@@ -887,9 +910,9 @@ If you download using a BitTorrent client, the process is slightly different:
   - Blocklisting (fka 'Blacklisting') allows automatic skipping of nzbs when they fail, this means that nzb will not be automatically downloaded by Sonarr ever again (You can still force the download via a manual search).
   - There are 2 advanced options (on 'Download Client' settings page) that control the behavior of failed downloading in Sonarr, at this time, they are all on by default.
 
-- Redownload Failed - Controls whether or not Sonarr will search for the same file after a failure
+- (Advanced Option) Redownload Failed - Controls whether or not Sonarr will search for the same file after a failure
 - (Advanced Option) Redownload Failed from Interactive Search - Only shown when Redownload Failed is enabled. Automatically search for and attempt to download a different release when the failed release was grabbed from an interactive search.
-- (Advanced Option) Remove - Whether or not the download should automatically be removed from Download Client when the failure is detected
+- Remove Failed (Per Client Setting) - Whether or not the download should automatically be removed from Download Client when the failure is detected
 
 ## Remote Path Mappings
 
@@ -921,12 +944,12 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ### List Options
 
-- (Advanced Option) List Update Interval - How often should Sonarr poll the list for updates?  This is provider dependent as per the UI.
-- (Advanced Option) Clean Library Level - Series in library will be removed or unmonitored if not in at least one of your list(s)
+- List Update Interval - This is not configurable. It depends on the list provider, and the add or edit window for a list shows how often it refreshes.
+- (Advanced Option) Clean Library Level - Series in library will be unmonitored or tagged if not in at least one of your list(s)
   - Disabled - Do not clean the library (Recommended)
   - Log Only - Only log the series are not on the list(s) and take no other actions
   - Keep and Unmonitor Series - Keep series that are not on the list(s), but unmonitor them in Sonarr.
-  - Keep and Tag Series - Keep series that are not on the list(s) and tag them in Sonarr.
+  - Keep and Tag Series - Keep series that are not on the list(s) and tag them in Sonarr with the List Sync Tag.
 
 ## List Exclusions
 
@@ -948,9 +971,9 @@ If you download using a BitTorrent client, the process is slightly different:
 ## Connection Triggers
 
 - On Grab - Be notified when episodes are available for download and has been sent to a download client
-- On Import - {Formerly Known as On Download} Be notified when episodes are successfully imported
-- On Upgrade - Be notified when episodes are upgraded to a better quality
-- On Import Complete - Be notified when a download has been fully processed (fired after On Import/On Upgrade)
+- On File Import - {Formerly Known as On Import and On Download} Be notified when episodes are successfully imported
+- On File Upgrade - Be notified when episodes are upgraded to a better quality
+- On Import Complete - Be notified when a download has been fully processed (fired after On File Import/On File Upgrade)
 - On Rename - Be notified when episodes are renamed
 - On Series Add - Be notified when a new series is added to Sonarr
 - On Series Delete - Be notified when series are deleted
@@ -963,6 +986,8 @@ If you download using a BitTorrent client, the process is slightly different:
 - On Manual Interaction Required - Be notified when manual interaction is required to resolve an import
 
 # Metadata
+
+- Preferred Metadata Language - In Sonarr v5 (pre-release), choose the default language for searching for and adding series. The default is English.
 
 ## Metadata
 
@@ -980,10 +1005,15 @@ If you download using a BitTorrent client, the process is slightly different:
   - Delay Profiles
   - Release Profiles
   - Indexers
+  - Download Clients
+  - Import Lists
+  - Connections
+  - Auto Tagging
 - Tags can be used to link Delay Profiles, Release Profiles, Indexers and Series together.
 - For Example:
   - You only want a specific indexer to be used for a specific series. You would create a tag and assign the series and indexer that tag.
-  - You want a specific Release Profile to only use a specific Delay Profile. You would create a tag and assign the Release Profile and Delay Profile that tag.
+  - You want a specific series to use both a specific Release Profile and a specific Delay Profile. You would create a tag and assign the series, Release Profile, and Delay Profile that tag.
+- Auto Tagging adds tags to series that match its conditions: Genre, Monitored, Original Language, Quality Profile, Root Folder, Series Type, Status, Tag, and Year. It can also remove the tags when the conditions are no longer met.
 
 > A Series will use both indexers that have matching tags and indexers that have have no tags.
 {.is-warning}
@@ -995,7 +1025,7 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ## Host
 
-- Bind Address - Valid IP4 address or '*' for all interfaces
+- (Advanced Option) Bind Address - Valid IP address, `localhost`, or `*` for all interfaces
   - 0.0.0.0 or `*` - any address can connect
   - 127.0.0.1 or localhost - only localhost applications can connect
   - Any other IP (e.g. 1.2.3.4) - only that IP (1.2.3.4) can connect
@@ -1016,24 +1046,30 @@ If you download using a BitTorrent client, the process is slightly different:
   - Wildcard subdomain: `*.example.com` - For example `sonarr.example.com`, `tv.example.com` or any other subdomain would be accepted.
   - Docker with a `.internal` suffix: `*.internal` - accepts container hostnames such as `sonarr.internal` when you name your containers with a `.internal` suffix.
 
-- Instance Name - Instance name in tab and for Syslog app name
+- (Advanced Option) Instance Name - Instance name in tab and for Syslog app name. It must start or end with `Sonarr`
 
 > If you are running multiple instances, this will add the instance name to the web browser tab name. {.is-info}
 
-- Enable SSL - If you have SSL credentials and would like to secure communication to and from your Sonarr enable this option.
+- (Advanced Option) Application URL - This application's external URL including `http(s)://`, port, and URL base
+
+- (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Sonarr enable this option.
 
 > Note: Do not use this unless you know what you're doing.
 {.is-warning}
 
+- (Advanced Option) SSL Port, SSL Cert Path, and SSL Cert Password - Shown when Enable SSL is on. The default port is `9898`. For a PFX certificate, enter the path and certificate password.
+- (Advanced Option) SSL Key Path - In Sonarr v5 (pre-release), you can also use a PEM certificate. Enter its path in SSL Cert Path and the private key path in SSL Key Path.
+- Open browser on start - Open a web browser to the Sonarr homepage when the app starts. Windows only, and not shown when Sonarr runs as a service
+
 ## Security
 
 - Authentication - How would you like to authenticate to access your Sonarr instance
-  - None - No authentication is required to access Sonarr. No longer selectable in the UI for new configurations; existing installs still using it should switch to Basic or Forms. In Sonarr v5, None is treated as Forms
-  - Basic (Browser pop-up) - This option when accessing your Sonarr will show a small pop-up allowing you to input a Username and Password. Sonarr v4 only: v5 treats Basic as Forms
-  - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Sonarr. Default in Sonarr v5
-  - OpenID Connect (OIDC) - Sonarr v5 only. Sign in through an external OpenID Connect identity provider
+  - None - No authentication is required. This option is no longer selectable in the UI. Sonarr v5 (pre-release) converts `None` in `config.xml` to Forms but leaves `SONARR__AUTH__METHOD=None` unchanged.
+  - Basic (Browser pop-up) - This option when accessing your Sonarr will show a small pop-up allowing you to input a Username and Password. Removed in Sonarr v5.0.0.2569 (pre-release), which treats Basic as Forms
+  - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Sonarr. Default since Sonarr v5.0.0.2569 (pre-release)
+  - OpenID Connect (OIDC) - Added in Sonarr v5.0.0.2569 (pre-release). Sign in through an external OpenID Connect identity provider
   - External - Hands authentication off entirely to a reverse proxy (e.g. Authelia, Organizr) placed in front of Sonarr. Not selectable in the UI; set it via `config.xml` or the `SONARR__AUTH__METHOD` environment variable. Sonarr performs no authentication of its own in this mode, so Authentication Required and Trust CGNAT IP Addresses below have no effect
-- Sonarr v5 generates a 20-character password on first setup when the password is left blank
+- Since Sonarr v5.0.0.2569 (pre-release), Sonarr generates a 20-character password on first setup when the password is left blank
 - Authentication Required - Controls when the Authentication setting above is enforced
   - Enabled - Always require authentication (recommended)
   - Disabled for Local Addresses - Skip authentication for requests Sonarr identifies as coming from localhost or the LAN
@@ -1072,6 +1108,7 @@ If you download using a BitTorrent client, the process is slightly different:
   - Info - This is the most basic way that Sonarr gathers information this will include very minimal amount of information in the logs. This log file contains fatal, error, warn and info entries.
   - Debug - Debug will include all the information that Info includes plus more information that can be useful. This log files contains fatal, error, warn, info and debug entries
   - Trace - The most advance and detailed logging on Sonarr, Trace will include all the information gathered by Info and Debug and more. This is the most common type of log that is going to be asked for when troubleshooting on Discord or Reddit. If you're needing help please select your log to Trace and redo the task that was giving you problems to capture the log. This log files contains fatal, error, warn, info, debug and trace entries.
+- (Advanced Option) Log Size Limit - Maximum log file size in MB before archiving. The default is 1 MB.
 
 ## Analytics
 
@@ -1081,7 +1118,7 @@ If you download using a BitTorrent client, the process is slightly different:
 
 - (Advanced Option) Branch - This is the branch of Sonarr that you are running on.
   - [Please see this FAQ entry for more information](/sonarr/faq#how-do-i-update-sonarr)
-- Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Note: Windows Users are always automatically updated.
+- Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Note: This is enabled by default on Windows.
 - Mechanism - Use Sonarr built-in updater or a script
   - Built-in - Use Sonarr's own updater
   - Script - Have Sonarr run the update script
@@ -1111,11 +1148,12 @@ If you download using a BitTorrent client, the process is slightly different:
 - Short Date Format - How do you want Sonarr to display short dates?
 - Long Date Format - How do you want Sonarr to display long format dates?
 - Time Format - Do you want a 12hr or 24hr format?
+- Time Zone - In Sonarr v5 (pre-release), choose the time zone for displayed dates and times.
 - Show Relative Dates - Do you want Sonarr to show relative (Today/Yesterday/etc) or absolute dates?
 
 ## Style
 
 - Enable Color-Impaired Mode - Altered style to allow color-impaired users to better distinguish color coded information
 - Theme - Select the light or dark theme for the UI (Light/Dark/Auto)
+- Header Color - In Sonarr v5 (pre-release), choose the color of the bar at the top of the page.
 - UI Language - Select the language for the Sonarr UI
-

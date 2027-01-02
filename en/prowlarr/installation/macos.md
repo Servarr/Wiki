@@ -16,6 +16,7 @@ dateCreated: '2023-07-03T20:11:30.382Z'
 {#OSX}
 
 > Prowlarr is not compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.
+> Prowlarr v3 runs on .NET 10, which Microsoft supports on macOS 15 (Sequoia) or newer.
 {.is-warning}
 
 1. Download the [MacOS App](https://prowlarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=x64&installer=true) or  the [MacOS M1 App](https://prowlarr.servarr.com/v1/update/master/updatefile?os=osx&runtime=netcore&arch=arm64&installer=true) depending on your system architecture.
@@ -26,4 +27,3 @@ dateCreated: '2023-07-03T20:11:30.382Z'
 
 > Due to Apple Security Restrictions, the Application's Updater must be self-signed as well or you must manually install updates. This is primarily due to the Personal Information required by Apple to sign applications.
 {.is-info}
-

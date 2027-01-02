@@ -123,7 +123,7 @@ Click the new artist when it appears.
 
 ## Trigger your first download
 
-On the artist page, pick a `Release` to download and click the **Manual Search** (human) icon next to it.
+On the artist page, pick a `Release` to download and click the **Interactive Search** (person) icon next to it.
 
 ![lidarr_qs_dylanrelease.png](/assets/lidarr/quick-start-guide/lidarr-qs-dylanrelease.png)
 
@@ -154,4 +154,3 @@ That's the full loop — settings, artist, release, download, import.
 - [Importing an Existing Library](/lidarr/importing-existing-library) — migrating files you already have into Lidarr.
 - [Settings](/lidarr/settings) — the detailed reference for every configuration option referenced on this page.
 - [FAQ](/lidarr/faq) — common questions and troubleshooting.
-

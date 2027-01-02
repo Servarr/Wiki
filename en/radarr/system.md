@@ -44,6 +44,9 @@ dateCreated: '2021-05-25T02:28:35.194Z'
       - [Invalid API Key](#invalid-api-key)
       - [Package Maintainer Message](#package-maintainer-message)
       - [Allowed Hosts Not Configured](#allowed-hosts-not-configured)
+      - [OIDC Not Configured](#oidc-not-configured)
+      - [OIDC Authority Not Secure](#oidc-authority-not-secure)
+      - [OIDC Configuration Unavailable](#oidc-configuration-unavailable)
     - [Download Clients](#download-clients)
       - [No download client is available](#no-download-client-is-available)
       - [Unable to communicate with download client](#unable-to-communicate-with-download-client)
@@ -141,6 +144,8 @@ dateCreated: '2021-05-25T02:28:35.194Z'
 
 - The update branch setup in Settings/General is for a previous version of Radarr, therefore the instance will not see correct update information in the System/Updates feed and may not receive new updates when released.
 
+<span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-original-title"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-original-filename"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-release-group"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-edition-tags"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-quality-full"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-quality-title"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-quality-proper"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-quality-real"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-video"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-videocodec"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-videobitdepth"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-audio"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-audiocodec"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-audiochannels"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-audiolanguages"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-audiolanguagesall"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-subtitlelanguages"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-subtitlelanguagesall"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-d"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-simple"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-full"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-videodynamicrange"></span><span id="movie-folder-format-must-not-contain-deprecated-file-related-tokens-mediainfo-videodynamicrangetype"></span>
+
 #### Movie Folder Format uses deprecated tokens
 
 - Your [Movie Folder Format](/radarr/settings#movie-folder-format) includes one or more tokens that are deprecated for folder names, such as `{Original Title}`, `{Release Group}`, `{Edition Tags}`, `{Quality Full}`, or the `{MediaInfo ...}` tokens. These are file-naming tokens, not folder-naming tokens, and Radarr will not save the format until they are removed.
@@ -154,6 +159,7 @@ dateCreated: '2021-05-25T02:28:35.194Z'
 #### Reverse Proxy Websocket Configuration
 
 {#reverse-proxy-websocket-configuration}
+
 {#could-not-connect-to-signalr}
 
 - Radarr uses signalR to drive dynamic UI updates in the browser. If your reverse proxy does not pass websocket connections through, the UI will not receive real-time updates.
@@ -171,7 +177,7 @@ dateCreated: '2021-05-25T02:28:35.194Z'
 ```
 
 > Make sure you do not include proxy_set_header Connection "Upgrade"; as suggested by the nginx documentation. THIS WILL NOT WORK
-> See <https://github.com/aspnet/AspNetCore/issues/17081>
+> See <https://github.com/dotnet/aspnetcore/issues/17081>
 {.is-warning}
 
 ##### Apache2
@@ -246,6 +252,27 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 - Allowed Hosts is not configured, so Radarr will accept requests for any hostname. Set [Allowed Hosts](/radarr/settings#host) to a comma-separated list of the hostnames and IP addresses Radarr should answer to; use `*.` as a wildcard for subdomains (for example `*.example.com`). When Authentication Required is not `Enabled`, at least one host is required and Radarr rejects a blank value on save; a blank value is accepted only when Authentication Required is `Enabled`.
 - This warning only appears when Authentication Required is not set to `Enabled`, because restricting hostnames adds no protection once every request must authenticate. The check runs at startup and whenever the config is saved.
+
+#### OIDC Not Configured
+
+{#oidc-not-configured}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Authentication is set to OpenID Connect (OIDC), but the Authority, Client ID, Client Secret, User, and Scopes are not all set.
+- Fill in every field under [Settings => General => Security](/radarr/settings#security), or set the `RADARR__AUTH__OIDC*` [environment variables](/radarr/environment-variables). Until then, signing in with your identity provider will not work.
+
+#### OIDC Authority Not Secure
+
+{#oidc-authority-not-secure}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). The OIDC Authority must start with `https://`.
+- Change the Authority to the HTTPS address of your identity provider.
+
+#### OIDC Configuration Unavailable
+
+{#oidc-configuration-unavailable}
+
+- Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Radarr could not retrieve the OIDC configuration from the Authority, so signing in with your identity provider fails until it is reachable.
+- Check that the Authority address is correct, that Radarr can reach it (DNS, firewall, proxy), and that its certificate is valid.
 
 ### Download Clients
 
@@ -347,7 +374,7 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Completed Download Handling is disabled
 
-- (This warning is only generated for existing users before when the Completed Download Handling feature was implemented. This feature is disabled by default to ensure the system continued to operate as expected for current configurations.)
+- This warning appears when Completed Download Handling is disabled. The setting is enabled by default.
 - It’s recommended to use Completed Download Handling since it provides better compatibility for the unpacking and post-processing logic of various download clients. With it, Radarr will only import a download once the download client reports it as ready.
 - If you wish to enable Completed Download Handling you should verify the following: * Warning: Completed Download Handling only works properly if the download client and Radarr are on the same machine since it gets the path to be imported directly from the download client otherwise a remote map is needed.
 
@@ -363,6 +390,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### No indexers available with automatic search enabled, Radarr will not provide any automatic search results
 
+{#no-indexers-available-with-automatic-search-enabled-radarr-will-not-provide-any-automatic-search-results}
+
 - Simply put you do not have any of your indexers set to allow automatic searches
 - Go into Settings => Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
 
@@ -377,7 +406,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 
 #### Indexers are unavailable due to failures
 
-- Errors occurs while Radarr tried to use one of your indexers. To limit retries, Radarr will not use the indexer for an increasing amount of time (up to 24h).
+- After repeated failures, Radarr normally waits longer between attempts, up to 24 hours.
+- In Radarr v7.2.0.11156 (pre-release), an HTTP 429 response can override this schedule. If the indexer's `Retry-After` header gives a nonzero delay in seconds or as a date, Radarr uses that exact delay. If the header is missing, invalid, or gives a zero delay, Radarr uses the normal schedule with a minimum wait of one hour.
 - This mechanism is triggered if Radarr was unable to get a response from the indexer (could be caused DNS, proxy/vpn connection, authentication, or an indexer issue), or unable to fetch the nzb/torrent file from the indexer. Please inspect the logs to determine what kind of error caused the problem.
 - You can prevent the warning by disabling the affected indexer.
 - Run the Test on the indexer to force Radarr to recheck the indexer, please note that the Health Check warning will not always disappear immediately.
@@ -424,8 +454,8 @@ Note: you will also need to add the websocket directive to your radarr configura
 ##### Movies Custom Filter
 
 1. Create a custom filter with the old root folder path
-1. Select mass edit on the top bar and from the Root Paths drop down select the new root path that you want these movie to be moved to.
-1. Next you will receive a pop-up that states "Would you like to move the Movie folders to 'root path'?" This will also state This will also rename the Movie folder per the Movie folder format in settings. Simply select No if the you do not want Radarr to move your files
+1. Select `Edit Movies` on the top bar, select the movies, then select `Edit`. From the `Root Folder` drop down select the new root folder that you want these movies to be moved to, then select `Apply Changes`.
+1. Next you will receive a pop-up that states "Would you like to move the movie folders to 'root path'?" It also states that this will rename the movie folder per the movie folder format in settings. Select `No, I'll Move the Files Myself` if you do not want Radarr to move your files
 1. Run the Check Health Task in System => Tasks
 
 #### Collections Custom Filter
@@ -512,21 +542,22 @@ A mount containing a movie path is read only and is not writable by the user Rad
 
 - This section lists all scheduled tasks that Radarr runs
 
-- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version then triggering the update script to update Radarr. Settings=> Update
+- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Radarr is on the most current version. It installs an update only if automatic updates are enabled or you run the task manually. Settings => General => Updates
 
 > Note: If on Docker this will not update your container as a new image will need to be downloaded.
 {.is-warning}
 
-- Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backups.
+- Backup - This will run a backup of your Radarr's database on a set schedule more details on this can be found here. More information about backups can be found System => Backup.
+- Clear Expired Cache - This removes expired entries from Radarr's internal cache
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Radarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
-- Clean Up Recycle Bin - The recycling bin will be cleared out on the displayed schedule in the UI. This will only be used if the recycling bin is set in File Management
+- Clean Up Recycle Bin - The recycling bin will be cleared out on the displayed schedule in the UI. This will only be used if the recycling bin is set in Media Management
 - Housekeeping - On the displayed schedule in the UI this will dust out all the cobwebs, sweeps and vacuums the floors, mops, shines, and even makes nice neat little folded notes just for you. But does not take out the trash. That it just was not paid enough for.
-- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new movies. More info about lists can be found Settings => Lists.
+- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new movies. More info about lists can be found Settings => Import Lists.
 - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Radarr
 - Refresh Collections - This goes through and refreshes all the metadata for all collections.
 - Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
 - Refresh Movie - This goes through and refreshes all the metadata for all monitored and unmonitored movies
-- RSS Sync - This will run the RSS Sync. This can be changed in settings => options. More information on the RSS function can be found on our FAQ
+- RSS Sync - This will run the RSS Sync. This can be changed in Settings => Indexers => Options. More information on the RSS function can be found on our FAQ
 
 > All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
 {.is-info}
@@ -586,10 +617,10 @@ A mount containing a movie path is read only and is not writable by the user Rad
 {.is-info}
 
 - Refresh - This will refresh the current page and display any newly created logs
-- Delete - This will clear all logs allowing you to start from fresh
-- File Name - This will display the file name associated with the log
-- Last Written - This is the local time that this particular log file was written to.
-  - Radarr uses rolling log files limited to 1MB each. The current log file is always radarr.txt, for the the other files radarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
+- Clear - This will clear all logs allowing you to start from fresh
+- Filename - This will display the file name associated with the log
+- Last Write Time - This is the local time that this particular log file was written to.
+  - Radarr uses rolling log files limited to 1MB each by default (the `Log Size Limit` setting). The current log file is always radarr.txt, for the the other files radarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
   - When Debug log level is enabled, additional radarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
   - When Trace log level is enabled, additional radarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
 
@@ -606,4 +637,3 @@ Unsupported legacy mono build. [Update to a supported release](/radarr/faq#how-d
 ## Currently installed mono version is old and unsupported
 
 Unsupported legacy mono build. [Update to a supported release](/radarr/faq#how-do-i-update-radarr).
-

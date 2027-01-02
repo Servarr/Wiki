@@ -154,15 +154,15 @@ Also, note that for each individual settings page, there are some options at the
   - The characters are: `:` `\` `/` `>` `<` `?` `*` `|` `"`
 - Colon (`:`) Replacement - This setting will dictate how Radarr handles colons within the movie file. This is only available when Replace Illegal Characters is enabled.
   - Smart Replace - Uses a space-dash-space when a colon is followed by a space (`": "` → `" - "`), and a dash otherwise (`":"` → `"-"`). This is the default.
-    - Example: Movie,The.mkv => Movie - The.mkv
+    - Example: Movie: The.mkv => Movie - The.mkv
   - Delete - Self explanatory
-    - Example: Movie,The.mkv => MovieThe.mkv
+    - Example: Movie:The.mkv => MovieThe.mkv
   - Replace with Dash - Removes the colon and adds a dash in its place
-    - Example: Movie,The.mkv => Movie-The.mkv
+    - Example: Movie:The.mkv => Movie-The.mkv
   - Replace with Space Dash - Removes the colon and adds a space dash in its place
-    - Example: Movie,The.mkv => Movie -The.mkv
+    - Example: Movie:The.mkv => Movie -The.mkv
   - Replace with Space Dash Space - self explanatory
-    - Example: Movie,The.mkv => Movie - The.mkv
+    - Example: Movie:The.mkv => Movie - The.mkv
 
 ### Standard Movie Format
 
@@ -184,6 +184,7 @@ Also, note that for each individual settings page, there are some options at the
 - `{Movie Title}` = The Movie's Title!
 - `{Movie Title:DE}` = Titel des Films
 - `{Movie CleanTitle}` = The Movies Title!
+- `{Movie CleanTitle:DE}` = Titel des Films
 - `{Movie TitleThe}` = Movie's Title!, The
 - `{Movie CleanTitleThe}` = Movies Title!, The
 - `{Movie OriginalTitle}` = Τίτλος ταινίας
@@ -198,11 +199,12 @@ Also, note that for each individual settings page, there are some options at the
 `CleanTitle` [does the following](https://github.com/Radarr/Radarr/blob/5948f564827eabb7afc1e89bf4a5987e3c71dc74/src/NzbDrone.Core/Organizer/FileNameBuilder.cs#L207):
 
 - Replace `&` with `and`
-- Replace `/` and `\` with ``
+- Replace `/` with a space
+- Remove accents and other diacritics
 - Remove `,`,`<`,`>`,`/`,`\`,`;`,`:`,`'`,`|`, `~`,`!`,`?`,`@`,`$`,`%`,`^`,`*`,`-`,`_`,`=` as per the following regex:
 
 ```regex
-(?<=\s)(,|<|>|\/|\\|;|:|'|""|\||`|~|!|\?|@|$|%|^|\*|-|_|=){1}(?=\s)|('|:|\?|,)(?=(?:(?:s|m)\s)|\s|$)|(\(|\)|\[|\]|\{|\})
+(?<=\s)(,|<|>|\/|\\|;|:|'|""|\||`|’|~|!|\?|@|$|%|^|\*|-|_|=){1}(?=\s)|('|`|’|:|\?|,)(?=(?:(?:s|m|t|ve|ll|d|re)\s)|\s|$)|(\(|\)|\[|\]|\{|\})
 ```
 
 ### Movie IDs
@@ -243,6 +245,9 @@ Also, note that for each individual settings page, there are some options at the
 > `MediaInfo VideoDynamicRangeType` will give possible values of: DV, DV HDR10, DV HLG, DV SDR, HDR10, HDR10Plus, HLG, and PQ.
 {.is-info}
 
+> `MediaInfo AudioLanguages` excludes English if it is the only language. Use `MediaInfo AudioLanguagesAll` to include English-only.
+{.is-info}
+
 > `MediaInfo Video` and `MediaInfo Audio` are aliases of `MediaInfo VideoCodec` and `MediaInfo AudioCodec` respectively.
 {.is-info}
 
@@ -280,7 +285,7 @@ Also, note that for each individual settings page, there are some options at the
 
 ## Movie Folder Format
 
-Here you will set the naming convention for the folder that contains the season folders or movie files. Click on the `?` to bring up the `Folder Name Tokens` dialog box.
+Here you will set the naming convention for the folder that contains the movie files. Click on the `?` to bring up the `Folder Name Tokens` dialog box.
 
 ### Movie Naming
 
@@ -310,9 +315,9 @@ Here you will set the naming convention for the folder that contains the season 
 
 ## Importing
 
-- Skip Free Space Check - Use when Radarr is unable to detect free space from your series root folder
+- Skip Free Space Check - Use when Radarr is unable to detect free space from your movie root folder
 - Minimum Free Space - Toggling this will prevent import if it would leave less than this amount of disk space available
-- Use Hard links instead of Copy - Use Hard links when trying to copy files from torrents that are still being seeded
+- Use Hardlinks instead of Copy - Use Hard links when trying to copy files from torrents that are still being seeded
 
   - For more information on this click [TRaSH Guides hardlinks documentation](https://trash-guides.info/hardlinks)
 
@@ -324,7 +329,7 @@ Here you will set the naming convention for the folder that contains the season 
 ## File Management
 
 - Unmonitor Deleted Movies - Movies deleted from disk are automatically unmonitored in Radarr
-- Download Proper & Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do not Prefer` to sort by preferred word score over propers/repacks
+- Propers and Repacks - Whether or not to automatically upgrade to Propers/Repacks. Use `Do Not Prefer` to sort by custom format score over propers/repacks
 
   - Prefer and Upgrade - Rank repacks and propers higher than non-repacks and non-propers. Treat new repacks and propers as upgrade to current releases.
   - Do Not Upgrade Automatically - Rank repacks and propers higher than non-repacks and non-propers. Do not treat new repacks and propers as upgrade to current releases.
@@ -337,17 +342,17 @@ Here you will set the naming convention for the folder that contains the season 
 > [Use custom formats for automatic upgrades to propers/repacks](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/)
 {.is-info}
 
-- Analyse video files - Extract file information such as resolution, runtime and codec information from files. This requires Radarr to read parts of the file which may cause high disk or network activity during scans.
+- Analyze video files - Extract file information such as resolution, runtime and codec information from files. This requires Radarr to read parts of the file which may cause high disk or network activity during scans.
 - Rescan Movie Folder after Refresh
-  - Always - This will rescan movie folders based upon Tasks Schedule. This is recommended for most cases including if one uses Bazarr.
-  - After Manual Refresh - You will have to manually rescan the disk. This is recommended for users of cloud storage.
+  - Always - This will rescan the movie folder after every refresh. This is recommended for most cases including if one uses Bazarr.
+  - After Manual Refresh - Radarr rescans only after a refresh you start yourself. Newly added movies are always scanned. This is recommended for users of cloud storage.
   - Never - Just as it says, never rescan the movie folders. This is not recommended.
 - Change File Date - Change file date on import/rescan
   - None - Radarr will not change the date that shows in your given file browser
   - In Cinemas Date - The date the movie was released in theaters.
   - Physical Release Date - The date the movie was released either on disk (physical) or on the web.
 - Recycling Bin - Movie files will go here when deleted instead of being permanently deleted
-- Recycling Bin Cleanup - This is how old a given file can be before it is deleted permanently
+- Recycling Bin Cleanup - This is how old a given file can be, in days, before it is deleted permanently (default `7`, `0` disables cleanup)
 
 > Files in the recycle bin older than the selected number of days will be cleaned up automatically {.is-warning}
 
@@ -396,7 +401,7 @@ Here you will set the naming convention for the folder that contains the season 
 
 - Name - Select a **UNIQUE** name for the quality profile you are creating
 - Upgrades Allowed - When this option is checked and you tell Radarr to download a `WEB 1080p` as it is the first release of a specific movie then later somebody is able to upload a `Bluray-1080p` Radarr will automatically upgrade to the better quality ***if*** `Upgrade Until` has that quality selected
-- Upgrade Until - Once this quality is reached Radarr will no longer download movies
+- Upgrade Until - Once this quality is reached Radarr will no longer download movies after the custom format cutoff score is met or exceeded
 
 > Note: This is only applicable if you have `Bluray-1080p` higher than `WEB 1080p` within the `Qualities` section
 {.is-warning}
@@ -409,6 +414,9 @@ Here you will set the naming convention for the folder that contains the season 
 > By default the qualities are set from lowest (bottom) to highest (top)
 {.is-info}
 
+- Minimum Custom Format Score - Minimum custom format score allowed to download
+- Upgrade Until Custom Format Score - Once the quality cutoff is met or exceeded and this score is reached, Radarr will no longer grab or import upgrades
+- Minimum Custom Format Score Increment - Minimum improvement of the custom format score between existing and new releases before Radarr considers it an upgrade
 - Language - Select your preferred language
 
 - Custom Format - Radarr scores each release using the sum of scores for matching custom formats. If a new release would improve the score, at the same or better quality, then Radarr will grab it.
@@ -417,10 +425,11 @@ See [Custom Formats](#custom-formats) for more details.
 ## Delay Profiles
 
 - Delay profiles allow you to reduce the number of releases that will be downloaded for an movie by adding a delay while Radarr continues to watch for releases that better match your preferences.
-- Preferred Protocol - This will either be `Usenet` or `Torrent` depending on which download protocol you prefer
+- Preferred Protocol - `Prefer Usenet`, `Prefer Torrent`, `Only Usenet`, or `Only Torrent`
 - Usenet Delay - Set by the number of minutes you will want to wait before the download to start
 - Torrent Delay - Set by the number of minutes you will want to wait before the download to start
-- Bypass if Highest Quality - Bypass delay when release has the highest enabled quality profile with the preferred protocol
+- Bypass if Highest Quality - Bypass delay when release has the highest enabled quality in the quality profile with the preferred protocol
+- Bypass if Above Custom Format Score - Bypass delay when a release of the preferred protocol has at least the `Minimum Custom Format Score`
 - Tags - With giving this delay profile a tag you will be able to tag a given movie to have it play by the rules set here.
 - Wrench icon - This will allow you to edit the delay profile
 - Plus icon (<kb>+</kb>) - Create a new delay profile
@@ -440,7 +449,7 @@ The timer begins as soon as Radarr detects a movie has a release available. This
 
 During the delay period, any new releases that become available will be noted by Radarr. When the delay timer expires, Radarr will download the single release which best matches your quality preferences.
 
-The timer period can be different for Usenet and Torrents. Each profile can be associated with one or more tags to allow you to customize which shows have which profiles. A delay profile with no tag is considered the default and applies to all shows that do not have a specific tag.
+The timer period can be different for Usenet and Torrents. Each profile can be associated with one or more tags to allow you to customize which movies have which profiles. A delay profile with no tag is considered the default and applies to all movies that do not have a specific tag.
 
 > Delay profiles start from the timestamp that the indexer reports the release was uploaded. This means that any content older than the number of minutes you have set are not impacted in any way by your delay profile, and will be downloaded immediately. In addition, **any manual searches** for content (non-RSS feed searches) will ignore delay profile settings.
 {.is-warning}
@@ -455,15 +464,15 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - At 11:00pm the first release for an Movie is detected by Radarr and it was uploaded at 10:50pm and the 120 minute clock begins. At 12:50am, Radarr will evaluate any releases it has found in the past two hours, and download the best one, which is WebDL 720p.
 
-- At 3:00am another release is found, which is WebDL 720p that was added to your indexer at 2:46am. Another 120 minute clock begins. At 4:46am the best-available release is downloaded. Since the quality cutoff is now reached, the Movie no longer is upgradable and Radarr will stop looking for new releases.
+- At 3:00am another release is found, which is WebDL 720p that was added to your indexer at 2:46am. Another 120 minute clock begins. At 4:46am the best-available release is downloaded. Since the WebDL 1080p cutoff is not yet reached, Radarr keeps looking for upgrades.
 
-- At any point, if a WebDL 1080p release is found, it will be downloaded immediately because it is the highest-ranking quality. If there is a delay timer currently active it will be canceled.
+- At any point, if `Bypass if Highest Quality` is enabled and a Bluray-1080p release of the preferred protocol is found, it will be downloaded immediately because it is the highest-ranking quality. If there is a delay timer currently active it will be canceled.
 
 ##### Example 2
 
 - This example has different timers for Usenet and Torrents. Assume a 120 minute timer for Usenet and a 180 minute timer for BitTorrent.
 
-- At 11:00pm the first release for an Movie is detected by Radarr and both timers begin. The release was added to the indexer at 10:15pm At 12:15am, Radarr will evaluate any releases, and if there are any acceptable Usenet releases, the best one will be downloaded and both timers will end. If not, Radarr will wait until 12:15am and download the best release, regardless of which source it came from.
+- At 11:00pm the first release for an Movie is detected by Radarr and both timers begin. The release was added to the indexer at 10:15pm At 12:15am, Radarr will evaluate any releases, and if there are any acceptable Usenet releases, the best one will be downloaded and both timers will end. If not, Radarr will wait until 1:15am and download the best release, regardless of which source it came from.
 
 ##### Example 3
 
@@ -479,8 +488,11 @@ The timer period can be different for Usenet and Torrents. Each profile can be a
 
 - Here you will be able to set global restrictions based upon a couple of parameters
 - Click the <kb>+</kb> and a new window will open
-- Must Contain - Within this field you can tell Radarr that if a release does not contain a certain string then Radarr will not grab that release. This is case insensitive by default and regex can be used.
+- Name - Optional name for the release profile
+- Enable Profile - Turn the release profile on or off
+- Must Contain - Within this field you can tell Radarr that if a release does not contain at least one of these strings then Radarr will not grab that release. This is case insensitive by default and regex can be used.
 - Must Not Contain - Within this field you can tell Radarr that if a release does contain a certain string then Radarr will not grab that release. This is case insensitive by default and regex can be used.
+- Indexer - Apply the profile only to releases from one indexer
 - Tags - Here you can apply these settings to movies with at least one of the given [tag](#tags).
 
 # Quality
@@ -626,14 +638,14 @@ Profiles is where Custom Format Scores are configured.
 - Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add
 - Enable Interactive Search - If enabled, use this indexer for manual interactive searches.
 - URL - The indexer provided URL of the indexer such as `https://api.nzbgeek.info`.
-- API Path - The indexer provided path to the api. This is typically `/api`
-- Multi Languages - Set what languages `MULTI` are for this indexer.
+- (Advanced Option) API Path - The indexer provided path to the api. This is typically `/api`
+- (Advanced Option) Multi Languages - Set what languages `MULTI` are for this indexer.
 - API Key - The indexer provided key to access the API.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Radarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - (Advanced Option) Additional Parameters - Additional Newznab parameters to add to the query link
 - (Advanced Option) Fail Downloads - While processing completed downloads Radarr will treat these selected filetypes as failed downloads. Options are Executables and Potentially Dangerous.
-- Remove year from search string - For text based queries should Radarr remove the year after the movie title when searching this indexer?
-- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority.
+- (Advanced Option) Remove year from search query - For text based queries should Radarr remove the year after the movie title when searching this indexer?
+- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority. Default is `25`.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - Tags - Only use this indexer for movies with at least one matching tag. Leave blank to use with all movies.
 
@@ -649,16 +661,18 @@ Profiles is where Custom Format Scores are configured.
 - Enable Automatic Search - If enabled, use this indexer for automatic searches including Search on Add
 - Enable Interactive Search - If enabled, use this indexer for manual interactive searches.
 - URL - The indexer provided URL such as `http://localhost:9117/jackett/api/v2.0/indexers/torrentdb/results/torznab/`.
-- API Path - The indexer provided path to the api. This is typically `/api`
+- (Advanced Option) API Path - The indexer provided path to the api. This is typically `/api`
 - API Key - The indexer provided key to access the API.
-- Multi Languages - Set what languages `MULTI` are for this indexer.
+- (Advanced Option) Multi Languages - Set what languages `MULTI` are for this indexer.
 - Categories - Default categories will be used unless edited. It is likely these default categories are suboptimal. Upon editing this setting, Radarr queries the indexer for its available categories and displays them in a selectable a list. The stale defaults will clear as soon as a category is toggled.
 - (Advanced Option)  Additional Parameters - Additional Torznab parameters to add to the query link
-- Remove year from search string - For text based queries should Radarr remove the year after the movie title when searching this indexer?
-- Minimum Seeders - The minimum number of seeders required for a release from this tracker to be grabbed.
-- Seed Ratio - If empty, use the download client default. Otherwise, the minimum seed ratio required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Radarr (Requires Completed Download Handling - Remove enabled)
-- Seed Time - If empty, use the download client default. Otherwise, the minimum seed time in minutes required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Radarr (Requires Completed Download Handling - Remove enabled)
-- Required Flags - What indexer flags are required?
+- (Advanced Option) Remove year from search query - For text based queries should Radarr remove the year after the movie title when searching this indexer?
+- (Advanced Option) Minimum Seeders - The minimum number of seeders required for a release from this tracker to be grabbed.
+- Seed Ratio - If empty, use the download client default. Otherwise, the minimum seed ratio required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Radarr (Requires Remove Completed enabled on the download client)
+- (Advanced Option) Seed Time - If empty, use the download client default. Otherwise, the minimum seed time in minutes required for your download client to meet for releases from this indexer prior to it being paused by your client and removed by Radarr (Requires Remove Completed enabled on the download client)
+- (Advanced Option) Fail Downloads - While processing completed downloads Radarr will treat these selected filetypes as failed downloads. Options are Executables and Potentially Dangerous.
+- (Advanced Option) Reject Blocklisted Torrent Hashes While Grabbing - Reject a blocklisted torrent hash after the grab but before it is sent to the download client
+- (Advanced Option) Required Flags - What indexer flags are required?
 
 #### Indexer Flags
 
@@ -672,8 +686,10 @@ Profiles is where Custom Format Scores are configured.
 | `G_Scene`        | ☠      | Signifies a release from a SCENE group.                                                                                                                                                                                     |
 | `G_Freeleech75`  | ⇩⬇     | Similar to `G_Freeleech`, `G_Freeleech75` signifies that only 25% of the size of this torrent will count towards your download quota or ratio.                                                                              |
 | `G_Freeleech25`  | ⇩      | Similar to `G_Freeleech`, `G_Freeleech25` signifies that only 75% of the size of this torrent will count towards your download quota or ratio.                                                                              |
+| `G_Internal`     |        | Signifies a release from an internal release group.                                                                                                                                                                         |
+| `Nuked`          |        | Signifies a release the indexer marks as nuked.                                                                                                                                                                             |
 
-- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority.
+- (Advanced Option) Indexer Priority - Priority of this indexer to prefer one indexer over another in release tiebreaker scenarios. 1 is highest priority and 50 is lowest priority. Default is `25`.
 - (Advanced Option) Download Client - Select and specify which download client is used for grabs from this indexer
 - Tags - Only use this indexer for movies with at least one matching tag. Leave blank to use with all movies.
 
@@ -719,7 +735,7 @@ Profiles is where Custom Format Scores are configured.
 - Radarr will monitor your download clients active downloads that use that category name. This monitoring occurs via your download client's API.
 - Completed files are left in their original location to allow you to seed the file (ratio or time can be adjusted in the download client or from within Radarr under the specific download client). When files are imported to your media folder Radarr will hardlinkthe file if supported by your setup or copy if not hard links are not supported.
 - Hard links are enabled by default. [A hard link will allow not use any additional disk space.](https://trash-guides.info/Hardlinks/Hardlinks-and-Instant-Moves/) The file system and mounts must be the same for your completed download directory and your media library. If the hard link creation fails or your setup does not support hard links then Radarr will fall back and copy the file.
-- If the "Completed Download Handling - Remove" option is enabled in Radarr's settings, Radarr will delete the original file and torrent from your client, but only if the client reports that seeding is complete and torrent is stopped (i.e. paused).
+- If `Remove Completed` is enabled for the download client, Radarr will delete the original file and torrent from your client, but only if the client reports that seeding is complete and torrent is stopped (i.e. paused).
 
 ## Download Clients
 
@@ -746,6 +762,7 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Recent Priority - download client priority for recently released media
 - Older Priority - download client priority for media released not recently
 - (Advanced Option) Client Priority - Priority of the download client. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority. 1 is highest priority and 50 is lowest priority
+- Tags - Only use this download client for movies with at least one matching tag. Leave blank to use with all movies.
 - Completed Download Handling
   - Remove Completed (Per Client Setting) - Remove imported downloads from the download client's history when finished (usenet) or stopped/complete (torrents). See [Completed Download Handling for more details](#completed-download-handling)
   - Remove Failed (Per Client Setting) - Remove failed downloads from the download client's history.
@@ -761,11 +778,12 @@ Select the download client you wish to add, and there will be a pop-up box to en
 - Username - the username to authenticate to your client
 - Password- the password to authenticate to your client
 - Category - the category within your download client that \*Arr will use. To avoid unrelated downloads showing in Activity it is strongly recommended to set a category.
-- Post-Import Category - the category to set after the release is downloaded and imported. Please note that this breaks completed download handling removal.
+- (Advanced Option) Post-Import Category - the category to set after the release is downloaded and imported. Please note that this breaks completed download handling removal.
 - Recent Priority - download client priority for recently released media
 - Older Priority - download client priority for media released not recently
 - Initial State - Initial state for torrents (Qbittorrent Only: Forced bypasses all seed thresholds)
 - (Advanced Option) Client Priority - Priority of the download client. Round-Robin is used for clients of the same type (torrent/usenet) that have the same priority. 1 is highest priority and 50 is lowest priority
+- Tags - Only use this download client for movies with at least one matching tag. Leave blank to use with all movies.
 - Completed Download Handling
   - Remove Completed (Per Client Setting) - Remove imported downloads from the download client's history when finished (usenet) or stopped/complete (torrents). See [Completed Download Handling for more details](#completed-download-handling)
     - For torrents this requires your download client to pause upon hitting the seed goals. It also requires the seed goals to be supported by Radarr per the below table. Torrents must also stay in the same category.
@@ -777,12 +795,14 @@ Select the download client you wish to add, and there will be a pop-up box to en
 
 |      Client       |       Ratio        |                                    Time                                    |
 | :---------------: | :----------------: | :------------------------------------------------------------------------: |
-|       Aria2       | :white_check_mark: |                                    :x:                                     |
+|       Aria2       |        :x:         |                                    :x:                                     |
 |      Deluge       | :white_check_mark: |                                    :x:                                     |
 | Download Station  |        :x:         |                                    :x:                                     |
 |       Flood       | :white_check_mark: |                             :white_check_mark:                             |
+|  Freebox Download | :white_check_mark: |                                    :x:                                     |
 |     Hadouken      |        :x:         |                                    :x:                                     |
 |    qBittorrent    | :white_check_mark: |                             :white_check_mark:                             |
+|       RQBit       | :white_check_mark: |                             :white_check_mark:                             |
 |     rTorrent      | :white_check_mark: |                             :white_check_mark:                             |
 | Torrent Blackhole |        :x:         |                                    :x:                                     |
 |   Transmission    | :white_check_mark: | ![Idle Limit](https://img.shields.io/badge/Supported-Idle%20Limit*-blue)\* |
@@ -793,7 +813,7 @@ Select the download client you wish to add, and there will be a pop-up box to en
 
 ## Completed Download Handling
 
-- Completed Download Handling is how Radarr imports media from your download client to your series folders. Many common issues are related to bad Docker paths and/or other Docker permissions issues.
+- Completed Download Handling is how Radarr imports media from your download client to your movie folders. Many common issues are related to bad Docker paths and/or other Docker permissions issues.
 
 - (Advanced Global Setting) Enable - Automatically import completed downloads from the download client
 - (Advanced Option) Check For Finished Downloads Interval - Set how often to query the download clients' queues and refresh monitored downloads, minimum 1 minute
@@ -812,12 +832,12 @@ Select the download client you wish to add, and there will be a pop-up box to en
 If you download using a BitTorrent client, the process is slightly different:
 
 - Completed files are left in their original location to allow you to seed. When files are imported to your assigned library folder Radarr will attempt to hardlinkthe file or fall back to copy (use double space) if hard links are not supported.
-- If the "Completed Download Handling - Remove" option is enabled in settings, Radarr will ask the torrent client to delete the original file and torrent, but this will only occur if the client reports that seeding is complete, the torrent is in the same category (i.e. not using a post-import category), the seed goal reached is supported by Radarr, and torrent is paused (stopped).
+- If `Remove Completed` is enabled for the download client, Radarr will ask the torrent client to delete the original file and torrent, but this will only occur if the client reports that seeding is complete, the torrent is in the same category (i.e. not using a post-import category), the seed goal reached is supported by Radarr, and torrent is paused (stopped).
 
 ### Failed Download Handling
 
-- Failed Download Handling is only compatible with SABnzbd and NZBGet.
-- Failed Downloading Handling does not apply to Torrents nor are there plans to add such functionality.
+- Failed Download Handling works with download clients that report a failed download: SABnzbd, NZBGet, NZBVortex, Download Station, and Aria2.
+- Other torrent clients do not report failed downloads. A download with a filetype selected in the indexer's `Fail Downloads` setting is also treated as failed.
 
 - There are several components that make up the failed download handling process:
 
@@ -829,11 +849,11 @@ If you download using a BitTorrent client, the process is slightly different:
   - Removes the failed download from Download Client to free space and clear downloaded files (optional)
   - Starts searching for a replacement file (optional)
   - Blocklisting (fka 'Blacklisting') allows automatic skipping of nzbs when they fail, this means that nzb will not be automatically downloaded by Radarr ever again (You can still force the download via a manual search).
-  - There are 2 advanced options (on 'Download Client' settings page) that control the behavior of failed downloading in Radarr, at this time, they are all on by default.
+  - The options below control the behavior of failed downloading in Radarr. They are all on by default.
 
-- Redownload Failed - Controls whether or not Radarr will search for the same file after a failure
+- (Advanced Option) Redownload Failed - Controls whether or not Radarr will search for the same file after a failure
 - (Advanced Option) Redownload Failed from Interactive Search - Only shown when Redownload Failed is enabled. Automatically search for and attempt to download a different release when the failed release was grabbed from an interactive search.
-- (Advanced Option) Remove - Whether or not the download should automatically be removed from Download Client when the failure is detected
+- (Per Client Setting) Remove Failed - Whether or not the download should automatically be removed from Download Client when the failure is detected
 
 ## Remote Path Mappings
 
@@ -854,18 +874,18 @@ If you download using a BitTorrent client, the process is slightly different:
 
 ## Lists
 
-Import lists are a part of Radarr that allow you to follow a given list creator. Let's say that you follow a given list creator on Trakt/TMDb and really like their ArrowVerse Collection section and want to watch every show on their list. You look in your Radarr and realize that you do not have those series. Well instead of searching one by one and adding those items and then searching your indexers for those series. You can do this all at once with a List. The Lists can be set to import all the series on that curator's list as well as be set to automatically assign a quality profile, automatically add, and automatically monitor that series.
+Import lists are a part of Radarr that allow you to follow a given list creator. Let's say that you follow a given list creator on Trakt/TMDb and really like their ArrowVerse Collection section and want to watch every movie on their list. You look in your Radarr and realize that you do not have those movies. Well instead of searching one by one and adding those items and then searching your indexers for those movies. You can do this all at once with a List. The Lists can be set to import all the movies on that curator's list as well as be set to automatically assign a quality profile, automatically add, and automatically monitor that series.
 
 - CAUTION: If lists are done improperly they will absolutely wreck your library with a bunch of trash you have no intention of watching. So make sure of what you're importing before you click save. i.e. physically look at the list before you even go to Radarr.
 
 - Here you can select the <kb>+</kb> button to open a new pop up window
-- From this new window you are presented with many different options to set up your list from many different list providers. As stated before be careful when doing lists. It is highly recommended to not select the Search on add button before you're absolutely sure the list you select/setup is adding the series that you're looking for.
+- From this new window you are presented with many different options to set up your list from many different list providers. As stated before be careful when doing lists. It is highly recommended to not select the Search on add button before you're absolutely sure the list you select/setup is adding the movies that you're looking for.
 - Once you've selected the list provider that you're looking to pull from (such as IMDb or Trakt) You'll be presented with a new window.
 Most of the lists settings are fairly self explanatory, some lists require you to authenticate with the provider such as Trakt (requiring you to have an account with Trakt.tv
 
 ## List Options
 
-- (Advanced Option) List Update Interval - How often should Radarr poll the list for updates? This is provider dependent as per the UI.
+- List refresh interval - Not configurable. Each list type has a fixed refresh interval, shown in the list's settings window.
 - (Advanced Option) Clean Library Level - Movies in library will be removed or unmonitored if not in your list(s)
   - Disabled - Do not clean the library (Recommended)
   - Log Only - Only log the movies are not on the list(s) and take no other actions
@@ -927,14 +947,20 @@ Kodi will be one of the most commonly used options here if that is the software 
 - Tags are particularly useful for:
 
   - Delay Profiles
-  - Restrictions
+  - Release Profiles
   - Indexers
+  - Import Lists
+  - Connections
+  - Download Clients
+  - Auto Tagging
 
-- Tags can be used to link Delay Profiles, Indexers, and Restrictions and Movies together.
+- Tags can be used to link Delay Profiles, Indexers, Release Profiles, and Movies together.
 - For Example:
   - You only want a specific indexer to be used for a specific movie. You would create a tag and assign the movie and indexer that tag.
-  - You want a specific Restrictions to only apply to a specific movie. You would create a tag and assign the Restrictions and Movie that tag.
+  - You want a specific Release Profile to only apply to a specific movie. You would create a tag and assign the Release Profile and Movie that tag.
   - This process is the same for Delay Profiles.
+
+Auto Tagging rules on the same page add tags to movies that match their conditions, and can remove them again when `Remove Tags Automatically` is enabled.
 
 > A Movie will use both indexers that have matching tags and indexers that have have no tags.
 {.is-warning}
@@ -946,11 +972,11 @@ Kodi will be one of the most commonly used options here if that is the software 
 
 ## Host
 
-- Bind Address - Valid IPv4 address or '*' for all interfaces
+- (Advanced Option) Bind Address - Valid IP address, `localhost`, or `*` for all interfaces (default `*`)
   - 0.0.0.0 or `*` - any address can connect
   - 127.0.0.1 or localhost - only localhost applications can connect
   - Any other IP (e.g. 1.2.3.4) - only that IP (1.2.3.4) can connect
-- Port Number - The port number that you are wanting to use to access the webUI for Radarr
+- Port Number - The port number that you are wanting to use to access the webUI for Radarr (default `7878`)
 
 > Note: If using Docker do not touch this setting.
 {.is-warning}
@@ -968,22 +994,34 @@ Kodi will be one of the most commonly used options here if that is the software 
   - Docker with a `.internal` suffix: `*.internal` - accepts container hostnames such as `radarr.internal` when you name your containers with a `.internal` suffix.
   - A blank value is accepted only when Authentication Required is `Enabled`; otherwise at least one host is required and a blank value is rejected on save.
 
-- Enable SSL - If you have SSL credentials and would like to secure communication to and from your Radarr enable this option.
+- (Advanced Option) Instance Name - Instance name in the browser tab and Syslog app name. It must contain `Radarr`.
+- (Advanced Option) Application URL - The external URL of Radarr, including `http(s)://`, port, and URL base
+- (Advanced Option) Enable SSL - If you have SSL credentials and would like to secure communication to and from your Radarr enable this option.
 
 > Note: Do not use this unless you know what you're doing.
 {.is-warning}
+
+- (Advanced Option) SSL Port - Port for HTTPS (default `9898`). Shown when Enable SSL is on.
+- (Advanced Option) SSL Cert Path - Path to a `pfx` or `pem` file. Shown when Enable SSL is on.
+- (Advanced Option) SSL Key Path - Path to the key file used with a `pem` file. Shown when Enable SSL is on.
+- (Advanced Option) SSL Cert Password - Password for the `pfx` file. Shown when Enable SSL is on.
+- Open browser on start - Open a web browser to the Radarr page when Radarr starts
 
 ## Security
 
 - Authentication - How would you like to authenticate to access your Radarr instance
   - As of Radarr v5, Authentication is now mandatory. [See the Mandatory Auth FAQ entry for details.](/radarr/faq#forced-authentication)
   - ~~None - You have no authentication to access your Radarr. Typically if you're the only user of your network, do not have anybody on your network that would care to access your Radarr or your Radarr is not exposed to the web~~
-  - Basic (Browser pop-up) - Removed in Radarr v6.0.0; an existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
+  - Basic (Browser pop-up) - Removed in Radarr v6.0.0.10217 (pre-release; stable since v6.0.4.10291); an existing `Basic` value in the config is converted to `Forms` on load. Previously a browser username/password pop-up.
   - Forms (Login Page) - This option will have a familiar looking login screen much like other websites have to allow you to log onto your Radarr
+  - OpenID Connect (OIDC) - Added in Radarr v7.0.0.10815 (pre-release; stable since v7.0.3.10918). Sign in through an external OpenID Connect identity provider
+    - In Radarr v7.2.0.11156 (pre-release), **OIDC Provider Name** sets the name on the login button. The default is `OpenID Connect`.
+    - The same build supports back-channel logout. Configure your identity provider to send a `POST` request to `/logout/backchannel` with `logout_token` as a URL-encoded form field.
   - External - Hands authentication off entirely to a reverse proxy (e.g. Authelia, Organizr) placed in front of Radarr. Not selectable in the UI; set it via `config.xml` or the `RADARR__AUTH__METHOD` environment variable. Radarr performs no authentication of its own in this mode, so Authentication Required and Trust CGNAT IP Addresses have no effect
 - Authentication Required - Controls which requests must authenticate. Do not change this unless you understand the risks.
   - Enabled - Always require authentication (recommended)
   - Disabled for Local Addresses - Skip authentication for requests Radarr identifies as coming from localhost or the LAN
+  - Disabled for Localhost - Skip authentication only for requests from a loopback address
 
 > With Authentication Required set to `Disabled for Local Addresses`, a request that spoofs the `X-Forwarded-For` header can appear local and skip authentication unless Radarr is behind a properly configured reverse proxy whose address is listed under Trusted Networks below. Radarr only trusts `X-Forwarded-For` from addresses in that list. If you do not run a trusted reverse proxy, set Authentication Required to `Enabled`, or put Radarr behind a VPN or Tailscale rather than exposing it directly.
 {.is-warning}
@@ -1013,10 +1051,11 @@ Proxy - This option allows you to run the information your Radarr pulls and sear
 
 ## Logging
 
-- Log level - Probably one of the most useful troubleshooting tools
+- Log level - Probably one of the most useful troubleshooting tools (default `Debug`)
   - Info - This is the most basic way that Radarr gathers information this will include very minimal amount of information in the logs. This log file contains fatal, error, warn and info entries.
   - Debug - Debug will include all the information that Info includes plus more information that can be useful. This log files contains fatal, error, warn, info and debug entries
   - Trace - The most advance and detailed logging on Radarr, Trace will include all the information gathered by Info and Debug and more. This is the most common type of log that is going to be asked for when troubleshooting on Discord or Reddit. If you're needing help please select your log to Trace and redo the task that was giving you problems to capture the log. This log files contains fatal, error, warn, info, debug and trace entries.
+- (Advanced Option) Log Size Limit - Maximum log file size in MB before archiving (default `1`, maximum `10`)
 
 ## Analytics
 
@@ -1026,8 +1065,8 @@ Proxy - This option allows you to run the information your Radarr pulls and sear
 
 - (Advanced Option) Branch - This is the branch of Radarr that you are running on.
   - [Please see this FAQ entry for more information](/radarr/faq#how-do-i-update-radarr)
-- Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Note: Windows Users are always automatically updated.
-- Mechanism - Use Radarr built-in updater or a script
+- (Advanced Option) Automatic - Automatically download and install updates. You will still be able to install from System: Updates. Note: This is on by default on Windows.
+- (Advanced Option) Mechanism - Use Radarr built-in updater or a script
   - Built-in - Use Radarr's own updater
   - Script - Have Radarr run the update script
   - Docker - Do not update Radarr from inside the Docker, instead pull a brand new image with the new update
@@ -1067,10 +1106,10 @@ Proxy - This option allows you to run the information your Radarr pulls and sear
 
 ## Style
 
+- Theme - Change the UI theme. `Auto` uses your OS theme to set Light or Dark mode.
 - Enable Color-Impaired Mode - Altered style to allow color-impaired users to better distinguish color coded information
 
 ## Language
 
 - Movie Info Language - Select the Language for Radarr to display Movie Information in the UI
 - UI Language - Select the Language for Radarr to use within the application UI
-

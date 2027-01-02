@@ -18,12 +18,14 @@ dateCreated: '2025-01-18T16:05:16.687Z'
 
 Lidarr plugins allow users to extend the capability of Lidarr to include new indexers and download clients, including peer-to-peer networks and common streaming services.
 
-Plug-in capabilities are now part of the main branch of Lidarr, but only in the `nightly` branch. Hotio and Linuxserver both update their images.
+Plug-in capabilities are part of Lidarr 3.1.6.5079 and newer, including the stable `master` branch. An individual plugin can require a newer build or the `nightly` branch, so check its README first.
 
-> You can't go back to a mainline Lidarr branch (master/develop) without restoring a database backup from before the `plugins` or `nightly` branch. Errors will be relating to the protocol such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` or being unable to enable torrent/usenet in a Delay Profile
+> You may not be able to go back to an older Lidarr build, or from `nightly` to `master`/`develop`, without restoring a database backup from before the switch. Errors will be relating to the protocol such as `Error parsing column 10 (Protocol=TorrentDownloadProtocol - String)` or being unable to enable torrent/usenet in a Delay Profile
 {.is-danger}
 
 ### How To Install Plugins
+
+If you already run 3.1.6.5079 or newer, go to [Post Install](#post-install). Switch to `nightly` only when a plugin requires it.
 
 ### Native Installs -Windows, Mac, and Linux
 
@@ -56,7 +58,7 @@ image: lscr.io/linuxserver/lidarr:nightly
 ### Post Install
 
 - Once you have changed branches, navigate to `/system/plugins`. You will have the option to enter the URL of the GitHub repository containing the plugin. Enter the URL and select Install. You can observe the progress in the lower left corner. Installation takes a few seconds depending on your setup.
-- If `/system/plugins` doesn't appear in the menu, ensure you are running the `nightly` or `develop` build of Lidarr. The Plugins menu item is only present in these branches.
+- If `/system/plugins` doesn't appear in the menu, ensure you are running Lidarr 3.1.6.5079 or newer.
 
 ## Next Steps
 
@@ -79,7 +81,7 @@ Removes duplicate singles when the same track already exists on a monitored albu
 
 ### Prerequisites
 
-- Lidarr nightly branch (plugins aren't supported on stable)
+- The plugin's README asks for the Lidarr `nightly` branch
 
 ### Post-Install Configuration
 
@@ -152,7 +154,7 @@ The cookie expires over time. When downloads fail with auth errors, export a fre
 
 ### Prerequisites
 
-This plugin enables Lidarr to search Soulseek using Slskd. You must have a working Lidarr installation from the plugins branch and a working Slskd installation to use this plugin.
+This plugin enables Lidarr to search Soulseek using Slskd. The plugin's README asks for Lidarr `nightly` 3.1.5.5066 or newer and slskd 0.26.0 or newer.
 
 To generate the Api Key necessary for the communication to the Slskd app follow the steps [here on the developer's repository](https://github.com/slskd/slskd/blob/master/docs/config.md#authentication)
 
@@ -264,11 +266,10 @@ TrevTV develops specialized Lidarr plugins for direct music platform integration
 
 [Deemix plugin by ta264](https://github.com/ta264/Lidarr.Plugin.Deemix)
 
-This plugin enables Lidarr to search Deezer using Deemix. You must have a working Lidarr installation from the plugins branch, a working Deemix container, and an ARL from Deezer to use this plugin. To get FLAC files, your ARL must be for a hi-fi account type on Deezer.
+This plugin enables Lidarr to search Deezer using Deemix. You must have a working Lidarr installation with plugin support, a working Deemix container, and an ARL from Deezer to use this plugin. To get FLAC files, your ARL must be for a hi-fi account type on Deezer.
 
 [Deemix](https://github.com/bambanah/deemix)
 
 ## lucapolesel/Lidarr.Plugin.Slskd
 
 [Slskd (Soulseek) by lucapolesel](https://github.com/lucapolesel/Lidarr.Plugin.Slskd)
-
