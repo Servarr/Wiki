@@ -2,7 +2,7 @@
 title: Prowlarr Supported Indexers
 description: Indexers currently named as supported in the current nightly build of Prowlarr. Other indexers may be available via either Generic Newznab or Generic Torznab.
 published: true
-date: 2027-01-01T05:30:32.675756
+date: 2027-01-02T04:56:38.132320
 tags:
   - prowlarr
   - indexers
@@ -13,7 +13,7 @@ dateCreated: '2021-09-06T17:37:40.680Z'
 
 - Supported Trackers and Indexers as of
   - Prowlarr Build `3.3.0.5913` / [Commit: 1314881651a95fa726c6c0edd7207c5162113a02](https://github.com/Prowlarr/Prowlarr/commit/1314881651a95fa726c6c0edd7207c5162113a02)
-  - [Prowlarr Indexers Commit: ed76c8a33982323ed26881b330c68d103a95b83d](https://github.com/Prowlarr/Indexers/commit/ed76c8a33982323ed26881b330c68d103a95b83d)
+  - [Prowlarr Indexers Commit: 298e8733747acfeb5e4a9e195fb66745a18915df](https://github.com/Prowlarr/Indexers/commit/298e8733747acfeb5e4a9e195fb66745a18915df)
 
 ---
 
@@ -419,6 +419,7 @@ dateCreated: '2021-09-06T17:37:40.680Z'
 |[LemonHD\.net (API)](https://lemonhd.net/){#lemonhd-net-api}|LemonHD\.net is a CHINESE Private Torrent Tracker for HD MOVIES / TV|Chinese (China)|
 |[LeSaloon](https://lsv3.net/){#lesaloon}|Le Saloon is a FRENCH Private Torrent Tracker for MOVIES / TV / GENERAL|French (France)|
 |[LetSeed](https://letseed.org/){#letseed}|LetSeed is a TURKISH Private Torrent Tracker for MOVIES / TV / GENERAL|Turkish (Turkey)|
+|[Libble](https://libble.me/){#libble}|Libble is a Private Torrent Tracker for MUSIC|English (United States)|
 |[Libble](https://libble.me/){#libble}|Libble is a Private Torrent Tracker for MUSIC|English (United States)|
 |[LibraNet](https://libranet.org/){#libranet}|LibraNet (LN) is a HUNGARIAN Private Torrent Tracker for EBOOKS / LOSSLESS MUSIC|Hungarian (Hungary)|
 |[LinkoManija](https://www.linkomanija.net/){#linkomanija}|LinkoManija is an LITHUANIAN Private Torrent Tracker for MOVIES / TV / GENERAL|Lithuanian (Lithuania)|
